@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="csrf" content="TOKEN" />
+    <link rel="icon" href="/knot.webp" />
+    <title>JJTV Studio</title>
+    <link rel="stylesheet" href="/studio.css" />
+  </head>
+  <body>
+    <aside>
+      <h1>JJTV<span>.</span> <b>Studio</b></h1>
+      <small>ESPACIO LOCAL</small>
+      <nav></nav>
+      <footer>● &nbsp; 127.0.0.1<br />La Paz · Bolivia</footer>
+    </aside>
+    <main>
+      <header>
+        <span>Portafolio &nbsp; / &nbsp; <strong id="crumb"></strong></span
+        ><button id="publish">Revisar publicación ↗</button>
+      </header>
+      <div id="screen"></div>
+    </main>
+    <dialog>
+      <button id="close">Cerrar ×</button>
+      <div id="modal"></div>
+    </dialog>
+    <output role="status"></output>
+    <script src="/app.js"></script>
+  </body>
+</html>

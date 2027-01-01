@@ -26,3 +26,11 @@ La segunda matriz local sobre las imágenes optimizadas volvió a pasar las 576 
 ## Fase 2 · revisión inicial
 
 Se partió de 5082edd. Se verificaron los hashes de 17 originales contra los objetos históricos sin coincidencias. Carpeta Evidencia excluida. Inventario privado con OCR y revisión visual, sin copiar originales. Chrome confirmó las credenciales de Cisco e Internet Society. El canal de YouTube no mostró listas públicas.
+
+## Fase 2 · catálogo y currículums
+
+El commit e455cee añade perfil, casos, contactos, nueve extractos revisados y dos credenciales de verificación pública. Se comprobaron 74 rutas, 888 vistas con Chrome, 77 HTML y 9533 referencias locales. Se renderizaron seis PDF y seis DOCX de dos páginas. Studio se prueba en loopback y queda separado de la exportación.
+
+## Fase 2 · Studio y publicación
+
+Se comprobó la restauración con integridad, las restricciones del servidor de loopback y la validación de imagen y PDF. Una copia temporal sin remoto permitió probar la preparación, la previsualización y el commit sin alterar el catálogo real. Se extrajeron la validación Zod del código enviado al navegador y una variante intermedia de las capturas de proyectos. El catálogo final añade la nota sobre inventario. Los resultados posteriores al despliegue se consultan por SHA en GitHub Actions.

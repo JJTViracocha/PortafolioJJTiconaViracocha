@@ -27,3 +27,9 @@ En otra terminal, exporta la misma variable NEXT_PUBLIC_BASE_PATH y ejecuta `npm
 - Cada push a main activa .github/workflows/pages.yml. Comprueba los resultados en Actions. Solo se despliega out. Para volver a una versión anterior usa git revert sobre el commit correspondiente y vuelve a subir main.
 
 [Registro de trabajo](docs/PROGRESO.md)
+
+## Fase 2 · JJTV Studio
+
+Ejecuta `npm run studio` y abre http://127.0.0.1:4317. Se recomienda Node 24. El estado privado del editor, si existe, se mantiene por separado del JSON público. Usa un único flujo de edición a la vez. Ejecuta `npm run studio:test` para probar el servidor en un directorio temporal.
+
+Consulta la [guía de actualización y restauración](GUIA_DE_ACTUALIZACION.md), la [arquitectura, seguridad y publicación](docs/OPERACION.md) y el [estado de la fase 2](PROGRESO.md).

@@ -1,0 +1,12 @@
+# Fase 2 · Julian Viracocha
+
+El [registro histórico](docs/PROGRESO.md) conserva las decisiones anteriores. La [guía de Studio](GUIA_DE_ACTUALIZACION.md) explica cómo actualizar sin mezclar borradores y contenido público.
+
+- Se verificó el punto de partida 5082edd. Se analizaron los proyectos locales y 17 fotografías. Los originales no están versionados. El inventario permanece en private/inventario.json.
+- Se actualizaron los dos idiomas, el perfil, estudios, actividad comercial, casos de estudio, idiomas, objetivos y capacidades. El catálogo incluye dos credenciales digitales y nueve extractos documentales.
+- Los seis CV se generan en PDF y DOCX desde el catálogo. El teléfono se excluye por defecto. Se añadió una tarjeta de contacto con QR y vCard.
+- Studio usa 127.0.0.1, almacenamiento local, revisión de evidencias, copias y publicación confirmada. Se probaron CRUD, carga, restauración, rechazo de origen externo, CSRF y enlaces simbólicos.
+- La primera matriz de la fase 2 pasó las 888 vistas locales. Las capturas y los informes no forman parte del despliegue. Consulta la última ejecución de main en Actions para el estado público.
+- Para continuar ejecuta npm run studio y revisa los datos pendientes en [Operación](docs/OPERACION.md).
+
+El ensayo de Studio en un repositorio temporal sin remoto verificó la exclusión de un borrador, la ocultación de los canales telefónicos, la generación, la vista previa y un commit local. Se incorporó una nota técnica bilingüe sobre el inventario y la comparación de CV. El flujo completo de la versión final queda registrado en Actions.
