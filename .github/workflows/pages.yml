@@ -4,6 +4,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "23 4 * * *"
 permissions:
   contents: read
 concurrency:
@@ -25,6 +27,19 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Edad local de La Paz
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          PRIVATE_BIRTH: ${{ secrets.PROFILE_BIRTH }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs'
+          const b=process.env.PRIVATE_BIRTH?.trim()
+          if(b){
+            const d=new Date().toLocaleDateString('sv-SE',{timeZone:'America/La_Paz'})
+            fs.appendFileSync(process.env.GITHUB_ENV,'PROFILE_AGE='+(Number(d.slice(0,4))-Number(b.slice(0,4))-Number(d.slice(5)<b.slice(5)))+'\n')
+          }
+          NODE
       - run: npm run verify
       - run: npm audit --audit-level=high
       - run: |

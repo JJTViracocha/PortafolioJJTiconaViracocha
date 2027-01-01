@@ -1,3 +1,4 @@
+import { word } from "./documents.mjs";
 import { PDFDocument, PDFName, PDFString, StandardFonts, rgb } from "pdf-lib";
 import fs from "node:fs";
 import { items, profile } from "../src/data.ts";
@@ -15,7 +16,13 @@ for (const lang of langs)
       ink = rgb(0.09, 0.09, 0.13);
     let page = pdf.addPage([595, 842]),
       y = 808;
-    for (const { kind, text } of resume(lang, f, items, profile)) {
+    const rows = resume(lang, f, items, profile);
+    await word("public/documents/cv/" + f + "-" + lang + ".docx", rows);
+    for (const { kind, text, link } of rows) {
+      if (kind === "page") {
+        page = pdf.addPage([595, 842]);
+        y = 808;
+      }
       const font = ["text", "meta"].includes(kind) ? regular : bold;
       const size =
         (
@@ -23,9 +30,9 @@ for (const lang of langs)
             string,
             number
           >
-        )[kind] || 11;
+        )[kind] || 11.5;
       const color = ["heading", "role"].includes(kind) ? red : ink;
-      y -= kind === "heading" ? 12 : kind === "title" ? 6 : 3;
+      y -= kind === "heading" ? 16 : kind === "title" ? 8 : 3;
       const lines: string[] = [];
       for (const word of text.split(" ")) {
         if (
@@ -41,28 +48,27 @@ for (const lang of langs)
       }
       for (const value of lines) {
         y -= size + 3;
-        if (kind === "meta")
-          for (const link of Object.values(profile.social)) {
-            const index = value.indexOf(link);
-            if (index < 0) continue;
-            const x = 38 + font.widthOfTextAtSize(value.slice(0, index), size);
-            page.node.addAnnot(
-              pdf.context.register(
-                pdf.context.obj({
-                  Type: "Annot",
-                  Subtype: "Link",
-                  Rect: [
-                    x,
-                    y - 2,
-                    x + font.widthOfTextAtSize(link, size),
-                    y + size,
-                  ],
-                  Border: [0, 0, 0],
-                  A: { S: PDFName.of("URI"), URI: PDFString.of(link) },
-                }),
-              ),
-            );
-          }
+        if (link) {
+          const index = 0;
+          if (index < 0) continue;
+          const x = 38 + font.widthOfTextAtSize(value.slice(0, index), size);
+          page.node.addAnnot(
+            pdf.context.register(
+              pdf.context.obj({
+                Type: "Annot",
+                Subtype: "Link",
+                Rect: [
+                  x,
+                  y - 2,
+                  x + font.widthOfTextAtSize(value, size),
+                  y + size,
+                ],
+                Border: [0, 0, 0],
+                A: { S: PDFName.of("URI"), URI: PDFString.of(link) },
+              }),
+            ),
+          );
+        }
         page.drawText(value, { x: 38, y, font, size, color });
       }
       if (kind === "heading") {

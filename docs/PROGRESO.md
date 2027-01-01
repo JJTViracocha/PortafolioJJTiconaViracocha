@@ -22,3 +22,7 @@ Se añadieron variantes de imagen de 624 px en scripts/thumbnails.mjs y dimensio
 Pendientes de información del autor: contacto profesional adicional, confirmación de semestres, libros, playlists, credenciales, diplomas, cursos, logros y artículos. No se publicaron ejemplos ficticios. Se eligió el catálogo local y la CLI sin añadir un servidor de edición.
 
 La segunda matriz local sobre las imágenes optimizadas volvió a pasar las 576 vistas. En una prueba adicional de Firefox se observó un salto de línea en el monograma. Se fijó su ancho mínimo al contenido y se actualizaron las acciones de checkout, Node y artefactos para retirar la dependencia de Node 20.
+
+## Fase 2 · revisión inicial
+
+Se partió de 5082edd. Se verificaron los hashes de 17 originales contra los objetos históricos sin coincidencias. Carpeta Evidencia excluida. Inventario privado con OCR y revisión visual, sin copiar originales. Chrome confirmó las credenciales de Cisco e Internet Society. El canal de YouTube no mostró listas públicas.

@@ -6,6 +6,9 @@ const mime = {
   ".css": "text/css",
   ".js": "application/javascript",
   ".json": "application/json",
+  ".vcf": "text/vcard",
+  ".docx":
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   ".pdf": "application/pdf",
   ".png": "image/png",
   ".webp": "image/webp",

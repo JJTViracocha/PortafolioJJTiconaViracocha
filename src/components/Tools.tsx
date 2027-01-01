@@ -91,6 +91,9 @@ export function Cv({ l, profile, items }: Props) {
           <Download />
           PDF
         </a>
+        <a className="btn" download href={file.replace(".pdf", ".docx")}>
+          DOCX
+        </a>
         <button className="btn" onClick={() => show(!preview)}>
           {preview ? "Web" : "PDF"}
         </button>

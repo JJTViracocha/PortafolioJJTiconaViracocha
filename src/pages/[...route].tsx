@@ -2,13 +2,14 @@ import type { GetStaticProps, GetStaticPaths } from "next";
 import Head from "next/head";
 import { langs, path, site, type Lang, type Item } from "../model";
 import { pages, routes, url, type Page } from "../routes";
-import { items, profile, posts, years } from "../data";
+import { items, profile, posts, years, birth } from "../data";
 import Portfolio from "../components/Portfolio";
 export type Props = {
   l: Lang;
   page: Page;
   id: string;
   years: number | null;
+  birthday: string;
   items: Item[];
   profile: typeof profile;
   post: string;
@@ -32,9 +33,49 @@ export const getStaticProps: GetStaticProps<Props> = ({ params }) => {
     props: {
       l,
       ...match,
-      items,
-      profile,
-      years,
+      items: items
+        .map((i) => {
+          const full =
+            i.id === match.id ||
+            i.section === match.page ||
+            match.page === "cv" ||
+            match.page === "credentials" ||
+            [
+              "about",
+              "interests",
+              "skills",
+              "security",
+              "experience",
+              "timeline",
+              "education",
+            ].includes(match.page);
+          return full
+            ? { ...i, article: undefined }
+            : { ...i, article: undefined, details: [], bullets: [] };
+        })
+        .map((i) => JSON.parse(JSON.stringify(i))),
+      profile: {
+        ...profile,
+        social: Object.fromEntries(
+          Object.entries(profile.social).filter(
+            ([key]) =>
+              ["GitHub", "LinkedIn"].includes(key) ||
+              match.page === "contact" ||
+              (match.page === "interests" && key === "YouTube") ||
+              (match.page === "cv" &&
+                (key === "Email" ||
+                  (key === "Tel" &&
+                    Object.values(profile.cv).some((c) => c.tel)))),
+          ),
+        ),
+        cv: match.page === "cv" ? profile.cv : {},
+        civil:
+          profile.showCivil && match.page === "about"
+            ? profile.civil
+            : { es: "", en: "" },
+      },
+      years: match.page === "about" ? years : null,
+      birthday: profile.showBirth && match.page === "about" ? birth : "",
       post: posts[match.id]?.[l] || "",
     },
   };
@@ -48,6 +89,7 @@ export default function View(props: Props) {
     profile.short +
     (page === "home" ? " | " + profile.role[l] : "");
   const description =
+    (page === "home" ? profile.seo[l] : "") ||
     item?.body[l] ||
     (page === "home" ? profile.name : pages[page][l === "es" ? 0 : 1]) +
       " · " +
@@ -60,15 +102,30 @@ export default function View(props: Props) {
     name: profile.name,
     alternateName: profile.short,
     url: site + url(l, "home"),
-    sameAs: Object.values(profile.social).filter((x) => x.startsWith("https:")),
+    sameAs: [profile.social.GitHub, profile.social.LinkedIn].filter(Boolean),
+    knowsLanguage: items
+      .filter((i) => i.section === "languages")
+      .map((i) => i.title[l]),
+    homeLocation: { "@type": "Place", name: profile.location },
   };
   const schema = {
     "@context": "https://schema.org",
     ...(item
       ? {
-          "@type": page === "blog" ? "BlogPosting" : "CreativeWork",
+          "@type":
+            page === "blog"
+              ? "BlogPosting"
+              : page === "credentials"
+                ? "EducationalOccupationalCredential"
+                : "CreativeWork",
           name: item.title[l],
-          author: person,
+          ...(page === "credentials"
+            ? {
+                recognizedBy: { "@type": "Organization", name: item.issuer },
+                credentialCategory: item.category?.[l],
+                sameAs: item.verify,
+              }
+            : { author: person }),
           url: canonical,
           description,
         }
@@ -77,6 +134,7 @@ export default function View(props: Props) {
   return (
     <>
       <Head>
+        <style>{":root{--red:" + profile.accent + "}"}</style>
         <title>{title}</title>
         <meta name="description" content={description} />
         <link rel="icon" href={path("/branding/favicon.svg")} />

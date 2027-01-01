@@ -24,6 +24,8 @@ export const sections = [
   "security",
   "business",
   "interests",
+  "capabilities",
+  "languages",
 ] as const;
 export const label = z
   .object({ es: z.string().trim().min(1), en: z.string().trim().min(1) })
@@ -36,16 +38,43 @@ const local = z
 export const link = z
   .string()
   .regex(/^(https:\/\/[^\s]+|mailto:[^\s@]+@[^\s@]+)$/);
-export const profileSchema = z.object({
-  name: z.string(),
-  short: z.string(),
-  role: label,
-  location: z.string(),
-  social: z.record(z.string(), link),
-  photo: z.union([local, z.literal("")]),
-  showAge: z.boolean(),
-  intro: label,
-});
+export const profileSchema = z
+  .object({
+    name: z.string(),
+    short: z.string(),
+    role: label,
+    location: z.string(),
+    social: z.record(
+      z.string().regex(/^[A-Za-z0-9 _-]+$/),
+      z.union([link, z.string().regex(/^tel:\+\d{7,15}$/)]),
+    ),
+    showCivil: z.boolean(),
+    showBirth: z.boolean(),
+    civil: label,
+    nationality: label,
+    seo: label,
+    available: z.boolean(),
+    accent: z.string().regex(/^#[0-9a-f]{6}$/i),
+    hidden: z.array(z.string()),
+    cv: z.record(
+      z.string().regex(/^(general|security|software)-(es|en)$/),
+      z
+        .object({
+          tel: z.boolean().optional(),
+          projects: z.array(z.string()).optional(),
+          experience: z.array(z.string()).optional(),
+          credentials: z.array(z.string()).optional(),
+          technologies: z.array(z.string()).optional(),
+          summary: z.string().optional(),
+          contacts: z.array(z.string()).optional(),
+        })
+        .strict(),
+    ),
+    photo: z.union([local, z.literal("")]),
+    showAge: z.boolean(),
+    intro: label,
+  })
+  .strict();
 const date = z
   .string()
   .regex(/^\d{4}(-(?:0[1-9]|1[012])(-(?:0[1-9]|[12]\d|3[01]))?)?$/)
@@ -75,6 +104,12 @@ export const entry = z
     credentialId: z.string().optional(),
     verify: link.optional(),
     author: z.string().optional(),
+    related: z.array(z.string()).default([]),
+    alt: label.optional(),
+    article: label.optional(),
+    language: z.string().optional(),
+    quote: label.optional(),
+    bullets: z.array(label).default([]),
     favorite: z.boolean().optional(),
     progress: z.number().min(0).max(100).optional(),
     rating: z.number().min(0).max(5).optional(),

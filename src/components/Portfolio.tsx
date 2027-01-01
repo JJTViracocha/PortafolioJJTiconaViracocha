@@ -1,3 +1,4 @@
+import Contact from "./Contact";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
@@ -39,6 +40,25 @@ export default function Portfolio(props: Props) {
   const href = (k: Page, s = "") => path(url(l, k, s));
   const group = (...s: string[]) => items.filter((i) => s.includes(i.section));
   const projects = group("projects");
+  const isCredential = (i: Item) =>
+    ["certifications", "courses", "diplomas", "achievements"].includes(
+      i.section,
+    );
+  const relatedLinks = (i: Item) => (
+    <div className="relations">
+      {projects
+        .filter(
+          (x) =>
+            i.related.includes(x.id) ||
+            (isCredential(i) && x.tags.some((s) => i.tags.includes(s))),
+        )
+        .map((x) => (
+          <a className="inline" key={x.id} href={href("projects", x.id)}>
+            {x.title[l]} ↗
+          </a>
+        ))}
+    </div>
+  );
   const dialog = useRef<HTMLDialogElement>(null);
   const [theme, setTheme] = useState(0),
     [menu, setMenu] = useState(false),
@@ -64,13 +84,15 @@ export default function Portfolio(props: Props) {
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, [l]);
-  const social = Object.entries(p.social).map(([label, link]) => (
-    <a className="inline" key={label} href={link}>
-      {label === "GitHub" && <Github size={18} />}
-      {label}
-      <ArrowUpRight size={15} />
-    </a>
-  ));
+  const social = Object.entries(p.social)
+    .filter(([key]) => ["LinkedIn", "GitHub"].includes(key))
+    .map(([label, link]) => (
+      <a className="inline" key={label} href={link}>
+        {label === "GitHub" && <Github size={18} />}
+        {label}
+        <ArrowUpRight size={15} />
+      </a>
+    ));
   function link(k: Page) {
     return (
       <a key={k} href={href(k)} aria-current={page === k ? "page" : undefined}>
@@ -153,7 +175,7 @@ export default function Portfolio(props: Props) {
               <a key={src} href={path(src)}>
                 <img
                   loading="lazy"
-                  alt={i.title[l] + " " + (n + 1)}
+                  alt={i.alt?.[l] || i.title[l] + " " + (n + 1)}
                   src={path(src)}
                 />
               </a>
@@ -221,6 +243,19 @@ export default function Portfolio(props: Props) {
                 </small>
                 <h3>{i.title[l]}</h3>
                 <p>{i.body[l]}</p>
+                {!brief && (
+                  <>
+                    {i.bullets.length > 0 && (
+                      <ul>
+                        {i.bullets.map((b) => (
+                          <li key={b.es}>{b[l]}</li>
+                        ))}
+                      </ul>
+                    )}
+                    {i.quote && <blockquote>{i.quote[l]}</blockquote>}
+                    {relatedLinks(i)}
+                  </>
+                )}
                 {i.progress != null && (
                   <progress
                     value={i.progress}
@@ -279,7 +314,11 @@ export default function Portfolio(props: Props) {
           (kind === "blog"
             ? i.tags.includes(filter)
             : (i.category?.[l] || i.title[l]) === filter)) &&
-        match([i.title[l], i.body[l], ...i.tags].join(" ")),
+        match(
+          [i.title[l], i.body[l], i.issuer, i.author, i.date, ...i.tags].join(
+            " ",
+          ),
+        ),
     );
     return (
       <>
@@ -311,6 +350,35 @@ export default function Portfolio(props: Props) {
               "No matches. Try another term.",
             )}
           </p>
+        ) : kind === "credentials" ? (
+          <div className="archive">
+            {filtered.map((i) => (
+              <a className="record" key={i.id} href={href("credentials", i.id)}>
+                {i.images.length ? (
+                  <img
+                    loading="lazy"
+                    src={path(i.images[0])}
+                    alt={i.alt?.[l] || ""}
+                  />
+                ) : (
+                  <ShieldCheck size={64} />
+                )}
+                <div>
+                  <small>
+                    {i.issuer} · {i.date}
+                  </small>
+                  <h2>{i.title[l]}</h2>
+                  <p>
+                    {i.category?.[l]} ·{" "}
+                    {i.verify
+                      ? t("Verificación en línea", "Online verification")
+                      : t("Extracto documental", "Document excerpt")}
+                  </p>
+                </div>
+                <ArrowUpRight />
+              </a>
+            ))}
+          </div>
         ) : kind === "skills" ? (
           filtered.map((i) => (
             <section className="skill" id={i.id} key={i.id}>
@@ -318,28 +386,46 @@ export default function Portfolio(props: Props) {
               {i.tags
                 .filter((s) => match(i.title[l]) || match(s))
                 .map((s) => {
-                  const related = projects.filter((x) => x.tags.includes(s));
+                  const related = items.filter(
+                    (x) =>
+                      (x.section === "projects" || isCredential(x)) &&
+                      x.tags.includes(s),
+                  );
                   const used = related.some((x) =>
                     [
                       "jj-intellisoft",
                       "viracochatyres",
                       "canchas",
                       "android",
+                      "artesanias",
                     ].includes(x.id),
                   );
                   return (
                     <div key={s}>
                       <b>{s}</b>
                       <small>
-                        {used
-                          ? t("En proyectos", "Project use")
-                          : related.length
-                            ? t("Formación académica", "Academic work")
-                            : t("Área de interés", "Area of interest")}
+                        {s === "Electrónica"
+                          ? t("Formación técnica", "Technical training")
+                          : related.some(isCredential) && !used
+                            ? t(
+                                "Formación complementaria",
+                                "Additional training",
+                              )
+                            : used
+                              ? t("En proyectos", "Project use")
+                              : related.length
+                                ? t("Formación académica", "Academic work")
+                                : t("Área de interés", "Area of interest")}
                       </small>
                       <div>
                         {related.map((x) => (
-                          <a key={x.id} href={href("projects", x.id)}>
+                          <a
+                            key={x.id}
+                            href={href(
+                              isCredential(x) ? "credentials" : "projects",
+                              x.id,
+                            )}
+                          >
                             {x.title[l]} ↗{" "}
                           </a>
                         ))}
@@ -363,7 +449,9 @@ export default function Portfolio(props: Props) {
         <div className="bio">
           <a className="available" href={href("contact")}>
             <i />
-            {t("Disponible para oportunidades", "Open to opportunities")}
+            {p.available
+              ? t("Disponible para oportunidades", "Open to opportunities")
+              : t("Contacto", "Contact")}
             <ArrowUpRight size={14} />
           </a>
           <h1>
@@ -480,23 +568,27 @@ export default function Portfolio(props: Props) {
     ...keys.map((k) => [name(k), href(k), ""]),
     ...items.map((i) => [
       i.title[l],
-      i.section === "projects" || i.section === "blog"
-        ? href(i.section, i.id)
-        : href(
-            keys.includes(i.section as Page)
-              ? (i.section as Page)
-              : ["music", "books"].includes(i.section)
-                ? "interests"
-                : i.section === "laboratories"
-                  ? "security"
-                  : i.section === "publications"
-                    ? "blog"
-                    : ["volunteering", "testimonials"].includes(i.section)
-                      ? "experience"
-                      : "education",
-          ) +
-          "#" +
-          i.id,
+      isCredential(i)
+        ? href("credentials", i.id)
+        : ["languages", "capabilities"].includes(i.section)
+          ? href(i.section === "languages" ? "about" : "skills") + "#" + i.id
+          : i.section === "projects" || i.section === "blog"
+            ? href(i.section, i.id)
+            : href(
+                keys.includes(i.section as Page)
+                  ? (i.section as Page)
+                  : ["music", "books"].includes(i.section)
+                    ? "interests"
+                    : i.section === "laboratories"
+                      ? "security"
+                      : i.section === "publications"
+                        ? "blog"
+                        : ["volunteering", "testimonials"].includes(i.section)
+                          ? "experience"
+                          : "education",
+              ) +
+              "#" +
+              i.id,
       i.tags.join(" "),
     ]),
   ];
@@ -531,7 +623,15 @@ export default function Portfolio(props: Props) {
             .join(" / ")}
         </small>
         <p className="lead">{current.body[l]}</p>
+        {page === "credentials" && (
+          <p>
+            {current.issuer} · {current.language || t("Español", "Spanish")} ·{" "}
+            {current.status?.[l]}
+            {current.end ? " / " + current.end : ""}
+          </p>
+        )}
         {tags(current)}
+        {relatedLinks(current)}
         {current.featured && current.images.length > 0 && (
           <figure className="showcase">
             {media(current)}
@@ -564,7 +664,7 @@ export default function Portfolio(props: Props) {
         {(!current.featured || !current.images.length) && media(current)}
         {post && <Article text={post} es={es} />}
         <Copy es={es} />
-        {group(page).length > 1 && (
+        {page !== "credentials" && group(page).length > 1 && (
           <section className="blockSection">
             {heading(t("También te puede interesar", "Related work"))}
             {cards(
@@ -588,11 +688,15 @@ export default function Portfolio(props: Props) {
         </h1>
         {page === "about" && (
           <p className="lead">
-            {p.name} · {p.location}
+            {p.name} · {p.location} · {p.nationality[l]}
+            {p.showCivil ? " · " + p.civil[l] : ""}
+            {props.birthday ? " · " + props.birthday : ""}
             {years !== null ? " · " + years + t(" años", " years old") : ""}
           </p>
         )}
-        {page === "projects" ? (
+        {page === "credentials" ? (
+          listing(credentials, "credentials")
+        ) : page === "projects" ? (
           listing(projects, "projects")
         ) : page === "skills" ? (
           listing(group("skills"), "skills")
@@ -621,8 +725,43 @@ export default function Portfolio(props: Props) {
             </div>
             {rows(group("publications"))}
           </>
+        ) : page === "about" ? (
+          <>
+            <blockquote className="manifest">
+              {t(
+                "Desarrollar. Proteger. Innovar.",
+                "Develop. Secure. Innovate.",
+              )}
+            </blockquote>
+            {rows(group("about"))}
+            {heading(t("Idiomas", "Languages"))}
+            {rows(group("languages"))}
+            <div className="actions">
+              {social}
+              {link("timeline")}
+              {link("goals")}
+              {link("contact")}
+            </div>
+          </>
+        ) : page === "timeline" ? (
+          <>
+            <div className="actions">
+              {group("timeline").map((i) => (
+                <a key={i.id} href={"#" + i.id}>
+                  {i.title[l]} ↘
+                </a>
+              ))}
+            </div>
+            {rows(group(page))}
+          </>
         ) : (
           rows(group(page))
+        )}
+        {page === "skills" && (
+          <>
+            {heading(t("Capacidades en práctica", "Capabilities in practice"))}
+            {rows(group("capabilities"))}
+          </>
         )}
         {page === "education" && credentials.length > 0 && (
           <>
@@ -632,14 +771,26 @@ export default function Portfolio(props: Props) {
                 "Credentials and continuing education",
               ),
             )}
-            {listing(credentials)}
+            <a className="btn red" href={href("credentials")}>
+              {name("credentials")} · {credentials.length} <ArrowRight />
+            </a>
           </>
         )}
         {page === "experience" && rows(group("volunteering", "testimonials"))}
         {page === "business" && (
           <>{cards(projects.filter((i) => i.featured))}</>
         )}
-        {page === "interests" && listing(group("books", "music"))}
+        {page === "interests" && (
+          <>
+            {group("books", "music").length > 0 &&
+              listing(group("books", "music"))}
+            {p.social.YouTube && (
+              <a className="btn" href={p.social.YouTube}>
+                YouTube ↗
+              </a>
+            )}
+          </>
+        )}
         {page === "security" && (
           <>
             <p className="lead">
@@ -661,7 +812,7 @@ export default function Portfolio(props: Props) {
             <Converter es={es} />
           </>
         )}
-        {page === "contact" && <div className="actions">{social}</div>}
+        {page === "contact" && <Contact {...props} />}
         {page === "timeline" &&
           rows(
             group("achievements", "experience", "education", "certifications")

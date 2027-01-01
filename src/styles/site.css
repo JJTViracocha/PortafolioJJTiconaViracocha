@@ -972,3 +972,144 @@ figcaption {
 .projects .blockSection .cards:has(.compact) .card:not(.compact) {
   max-width: 615px;
 }
+.manifest {
+  font-size: clamp(30px, 5vw, 64px);
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.06em;
+  line-height: 1.08;
+  margin: 60px 0;
+}
+.about .rows article {
+  grid-template-columns: 8% 1fr;
+  padding: 42px 0;
+}
+.about .rows article > div + div {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  gap: 22px;
+}
+.about .rows h3 {
+  margin: 0;
+}
+.about .rows p {
+  line-height: 1.85;
+}
+.about .rows article > div + div > :not(h3, p) {
+  grid-column: 2;
+}
+.rows ul {
+  list-style: disc;
+  margin: 14px 22px;
+}
+.rows blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 20px;
+  font-size: 20px;
+  margin: 30px 0;
+}
+.relations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 16px;
+  font-weight: 700;
+}
+.relations:empty {
+  display: none;
+}
+.record {
+  display: grid;
+  grid-template-columns: minmax(130px, 24%) 1fr auto;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 30px 0;
+  gap: 36px;
+}
+.record > img,
+.record > svg:first-child {
+  background: #f4f4f6;
+  object-fit: contain;
+  width: 100%;
+  height: 156px;
+  padding: 10px;
+}
+.record > svg:first-child {
+  color: #c20b2a;
+  padding: 38px;
+}
+.record h2,
+.contactGrid h2 {
+  font-size: clamp(23px, 2.2vw, 34px);
+  margin: 10px 0;
+}
+.record:hover {
+  color: var(--accent);
+}
+.credentials .gallery img {
+  max-height: 680px;
+  object-fit: contain;
+}
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 8%;
+  margin-top: 46px;
+  align-items: start;
+}
+.contactGrid section {
+  margin-bottom: 46px;
+}
+.contactGrid aside {
+  padding: 32px;
+  background: var(--surface);
+}
+.contactGrid img {
+  margin: 28px 0;
+}
+.channel,
+.channel a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.channel {
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+.channel a {
+  flex: 1;
+}
+.contact .rows article {
+  padding: 16px 0;
+}
+@media (max-width: 720px) {
+  .contactGrid,
+  .about .rows article > div + div,
+  .about .rows article {
+    display: block;
+  }
+  .contactGrid h2,
+  .about .rows h3 {
+    margin: 10px 0 14px;
+  }
+  .record {
+    grid-template-columns: 82px 1fr;
+    gap: 16px;
+  }
+  .record h2 {
+    font-size: 20px;
+  }
+  .record > img,
+  .record > svg:first-child {
+    height: 98px;
+    padding: 4px;
+  }
+  .record > svg:last-child {
+    display: none;
+  }
+  .contactGrid aside {
+    padding: 20px;
+  }
+}
