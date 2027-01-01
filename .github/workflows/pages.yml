@@ -48,7 +48,7 @@ jobs:
           curl --retry 8 --retry-connrefused -fsS "http://127.0.0.1:3000$NEXT_PUBLIC_BASE_PATH/es/" -o /dev/null
           npm run e2e
           npx --yes lighthouse "http://127.0.0.1:3000$NEXT_PUBLIC_BASE_PATH/es/" --chrome-flags="--headless --no-sandbox" --output=html --output-path=.cache/screens/lighthouse.html
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: pruebas
