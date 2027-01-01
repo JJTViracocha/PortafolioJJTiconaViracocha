@@ -23,3 +23,5 @@ El sitemap contiene las rutas localizadas. Se usan URL canónicas, hreflang, Ope
 ## Pendientes del autor
 
 Confirmar si interesa mostrar fotografía, material histórico escolar adicional, libros, música, artículos y certificados nuevos. La institución de secundaria sigue la denominación facilitada por el autor. El diploma respalda el bachillerato y su emisión, sin precisar fecha de ingreso. Las previsiones universitarias no son títulos obtenidos. No se atribuye el certificado de pedagogía sin nombre. No se presupone titularidad de negocios, nivel CEFR ni empleo remunerado por los ejercicios.
+
+La versión 2.1 incorpora verificación por etiqueta en la raíz desde Perfil y redes. Consulta la guía de actualización. El artefacto incluye version.json con el SHA de Actions. Studio exige confirmación adicional para incluir commits locales previos y comprueba la referencia remota antes de enviar.

@@ -53,7 +53,7 @@ jobs:
         with:
           name: pruebas
           path: .cache/screens
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: out
@@ -69,7 +69,7 @@ jobs:
       name: github-pages
       url: ${{ steps.publish.outputs.page_url }}
     steps:
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: publish
       - uses: actions/checkout@v6
         with:

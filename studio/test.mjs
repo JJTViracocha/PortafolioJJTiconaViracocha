@@ -77,6 +77,13 @@ test("Studio aislado: CRUD, origen, CSRF, restauración y archivos", async (t) =
   const data = fs
     .readFileSync("public/branding/knot-480.webp")
     .toString("base64");
+  const portrait = { name: "Retrato.webp", data };
+  await call("portrait", portrait, {}, 400);
+  await call("portrait", { ...portrait, confirm: "APROBAR" });
+  r = await call("load");
+  assert.equal(r.state.media[0].approved, true);
+  await call("restore", { id: r.history[0].id, confirm: "RESTAURAR" });
+  r = await call("load");
   await call("upload", { name: "foto.webp", data });
   r = await call("load");
   assert.equal(r.state.media[0].approved, false);

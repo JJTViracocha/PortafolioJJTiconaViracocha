@@ -69,6 +69,11 @@ export const profileSchema = z
         })
         .strict(),
     ),
+    google: z
+      .string()
+      .regex(/^[\w-]{0,160}$/)
+      .optional(),
+    aboutPhoto: z.boolean().optional(),
     photo: z.union([local, z.literal("")]),
     showAge: z.boolean(),
     intro: label,

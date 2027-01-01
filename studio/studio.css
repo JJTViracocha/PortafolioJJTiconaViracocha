@@ -365,3 +365,37 @@ iframe {
 .hero button:hover {
   color: var(--red);
 }
+fieldset {
+  min-width: 0;
+  border: 1px solid #8886;
+  border-radius: 12px;
+  margin: 14px 0;
+  padding: 14px;
+}
+#crop canvas {
+  display: block;
+  max-height: 380px;
+  max-width: 100%;
+  margin: 18px auto;
+}
+select {
+  max-width: 100%;
+}
+summary {
+  cursor: pointer;
+}
+#modal h3 {
+  font-size: 1.65rem;
+}
+#modal details {
+  padding: 14px 0;
+  border-top: 1px solid #8884;
+}
+#modal details[open] summary {
+  margin-bottom: 16px;
+}
+#modal .bar:last-of-type {
+  position: sticky;
+  bottom: 0;
+  background: Canvas;
+}

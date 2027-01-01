@@ -117,9 +117,36 @@ function openForm(html) {
   dialog.showModal();
   dialog.scrollTop = 0;
 }
-$("#close").onclick = () => dialog.close();
+let dirty = false;
+function changed() {
+  dirty = true;
+  $("#crumb").textContent = nav[current] + " · Sin guardar";
+}
+function discard() {
+  if (dirty && !confirm("¿Descartar los cambios sin guardar?")) return false;
+  dirty = false;
+  $("#crumb").textContent = nav[current];
+  return true;
+}
+document.addEventListener("input", (e) => {
+  if (e.target.id === "cv") return;
+  if (dialog.open || current === 2 || current === 8) changed();
+});
+window.onbeforeunload = (e) => {
+  if (dirty) {
+    e.preventDefault();
+    e.returnValue = true;
+  }
+};
+dialog.oncancel = (e) => {
+  if (!discard()) e.preventDefault();
+};
+$("#close").onclick = () => {
+  if (discard()) dialog.close();
+};
 async function refresh() {
   data = await api("load");
+  dirty = false;
   state = data.state;
   render(current);
 }
@@ -147,6 +174,7 @@ $("nav")
   );
 $("#publish").onclick = () => render(10);
 function render(i) {
+  if (!discard()) return;
   current = i;
   $("#crumb").textContent = nav[i];
   $("nav")
@@ -254,13 +282,17 @@ function catalog() {
   $("#new").onclick = () => edit(-1, false, { section: filter || group[0] });
   if (current === 6) {
     $("#import").innerHTML =
-      '<div class="bar"><input placeholder="Título o ISBN" id="isbn"><button id="lookup">Buscar en Open Library</button></div><div id="books"></div>';
+      '<div class="bar"><input placeholder="Título, autor o ISBN" id="isbn"><button id="lookup">Buscar en Open Library</button></div><div id="books"></div>';
     $("#lookup").onclick = async () => {
       if (!val("isbn")) return;
       const r = await fetch(
         "https://openlibrary.org/search.json?limit=5&q=" +
           encodeURIComponent(val("isbn")),
       );
+      if (!r.ok)
+        throw Error(
+          "Open Library no respondió. Puedes crear una ficha manualmente.",
+        );
       const docs = (await r.json()).docs;
       $("#books").innerHTML =
         docs
@@ -277,6 +309,10 @@ function catalog() {
               edit(-1, false, {
                 section: "books",
                 author: docs[i].author_name?.join(", "),
+                tags: docs[i].subject?.slice(0, 2) || [],
+                links: /^\/works\/OL\d+W$/.test(docs[i].key)
+                  ? { "Open Library": "https://openlibrary.org" + docs[i].key }
+                  : {},
                 title: { es: docs[i].title, en: docs[i].title },
               })),
         );
@@ -284,80 +320,268 @@ function catalog() {
   }
   if (current === 7) {
     $("#import").innerHTML =
-      '<details><summary>Importar enlaces, CSV o Google Takeout</summary><p>Solo se extraen enlaces de YouTube. Elige uno para crear una ficha privada.</p><input type="file" id="takeout"><textarea id="urls"></textarea><button id="parse">Revisar selección</button><div id="results"></div></details>';
+      '<details><summary>Importar enlaces, CSV o Google Takeout</summary><p>Usa CSV con Video ID o URL y columnas Title, Artist y Genre, JSON de Takeout o enlaces de YouTube. Elige uno para crear una ficha privada.</p><input type="file" id="takeout"><textarea id="urls"></textarea><button id="parse">Revisar selección</button><div id="results"></div></details>';
     $("#takeout").onchange = async (e) => {
       const f = e.target.files[0];
       if (f?.size <= 10000000) $("#urls").value = await f.text();
       else tell("Máximo 10 MB");
     };
     $("#parse").onclick = () => {
-      const s = val("urls");
-      const urls = new Set(
-        s.match(
-          /https:\/\/(?:www\.|music\.)?(?:youtube\.com\/(?:watch\?v=|playlist\?list=)|youtu\.be\/)[\w-]+/g,
-        ) || [],
-      );
-      for (const m of s.matchAll(/^"?([\w-]{11})"?,/gm))
-        urls.add("https://www.youtube.com/watch?v=" + m[1]);
-      $("#results").innerHTML =
-        [...urls].map((u) => `<button>${esc(u)}</button>`).join("") ||
-        "No hay enlaces reconocidos";
-      $("#results")
-        .querySelectorAll("button")
-        .forEach(
-          (b) =>
-            (b.onclick = () =>
+      const source = val("urls");
+      if (source.length > 10000000) return tell("Máximo 10 MB");
+      const songs = new Map();
+      function add(value, title = "", artist = "", genre = "") {
+        let u = value?.trim();
+        if (/^[\w-]{11}$/.test(u)) u = "https://www.youtube.com/watch?v=" + u;
+        if (!/^https:\/\//i.test(u)) return;
+        try {
+          const url = new URL(u);
+          if (
+            !/^(?:(?:www|music)\.)?(?:youtube\.com|youtu\.be)$/.test(
+              url.hostname,
+            )
+          )
+            return;
+          const video = url.hostname.endsWith("youtu.be")
+              ? url.pathname.slice(1)
+              : url.searchParams.get("v"),
+            list = url.searchParams.get("list");
+          const key =
+            video && /^[\w-]{11}$/.test(video)
+              ? "watch?v=" + video
+              : list && /^[\w-]+$/.test(list)
+                ? "playlist?list=" + list
+                : "";
+          if (key && !songs.has(key))
+            songs.set(key, {
+              url: "https://www.youtube.com/" + key,
+              title,
+              artist,
+              genre,
+              list: key.startsWith("playlist"),
+            });
+        } catch {}
+      }
+      if (source.startsWith("[") || source.startsWith("{")) {
+        try {
+          const parsed = JSON.parse(source);
+          for (const row of Array.isArray(parsed) ? parsed : [parsed])
+            add(
+              row.titleUrl || row.url || row.videoId,
+              String(row.title || "").replace(/^(Watched |Has visto )/, ""),
+              row.artist,
+              row.genre,
+            );
+        } catch {
+          return tell(
+            "JSON no válido. Selecciona un archivo de Takeout descomprimido.",
+          );
+        }
+      } else {
+        let header = [];
+        for (const line of source.split(/\r?\n/)) {
+          if (line.length > 8192) continue;
+          const cells = line
+            .split(/[,;\t](?=(?:[^"]*"[^"]*")*[^"]*$)/)
+            .map((x) => x.trim().replace(/^"|"$/g, "").replaceAll('""', '"'));
+          if (
+            cells.some((x) =>
+              /^(video id|url|enlace|id de vídeo|video url)$/i.test(x),
+            )
+          ) {
+            header = cells.map((x) => x.toLowerCase());
+            continue;
+          }
+          const column = (re) =>
+            cells[header.findIndex((x) => re.test(x))] || "";
+          add(
+            column(/^(video id|url|enlace|id de vídeo|video url)$/) || cells[0],
+            column(/title|título|canción/),
+            column(/artist/),
+            column(/genre|género/),
+          );
+          for (const m of line.matchAll(/https:\/\/[^\s,";]+/g)) add(m[0]);
+        }
+      }
+      const rows = Array.from(songs.values());
+      let start = 0;
+      function draw() {
+        const results = $("#results");
+        results.innerHTML = rows.length
+          ? `<p>${rows.length} enlaces únicos · ${start + 1}–${Math.min(start + 50, rows.length)}. Elige un enlace, revisa sus datos y guarda como borrador.</p>` +
+            rows
+              .slice(start, start + 50)
+              .map(
+                (x, i) =>
+                  `<div class="row"><a class="grow" href="${esc(x.url)}" target="_blank" rel="noreferrer">${esc(x.title || x.url)}</a><button data-song="${i + start}">Seleccionar</button></div>`,
+              )
+              .join("") +
+            (start ? '<button id="prev">Anterior</button>' : "") +
+            (rows.length > start + 50
+              ? '<button id="next">Siguiente</button>'
+              : "")
+          : "No se reconocieron enlaces de YouTube";
+        if ($("#prev"))
+          $("#prev").onclick = () => {
+            start -= 50;
+            draw();
+          };
+        if ($("#next"))
+          $("#next").onclick = () => {
+            start += 50;
+            draw();
+          };
+        results.querySelectorAll("[data-song]").forEach(
+          (btn) =>
+            (btn.onclick = () => {
+              const x = rows[Number(btn.dataset.song)];
               edit(-1, false, {
                 section: "music",
-                links: { YouTube: b.textContent },
-              })),
+                visibility: "draft",
+                title: { es: x.title, en: x.title },
+                author: x.artist,
+                tags: x.genre ? [x.genre] : [],
+                category: x.list ? { es: "Lista", en: "Playlist" } : undefined,
+                links: { YouTube: x.url },
+              });
+            }),
         );
+      }
+      draw();
     };
   }
 }
-function edit(index, duplicate = false, seed = {}) {
-  const i = structuredClone(state.items[index] || seed),
-    fresh = index < 0 || duplicate;
+
+function problem(t) {
+  $("#problem").textContent = t;
+  $("#problem").scrollIntoView();
+}
+function asset(id, label, value, pdf = false) {
+  const options = { "": "Ninguno" };
+  for (const n of data.assets)
+    if (n.endsWith(".pdf") === pdf) options[n] = n.slice(1);
+  if (!pdf)
+    for (const m of state.media)
+      if (m.approved) options["/images/studio/" + m.id] = m.name;
+  if (value && !options[value]) options[value] = value;
+  return "<label>" + esc(label) + select(id, options, value) + "</label>";
+}
+function repeat(id, label, values = [], fields, get) {
+  const root = $("#" + id);
+  let seq = 0;
+  root.innerHTML = "<button>+ Añadir " + label + "</button>";
+  function add(v) {
+    const k = id + ++seq,
+      row = document.createElement("fieldset");
+    row.id = k + "row";
+    row.innerHTML = fields(k, v) + "<button>Quitar " + label + "</button>";
+    row.lastElementChild.onclick = () => {
+      if (confirm("¿Quitar " + label + "?")) {
+        row.remove();
+        changed();
+      }
+    };
+    root.insertBefore(row, root.lastElementChild);
+  }
+  values.forEach(add);
+  root.lastElementChild.onclick = () => {
+    add();
+    changed();
+  };
+  return () =>
+    Array.from(root.children)
+      .slice(0, -1)
+      .map((el) => get(el.id.slice(0, -3)));
+}
+function edit(index, duplicate = false, seed = {}, creating = false) {
+  const i = structuredClone(
+      Object.keys(seed).length ? seed : state.items[index] || seed,
+    ),
+    fresh = creating || index < 0 || duplicate;
   if (duplicate) {
     i.id += "-copia";
     i.visibility = "draft";
   }
-  const extra = { ...i };
-  for (const key of [
-    "id",
-    "section",
-    "title",
-    "body",
-    "category",
-    "status",
-    "order",
-    "tags",
-    "visibility",
-    "featured",
-    "date",
-    "issuer",
-    "author",
-    "verify",
-    "images",
-    "document",
-    "links",
-    "article",
-    "quote",
-    "details",
-    "alt",
-    "related",
-    "bullets",
-    "end",
-    "language",
-  ])
-    delete extra[key];
+  const types =
+    i.section === "books"
+      ? ["Pendiente|To read", "En lectura|Reading", "Leído|Read"]
+      : i.section === "music"
+        ? ["Canción|Song", "Artista|Artist", "Género|Genre", "Lista|Playlist"]
+        : credentials.includes(i.section)
+          ? [
+              "Certificación profesional|Professional certification",
+              "Insignia digital|Digital badge",
+              "Certificado de finalización|Certificate of completion",
+              "Taller|Workshop",
+              "Seminario|Seminar",
+              "Conferencia|Conference",
+              "Diploma|Diploma",
+              "Reconocimiento|Recognition",
+              "Participación|Participation",
+            ]
+          : [];
   openForm(`<h3>${fresh ? "Nueva ficha" : "Editar ficha"}</h3><div class="bar">${select("kind", names, i.section)}${select("vis", vis, i.visibility || "draft")}</div><div class="grid">${field("id", "ID estable", i.id)}${field("order", "Orden", i.order ?? 100, "number")}${check("featured", "Destacado", i.featured)}</div>
  ${pair("title", "Título", i.title)}${pair("body", "Descripción", i.body, "area")}${pair("category", "Categoría", i.category)}${pair("status", "Estado", i.status)}
  <div class="grid">${field("date", "Fecha · AAAA-MM-DD", i.date)}${field("end", "Fin o expiración", i.end)}${field("tags", "Etiquetas con comas", i.tags?.join(", "))}</div>
  <details id="specific"><summary>Institución, autor y verificación</summary><div class="grid">${field("issuer", "Emisor", i.issuer)}${field("author", "Autor o artista", i.author)}${field("language", "Idioma", i.language)}</div>${field("verify", "URL pública de verificación", i.verify)}</details>
- <details><summary>Imágenes, enlaces y documentos</summary>${field("images", "Rutas de imágenes con comas", i.images?.join(", "))}${pair("alt", "Texto alternativo", i.alt)}${field("document", "PDF público revisado", i.document)}${field("links", "Enlaces · JSON", pretty(i.links || {}), "area")}${field("related", "IDs de proyectos con comas", i.related?.join(", "))}</details>
- <details><summary>Desarrollo, citas y notas</summary>${pair("quote", "Cita", i.quote)}${pair("article", "Texto del blog", i.article, "area")}${field("details", "Apartados · JSON", pretty(i.details || []), "area")}${field("bullets", "Lista bilingüe · JSON", pretty(i.bullets || []), "area")}${field("extra", "Propiedades adicionales · JSON", pretty(extra), "area")}</details>
+ ${types.length ? select("preset", { "": "Elegir clasificación bilingüe", ...Object.fromEntries(types.map((t) => [t, t.split("|")[0]])) }, "") : ""}
+ <details><summary>Galería, enlaces y documentos</summary><div id="images"></div>${pair("alt", "Texto alternativo", i.alt)}${asset("logo", "Logotipo", i.logo)}${asset("document", "PDF público revisado", i.document, true)}<div id="links"></div>${field("credentialId", "Identificador público autorizado", i.credentialId)}</details>
+ <details><summary>Proyectos relacionados</summary><div class="grid">${state.items
+   .filter(
+     (x) =>
+       (x.section === "projects" && x.id !== i.id) || i.related?.includes(x.id),
+   )
+   .map((x) => check("rel-" + x.id, x.title.es, i.related?.includes(x.id)))
+   .join("")}</div></details>
+ <details ${i.section === "books" ? "open" : ""}><summary>Apartados, notas y valoración</summary><div id="details"></div><div id="bullets"></div>${pair("quote", "Cita", i.quote)}${pair("article", "Artículo o reflexión", i.article, "area")}<div class="grid">${field("rating", "Valoración de 0 a 5", i.rating, "number")}${field("progress", "Progreso de lectura (0–100)", i.progress, "number")}${check("favorite", "Favorito", i.favorite)}</div></details>
+ <details><summary>Avanzado · JSON</summary>${field("raw", "Ficha al abrir el editor", pretty(i), "area")}<button id="apply">Reemplazar formulario</button></details>
  <div class="bar"><button id="sample">Vista escritorio</button><button id="phone">Vista móvil</button><button class="primary" id="save">Guardar local</button>${fresh ? "" : '<button id="remove">Eliminar</button>'}</div><div id="sampleBody"></div>`);
+  if ($("#preset"))
+    $("#preset").onchange = () => {
+      if (val("preset"))
+        ["es", "en"].forEach(
+          (l, k) =>
+            ($(
+              "#" + (i.section === "books" ? "status" : "category") + l,
+            ).value = val("preset").split("|")[k]),
+        );
+    };
+  $("#apply").onclick = async () => {
+    const value = JSON.parse(val("raw"));
+    if (!fresh && value.id !== i.id) throw Error("Conserva el identificador");
+    if (confirm("¿Sustituir el formulario por esta ficha?"))
+      edit(index, false, value, fresh);
+  };
+  const images = repeat(
+    "images",
+    "imagen",
+    i.images,
+    (k, v) => asset(k, "Imagen", v),
+    (k) => val(k),
+  );
+  const details = repeat(
+    "details",
+    "apartado",
+    i.details,
+    (k, v) =>
+      pair(k, "Encabezado", v?.heading) +
+      pair(k + "b", "Texto", v?.text, "area"),
+    (k) => ({ heading: both(k), text: both(k + "b") }),
+  );
+  const bullets = repeat(
+    "bullets",
+    "punto",
+    i.bullets,
+    (k, v) => pair(k, "Punto", v),
+    both,
+  );
+  const links = repeat(
+    "links",
+    "enlace",
+    Object.entries(i.links || {}),
+    (k, v) => field(k, "Etiqueta", v?.[0]) + field(k + "u", "URL", v?.[1]),
+    (k) => [val(k), val(k + "u")],
+  );
   $("#specific").open =
     credentials.includes(i.section) || ["books", "music"].includes(i.section);
   $("#id").disabled = !fresh;
@@ -387,17 +611,28 @@ function edit(index, duplicate = false, seed = {}) {
         .join(""));
   $("#save").onclick = () => {
     const item = {
-      ...JSON.parse(val("extra")),
+      details: details(),
+      bullets: bullets(),
+      links: Object.fromEntries(links()),
       section: val("kind"),
-      id: val("id"),
+      id:
+        val("id") ||
+        val("titlees")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, ""),
       title: both("title"),
       body: both("body"),
       order: Number(val("order")),
       featured: checked("featured"),
       visibility: val("vis"),
       tags: split("tags"),
-      images: split("images"),
-      related: split("related"),
+      images: images().filter(Boolean),
+      related: state.items
+        .filter((x) => $("#rel-" + x.id)?.checked)
+        .map((x) => x.id),
     };
     for (const k of [
       "issuer",
@@ -405,12 +640,36 @@ function edit(index, duplicate = false, seed = {}) {
       "end",
       "author",
       "verify",
+      "logo",
+      "credentialId",
       "document",
       "language",
     ])
       if (val(k)) item[k] = val(k);
-    for (const k of ["links", "details", "bullets"])
-      item[k] = JSON.parse(val(k));
+    if (checked("favorite") || i.favorite !== undefined)
+      item.favorite = checked("favorite");
+    for (const k of ["rating", "progress"])
+      if (val(k)) item[k] = Number(val(k));
+    if (
+      links().some(([label, url]) => !label || !url) ||
+      links().length !== Object.keys(item.links).length
+    )
+      return problem("Completa los enlaces con etiquetas distintas");
+    if (
+      !item.id ||
+      state.items.some((x, n) => x.id === item.id && (fresh || index !== n))
+    )
+      return problem(
+        "Elige un identificador único en minúsculas y sin espacios",
+      );
+    if (!item.title.es || !item.title.en || !item.body.es || !item.body.en)
+      return problem("Completa el título y la descripción en los dos idiomas");
+    if (
+      item.visibility === "public" &&
+      i.visibility !== "public" &&
+      !confirm("¿Incluir esta ficha en la próxima publicación?")
+    )
+      return;
     for (const k of ["category", "status", "article", "alt", "quote"])
       if (val(k + "es") || val(k + "en")) item[k] = both(k);
     const next = structuredClone(state);
@@ -428,7 +687,7 @@ function edit(index, duplicate = false, seed = {}) {
 }
 function profile() {
   const p = state.profile;
-  screenEl.innerHTML += `<div class="panel"><div class="grid">${["name", "short", "location", "photo", "accent"].map((k, i) => field(k, ["Nombre", "Firma", "Ubicación", "Fotografía · ruta", "Color de acción"][i], p[k])).join("")}</div>${pair("role", "Título", p.role)}${pair("intro", "Portada", p.intro, "area")}${pair("seo", "Descripción SEO", p.seo, "area")}${pair("civil", "Estado civil", p.civil)}${pair("nationality", "Nacionalidad", p.nationality)}<div class="grid">${check("showAge", "Edad automática", p.showAge)}${check("showCivil", "Estado civil visible", p.showCivil)}${check("available", "Disponibilidad", p.available)}${check("showBirth", "Fecha completa · solo vista local", p.showBirth)}</div><h3>Canales visibles</h3><p>Para ocultar el número desactiva tanto Tel como WhatsApp.</p>${Object.entries(
+  screenEl.innerHTML += `<div class="panel"><div class="grid">${["name", "short", "location", "accent"].map((k, i) => field(k, ["Nombre", "Firma", "Ubicación", "Color de acción"][i], p[k])).join("")}</div><details open><summary>Retrato personal</summary>${asset("photo", "Imagen aprobada", p.photo)}<input type="file" id="portrait" accept="image/jpeg,image/png,image/webp"><div id="crop"></div>${check("aboutPhoto", "También en Sobre mí", p.aboutPhoto)}</details>${field("google", "Search Console · código de la etiqueta HTML", p.google)}${pair("role", "Título", p.role)}${pair("intro", "Portada", p.intro, "area")}${pair("seo", "Descripción SEO", p.seo, "area")}${pair("civil", "Estado civil", p.civil)}${pair("nationality", "Nacionalidad", p.nationality)}<div class="grid">${check("showAge", "Edad automática", p.showAge)}${check("showCivil", "Estado civil visible", p.showCivil)}${check("available", "Disponibilidad", p.available)}${check("showBirth", "Fecha completa · solo vista local", p.showBirth)}</div><h3>Canales visibles</h3><p>Para ocultar el número desactiva tanto Tel como WhatsApp.</p>${Object.entries(
     p.social,
   )
     .map(
@@ -438,9 +697,94 @@ function profile() {
     .join(
       "",
     )}<div class="grid">${field("newLabel", "Nuevo canal")}${field("newURL", "Nueva URL")}</div><button id="save" class="primary">Guardar perfil</button></div>`;
+  let canvas;
+  $("#portrait").onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (file.size > 10485760) throw Error("Máximo 10 MB");
+    const img = await createImageBitmap(file);
+    $("#crop").innerHTML =
+      '<canvas></canvas><div class="grid">' +
+      select(
+        "ratio",
+        { 1: "Cuadrado", 0.8: "Vertical 4/5", 1.5: "Horizontal 3/2" },
+        "0.8",
+      ) +
+      '<button id="rotate">Girar 90°</button>' +
+      ["Zoom", "Horizontal", "Vertical"]
+        .map(
+          (name, k) =>
+            "<label>" +
+            name +
+            '<input id="slider' +
+            k +
+            '" type="range" value="' +
+            (k ? 50 : 0) +
+            '"></label>',
+        )
+        .join("") +
+      '</div><button id="approve">Guardar recorte y aprobar para el perfil</button>';
+    canvas = $("#crop canvas");
+    let angle = 0;
+    function draw() {
+      const w = angle % 2 ? img.height : img.width,
+        h = angle % 2 ? img.width : img.height,
+        r = Number(val("ratio"));
+      canvas.width = Math.max(1, Math.floor(Math.min(w, h * r, 1200)));
+      canvas.height = Math.floor(canvas.width / r) || 1;
+      const c = canvas.getContext("2d"),
+        scale =
+          Math.max(canvas.width / w, canvas.height / h) *
+          (1 + Number(val("slider0")) / 25);
+      c.translate(
+        (w * scale) / 2 +
+          ((canvas.width - w * scale) * Number(val("slider1"))) / 100,
+        (h * scale) / 2 +
+          ((canvas.height - h * scale) * Number(val("slider2"))) / 100,
+      );
+      c.rotate((angle * Math.PI) / 2);
+      c.scale(scale, scale);
+      c.drawImage(img, -img.width / 2, -img.height / 2);
+    }
+    $("#rotate").onclick = () => {
+      angle++;
+      draw();
+      changed();
+    };
+    $("#crop").oninput = draw;
+    draw();
+    $("#approve").onclick = async () => {
+      if (
+        !confirm(
+          "¿Aprobar únicamente el recorte visible? Guarda el perfil después.",
+        )
+      )
+        return;
+      const result = await api("portrait", {
+        name: "Retrato.webp",
+        data: canvas.toDataURL("image/webp", 0.94).split(",")[1],
+        confirm: "APROBAR",
+      });
+      data = await api("load");
+      state = data.state;
+      $("#photo").add(
+        new Option(
+          "Retrato · " + result.id.slice(0, 7),
+          "/images/studio/" + result.id,
+          true,
+          true,
+        ),
+      );
+      $("#crop").textContent = "Recorte seleccionado. Guarda el perfil.";
+      canvas = null;
+    };
+  };
   $("#save").onclick = () => {
     const next = structuredClone(state),
       q = next.profile;
+    if (canvas) return tell("Aprueba el recorte antes de guardar");
+    q.aboutPhoto = checked("aboutPhoto");
+    q.google = val("google");
     for (const k of ["name", "short", "location", "photo", "accent"])
       q[k] = val(k);
     for (const k of ["role", "intro", "seo", "civil", "nationality"])
@@ -646,6 +990,7 @@ function cvs() {
       save(next);
     };
     $("#generate").onclick = async () => {
+      if (dirty) return tell("Guarda la selección antes de regenerar");
       if (
         confirm(
           "¿Aplicar el contenido público guardado al árbol de trabajo local y regenerar?",
@@ -654,7 +999,10 @@ function cvs() {
         tell((await api("cv")).log);
     };
   }
-  $("#cv").onchange = form;
+  $("#cv").onchange = () => {
+    if (discard()) form();
+    else $("#cv").value = filter;
+  };
   form();
 }
 function historyPage() {
@@ -715,6 +1063,14 @@ function publication() {
     el.textContent = "Generando y validando. Espera a que termine…";
     try {
       const r = await api("prepare");
+      if (
+        r.base !== r.reviewed &&
+        !confirm(
+          "Hay commits locales adicionales. Revisa su historial y sus archivos antes de crear el commit.",
+        )
+      )
+        return;
+      data.reviewed = r.reviewed;
       el.innerHTML = `<pre>${esc(r.log)}</pre><button id="preview">Activar vista previa local</button><p id="previewLink"></p><pre>${esc(r.files.join("\n"))}</pre><pre>${esc(r.diff)}</pre>`;
       $("#preview").onclick = async () => {
         const { url } = await api("preview");
@@ -729,7 +1085,9 @@ function publication() {
     if (
       confirm("¿Revisaste las diferencias y quieres crear el commit local?")
     ) {
-      data.pending = (await api("commit", { confirm: "COMMIT" })).log;
+      data.pending = (
+        await api("commit", { confirm: "COMMIT", reviewed: data.reviewed })
+      ).log;
       $("#head").textContent = data.pending;
     }
   };

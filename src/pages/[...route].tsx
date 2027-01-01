@@ -37,13 +37,10 @@ export const getStaticProps: GetStaticProps<Props> = ({ params }) => {
         .map((i) => {
           if (
             match.page === "home" &&
-            ![
-              "projects",
-              "skills",
-              "experience",
-              "education",
-              "goals",
-            ].includes(i.section)
+            ((i.section === "projects" && !i.featured) ||
+              !["projects", "experience", "education", "goals"].includes(
+                i.section,
+              ))
           )
             return {
               id: i.id,

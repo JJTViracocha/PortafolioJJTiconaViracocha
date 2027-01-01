@@ -59,6 +59,10 @@ export default function Portfolio(props: Props) {
         ))}
     </div>
   );
+  const viewer = useRef<HTMLDialogElement>(null);
+  const [zoom, setZoom] = useState(100),
+    [slide, setSlide] = useState({ src: "", title: "" }),
+    [searchOpen, setSearchOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const [theme, setTheme] = useState(0),
     [menu, setMenu] = useState(false),
@@ -77,6 +81,7 @@ export default function Portfolio(props: Props) {
     const key = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
+        setSearchOpen(true);
         dialog.current?.showModal();
       }
       if (e.key === "Escape") setMenu(false);
@@ -174,7 +179,17 @@ export default function Portfolio(props: Props) {
         {i.images.length > 0 && (
           <div className="gallery">
             {i.images.map((src, n) => (
-              <a key={src} href={path(src)}>
+              <a
+                key={src}
+                href={path(src)}
+                onClick={(e) => {
+                  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+                  e.preventDefault();
+                  setSlide({ src: path(src), title: i.alt?.[l] || i.title[l] });
+                  setZoom(100);
+                  viewer.current?.showModal();
+                }}
+              >
                 <img
                   loading="lazy"
                   alt={i.alt?.[l] || i.title[l] + " " + (n + 1)}
@@ -586,34 +601,40 @@ export default function Portfolio(props: Props) {
       ))}
     </>
   );
-  const searchItems = [
-    ...keys.map((k) => [name(k), href(k), ""]),
-    ...items.map((i) => [
-      i.title[l],
-      isCredential(i)
-        ? href("credentials", i.id)
-        : ["languages", "capabilities"].includes(i.section)
-          ? href(i.section === "languages" ? "about" : "skills") + "#" + i.id
-          : i.section === "projects" || i.section === "blog"
-            ? href(i.section, i.id)
-            : href(
-                keys.includes(i.section as Page)
-                  ? (i.section as Page)
-                  : ["music", "books"].includes(i.section)
-                    ? "interests"
-                    : i.section === "laboratories"
-                      ? "security"
-                      : i.section === "publications"
-                        ? "blog"
-                        : ["volunteering", "testimonials"].includes(i.section)
-                          ? "experience"
-                          : "education",
-              ) +
-              "#" +
-              i.id,
-      i.tags.join(" "),
-    ]),
-  ];
+  const searchItems = !searchOpen
+    ? []
+    : [
+        ...keys.map((k) => [name(k), href(k), ""]),
+        ...items.map((i) => [
+          i.title[l],
+          isCredential(i)
+            ? href("credentials", i.id)
+            : ["languages", "capabilities"].includes(i.section)
+              ? href(i.section === "languages" ? "about" : "skills") +
+                "#" +
+                i.id
+              : i.section === "projects" || i.section === "blog"
+                ? href(i.section, i.id)
+                : href(
+                    keys.includes(i.section as Page)
+                      ? (i.section as Page)
+                      : ["music", "books"].includes(i.section)
+                        ? "interests"
+                        : i.section === "laboratories"
+                          ? "security"
+                          : i.section === "publications"
+                            ? "blog"
+                            : ["volunteering", "testimonials"].includes(
+                                  i.section,
+                                )
+                              ? "experience"
+                              : "education",
+                  ) +
+                  "#" +
+                  i.id,
+          i.tags.join(" "),
+        ]),
+      ];
   const results = searchItems
     .filter(([title, , tags]) =>
       clean(title + " " + tags).includes(clean(query)),
@@ -767,6 +788,9 @@ export default function Portfolio(props: Props) {
                 "Develop. Secure. Innovate.",
               )}
             </blockquote>
+            {p.aboutPhoto && p.photo && (
+              <img className="aboutPhoto" src={path(p.photo)} alt={p.short} />
+            )}
             {rows(group("about"))}
             {heading(t("Idiomas", "Languages"))}
             {rows(group("languages"))}
@@ -879,7 +903,10 @@ export default function Portfolio(props: Props) {
           <div className="tools">
             <button
               aria-label={t("Buscar", "Search")}
-              onClick={() => dialog.current?.showModal()}
+              onClick={() => {
+                setSearchOpen(true);
+                dialog.current?.showModal();
+              }}
             >
               <Search />
             </button>
@@ -926,7 +953,41 @@ export default function Portfolio(props: Props) {
           {menu && <div className="dropdown">{keys.map(link)}</div>}
         </div>
       </header>
-      <dialog ref={dialog} aria-label={t("Búsqueda", "Search")}>
+      <dialog className="viewer" ref={viewer} aria-label={t("Visor", "Viewer")}>
+        <div>
+          <button onClick={() => viewer.current?.close()}>
+            {t("Cerrar", "Close")} ×
+          </button>
+          <label>
+            Zoom {zoom}%{" "}
+            <input
+              type="range"
+              min="50"
+              max="300"
+              step="10"
+              value={zoom}
+              onChange={(e) => setZoom(Number(e.target.value))}
+            />
+          </label>
+          <a href={slide.src || undefined} target="_blank" rel="noreferrer">
+            {t("Abrir", "Open")} ↗
+          </a>
+        </div>
+        <section>
+          {slide.src && (
+            <img
+              src={slide.src}
+              alt={slide.title}
+              style={{ width: zoom + "%", maxWidth: "none" }}
+            />
+          )}
+        </section>
+      </dialog>
+      <dialog
+        onClose={() => setSearchOpen(false)}
+        ref={dialog}
+        aria-label={t("Búsqueda", "Search")}
+      >
         <div className="flex gap-3">
           <input
             autoFocus

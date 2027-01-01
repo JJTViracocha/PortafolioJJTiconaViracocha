@@ -95,3 +95,7 @@ for (const file of fs
       ),
   );
 }
+fs.writeFileSync(
+  "out/version.json",
+  JSON.stringify({ sha: process.env.GITHUB_SHA || "local" }),
+);

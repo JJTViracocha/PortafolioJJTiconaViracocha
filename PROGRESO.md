@@ -10,3 +10,7 @@ El [registro histórico](docs/PROGRESO.md) conserva las decisiones anteriores. L
 - Para continuar ejecuta npm run studio y revisa los datos pendientes en [Operación](docs/OPERACION.md).
 
 El ensayo de Studio en un repositorio temporal sin remoto verificó la exclusión de un borrador, la ocultación de los canales telefónicos, la generación, la vista previa y un commit local. Se incorporó una nota técnica bilingüe sobre el inventario y la comparación de CV. El flujo completo de la versión final queda registrado en Actions.
+
+## 2.1 · 1 de enero de 2027
+
+Formularios visuales, recorte, visor, selección musical, perfiles de CV y verificación de versión. Prueba aislada de Studio aprobada. Chrome guardó tres categorías en el estado local. Auditoría inicial de 17 commits y 23 artefactos sin coincidencias en los patrones revisados. Falta confirmar el envío y verificar la versión pública.

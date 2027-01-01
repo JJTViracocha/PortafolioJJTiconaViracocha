@@ -1,9 +1,14 @@
 import Head from "next/head";
 import { path } from "../shared";
-export default function Root() {
+import { profile } from "../data";
+export function getStaticProps() {
+  return { props: { google: profile.google || "" } };
+}
+export default function Root({ google }: { google: string }) {
   return (
     <>
       <Head>
+        {google && <meta name="google-site-verification" content={google} />}
         <title>Julian Viracocha</title>
         <meta name="robots" content="noindex" />
       </Head>

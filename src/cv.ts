@@ -94,9 +94,39 @@ export function resume(l: Lang, f: Focus, items: Item[], p: typeof profile) {
   line("heading", t("Tecnologías y herramientas", "Technologies and tools"));
   line(
     "text",
-    (cfg.technologies || [...new Set(projects.flatMap((i) => i.tags))]).join(
-      " / ",
-    ),
+    (
+      cfg.technologies ||
+      {
+        general: [
+          "TypeScript",
+          "React",
+          "PostgreSQL",
+          "NestJS",
+          "Docker",
+          "Linux",
+        ],
+        security: [
+          "Linux",
+          "Apache",
+          "ModSecurity",
+          "OWASP CRS",
+          "TLS",
+          "RBAC",
+          "TOTP",
+          "Argon2",
+        ],
+        software: [
+          "TypeScript",
+          "React",
+          "Next.js",
+          "NestJS",
+          "Prisma",
+          "PostgreSQL",
+          "Docker",
+          "Express",
+        ],
+      }[f].filter((tag) => projects.some((i) => i.tags.includes(tag)))
+    ).join(" / "),
   );
   const creds = select(
     cfg.credentials ||

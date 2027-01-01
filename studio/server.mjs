@@ -188,11 +188,11 @@ async function upload(b, s) {
   s.media.push({
     id,
     name: b.name,
-    approved: false,
+    approved: b.op === "portrait",
     category: "Entrada",
     alt: "",
   });
-  return commitState(s, "Importar " + b.name);
+  return { ...commitState(s, "Importar " + b.name), id };
 }
 const destination = (m) => "/images/studio/" + m.id;
 function materialize(s) {
@@ -257,7 +257,9 @@ const generated = () => [
 const fingerprint = () => digest(generated().map((f) => [f, hash(read(f))]));
 let busy = false,
   validated = null,
-  pending = null;
+  pending = null,
+  base = null,
+  reviewed = null;
 async function prepare(s, full) {
   assert(
     version() === sourceRevision,
@@ -291,16 +293,24 @@ async function prepare(s, full) {
   }
   const log = await run("npm", ["run", "verify"]);
   await run("npm", ["audit", "--audit-level=high"]);
+  base = await git("rev-parse", "origin/main");
+  reviewed = await git("rev-parse", "HEAD");
+  await git("merge-base", "--is-ancestor", base, reviewed);
   validated = fingerprint();
   return {
     log: log.slice(-800),
     files: generated(),
-    diff: await git(
-      "diff",
-      "--",
-      "src/content/items.json",
-      "src/content/profile.json",
-    ),
+    base,
+    reviewed,
+    diff:
+      (await git("log", "--oneline", "--stat", base + ".." + reviewed)) +
+      "\n" +
+      (await git(
+        "diff",
+        "--",
+        "src/content/items.json",
+        "src/content/profile.json",
+      )),
     status: await status(),
   };
 }
@@ -308,6 +318,16 @@ async function action(b) {
   const s = state();
   if (b.op === "load")
     return {
+      assets: tree("public")
+        .filter(
+          (n) =>
+            /^public\/(images|branding|documents)\/[\w/-]+\.(webp|png|jpg|jpeg|avif|pdf)$/.test(
+              n,
+            ) &&
+            !n.includes("/studio/") &&
+            !n.includes("/cv/"),
+        )
+        .map((n) => n.slice(6)),
       images: tree("public").filter((n) =>
         /\.(webp|png|svg|jpg|avif)$/i.test(n),
       ).length,
@@ -356,12 +376,31 @@ async function action(b) {
       "--json",
       "status,conclusion,createdAt,url,headSha",
     ]);
+    const head = await git("rev-parse", "HEAD");
+    const report = JSON.parse(log)[0];
+    const version = await fetch(website + "/version.json?v=" + head, {
+      signal: AbortSignal.timeout(10000),
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null);
     const r = await fetch(website + "/es/", {
       signal: AbortSignal.timeout(15000),
     });
     return {
       log:
-        log +
+        (report
+          ? report.url +
+            "\n" +
+            report.headSha +
+            " · " +
+            (report.conclusion || report.status)
+          : "Sin ejecución") +
+        "\n" +
+        (version?.sha === head &&
+        report?.headSha === head &&
+        report.conclusion === "success"
+          ? "Versión local desplegada"
+          : "Versión local sin confirmar") +
         " · HTTP " +
         r.status +
         " · " +
@@ -381,6 +420,10 @@ async function action(b) {
     const bytes = read(directory + "/history/" + b.id);
     assert(b.id.endsWith(hash(bytes) + ".json"));
     return commitState(JSON.parse(bytes).old, "Restaurar versión");
+  }
+  if (b.op === "portrait") {
+    assert(b.confirm === "APROBAR" && b.name === "Retrato.webp");
+    return upload(b, s);
   }
   if (b.op === "upload") return upload(b, s);
   if (b.op === "media") {
@@ -409,6 +452,8 @@ async function action(b) {
   if (b.op === "commit") {
     assert(
       b.confirm === "COMMIT" &&
+        reviewed === (await git("rev-parse", "HEAD")) &&
+        (base === reviewed || b.reviewed === reviewed) &&
         validated &&
         validated === fingerprint() &&
         (await git("branch", "--show-current")) === "main",
@@ -453,7 +498,7 @@ async function action(b) {
       /\s/,
     )[0];
     assert(
-      remote === (await git("rev-parse", "HEAD^")),
+      remote === base && reviewed === (await git("rev-parse", "HEAD^")),
       "Revisa cambios remotos antes de continuar",
     );
     await git("push", "origin", pending + ":refs/heads/main");
