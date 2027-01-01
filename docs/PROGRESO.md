@@ -12,3 +12,11 @@ Git local inicializado sin sobrescribir referencias. Commit inicial 55e1308. Ver
 - npm ci, formato, ESLint, TypeScript, seis pruebas, compilación, SEO y comprobación de privacidad superados. La actualización de typescript-eslint redujo las siete alertas moderadas a cero. Doce altas interactivas funcionaron en una copia del catálogo.
 - En la primera matriz de 576 vistas, axe detectó contraste insuficiente en los CV web. Se corrigieron los colores de la hoja. Se priorizaron títulos en la búsqueda porque una etiqueta Linux aparecía antes que el proyecto.
 - Próximo paso: comprobar la nueva exportación, subir main y validar Actions y navegación anónima. Las instrucciones y archivos de mantenimiento se encuentran en README.md.
+
+## Publicación
+
+El flujo [53071379120](https://github.com/JJTViracocha/PortafolioJJTiconaViracocha/actions/runs/53071379120) terminó correctamente. HTTPS obligatorio. Chrome anónimo verificó la raíz, menú móvil, filtro de proyectos, cambio de idioma, descarga real del PDF, error 404, sitemap, robots, RSS y portada social. La matriz local pasó 576 vistas sin desbordamiento y axe no encontró infracciones en el conjunto probado. Playwright pasó.
+
+Se añadieron variantes de imagen de 624 px en scripts/thumbnails.mjs y dimensiones explícitas tras medir con Lighthouse. La nueva compilación pasó npm run verify. Para verificar cualquier publicación posterior, revisa el último flujo de main y ejecuta las pruebas con TEST_URL como indica el README.
+
+Pendientes de información del autor: contacto profesional adicional, confirmación de semestres, libros, playlists, credenciales, diplomas, cursos, logros y artículos. No se publicaron ejemplos ficticios. Se eligió el catálogo local y la CLI sin añadir un servidor de edición.

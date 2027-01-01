@@ -211,7 +211,7 @@ dialog a {
 dialog input {
   flex: 1;
 }
-main {
+main.section {
   animation: enter 0.42s ease-out;
 }
 @keyframes enter {

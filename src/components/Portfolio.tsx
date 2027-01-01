@@ -97,7 +97,27 @@ export default function Portfolio(props: Props) {
             href={href(i.section === "blog" ? "blog" : "projects", i.id)}
           >
             {i.images.length ? (
-              <img src={path(i.images[0])} alt="" loading="lazy" />
+              <img
+                src={path(i.images[0])}
+                alt=""
+                loading="lazy"
+                {...([
+                  "/images/projects/jj.webp",
+                  "/images/projects/vt.webp",
+                ].includes(i.images[0])
+                  ? {
+                      width: 1360,
+                      height: 615,
+                      srcSet:
+                        path(i.images[0].replace(".webp", "-624.webp")) +
+                        " 624w, " +
+                        path(i.images[0]) +
+                        " 1360w",
+                      sizes:
+                        "(max-width:720px) 89vw, (max-width:1480px) 42vw, 615px",
+                    }
+                  : {})}
+              />
             ) : (
               i.featured && (
                 <div className={"cover " + i.id} aria-hidden="true">
@@ -388,12 +408,14 @@ export default function Portfolio(props: Props) {
         >
           <div className="gridlines" />
           <img
+            width={p.photo ? undefined : 1280}
+            height={p.photo ? undefined : 1350}
             className={p.photo ? "portrait" : "knot"}
             src={path(p.photo || "/branding/knot.webp")}
             srcSet={
               p.photo
                 ? undefined
-                : [480, 800, 1280]
+                : [480, 624, 800, 1280]
                     .map(
                       (w) =>
                         path(
@@ -655,7 +677,11 @@ export default function Portfolio(props: Props) {
       </a>
       <header id="top">
         <div className="wrap bar">
-          <a className="logo" href={href("home")} aria-label={p.short}>
+          <a
+            className="logo"
+            href={href("home")}
+            aria-label={"JJTV. " + p.short}
+          >
             JJTV<span>.</span>
           </a>
           <nav>

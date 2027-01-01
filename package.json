@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "npm run prepare:site && next dev --webpack",
     "build": "npm run prepare:site && next build --webpack && node scripts/export.mjs",
-    "prepare:site": "npm run content:validate && npm run cv:generate",
+    "prepare:site": "node scripts/thumbnails.mjs && npm run content:validate && npm run cv:generate",
     "cv:generate": "node scripts/generate.ts",
     "content:validate": "node scripts/content.ts check",
     "content:add": "node scripts/content.ts",
