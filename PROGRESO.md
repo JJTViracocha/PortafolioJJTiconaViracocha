@@ -14,3 +14,7 @@ El ensayo de Studio en un repositorio temporal sin remoto verificó la exclusió
 ## 2.1 · 1 de enero de 2027
 
 Formularios visuales, recorte, visor, selección musical, perfiles de CV y verificación de versión. Prueba aislada de Studio aprobada. Chrome guardó tres categorías en el estado local. Auditoría inicial de 17 commits y 23 artefactos sin coincidencias en los patrones revisados. Falta confirmar el envío y verificar la versión pública.
+
+### Verificación previa al envío
+
+La preparación de Studio completó TypeScript, ESLint, Prettier, Vitest, exportación estática, 79 HTML, 3343 referencias internas y seis PDF. Chrome recorrió 76 rutas, 912 combinaciones de ancho y tema sin desbordamientos y axe por ruta sin infracciones detectadas. El nuevo visor requirió distinguir el buscador del control de zoom en Playwright. Tras corregir el selector pasó la navegación con teclado. Portada comprobada también en Firefox. Los seis DOCX renderizados con LibreOffice y los seis PDF conservan dos páginas cada uno. npm audit informó cero vulnerabilidades. El usuario confirmó el envío. Verificar Actions y comparar version.json con el SHA de main después de publicar.

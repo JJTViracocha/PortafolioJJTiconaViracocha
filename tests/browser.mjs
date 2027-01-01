@@ -44,8 +44,10 @@ try {
     }
   }
   await page.keyboard.press("Control+k");
-  await page.locator("dialog input").fill("Servidores Linux");
-  await page.locator("dialog a").first().click();
+  await page
+    .locator('dialog[open] input[type="search"]')
+    .fill("Servidores Linux");
+  await page.locator("dialog[open] a").first().click();
   await page.waitForURL("**/linux/");
   await page.waitForSelector("html[data-ready]");
   await page.locator("a[hreflang=en]").click();
@@ -78,6 +80,15 @@ try {
     await page.locator("main a[href*=credly]").getAttribute("href"),
     /^https:\/\/www\.credly\.com/,
   );
+  await page.goto(origin + "/es/credenciales/ensamblaje/");
+  await page.waitForSelector("html[data-ready]");
+  await page.locator(".gallery a").first().click();
+  const viewer = page.locator("dialog.viewer[open]");
+  await viewer.locator("input").focus();
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await viewer.locator("input").inputValue(), "110");
+  await page.keyboard.press("Escape");
+  await viewer.waitFor({ state: "hidden" });
   await page.goto(origin + "/es/contacto/");
   await page.waitForSelector(".contactGrid");
   assert.equal(
