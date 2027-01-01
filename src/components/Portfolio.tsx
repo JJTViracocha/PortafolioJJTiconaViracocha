@@ -59,7 +59,7 @@ export default function Portfolio(props: Props) {
         ))}
     </div>
   );
-  const viewer = useRef<HTMLDialogElement>(null);
+
   const [zoom, setZoom] = useState(100),
     [slide, setSlide] = useState({ src: "", title: "" }),
     [searchOpen, setSearchOpen] = useState(false);
@@ -187,7 +187,6 @@ export default function Portfolio(props: Props) {
                   e.preventDefault();
                   setSlide({ src: path(src), title: i.alt?.[l] || i.title[l] });
                   setZoom(100);
-                  viewer.current?.showModal();
                 }}
               >
                 <img
@@ -953,36 +952,45 @@ export default function Portfolio(props: Props) {
           {menu && <div className="dropdown">{keys.map(link)}</div>}
         </div>
       </header>
-      <dialog className="viewer" ref={viewer} aria-label={t("Visor", "Viewer")}>
-        <div>
-          <button onClick={() => viewer.current?.close()}>
-            {t("Cerrar", "Close")} ×
-          </button>
-          <label>
-            Zoom {zoom}%{" "}
-            <input
-              type="range"
-              min="50"
-              max="300"
-              step="10"
-              value={zoom}
-              onChange={(e) => setZoom(Number(e.target.value))}
-            />
-          </label>
-          <a href={slide.src || undefined} target="_blank" rel="noreferrer">
-            {t("Abrir", "Open")} ↗
-          </a>
-        </div>
-        <section>
-          {slide.src && (
-            <img
-              src={slide.src}
-              alt={slide.title}
-              style={{ width: zoom + "%", maxWidth: "none" }}
-            />
-          )}
-        </section>
-      </dialog>
+      {slide.src && (
+        <dialog
+          className="viewer"
+          ref={(node) => {
+            if (node && !node.open) node.showModal();
+          }}
+          onClose={() => setSlide({ src: "", title: "" })}
+          aria-label={t("Visor", "Viewer")}
+        >
+          <div>
+            <button onClick={(e) => e.currentTarget.closest("dialog")?.close()}>
+              {t("Cerrar", "Close")} ×
+            </button>
+            <label>
+              Zoom {zoom}%{" "}
+              <input
+                type="range"
+                min="50"
+                max="300"
+                step="10"
+                value={zoom}
+                onChange={(e) => setZoom(Number(e.target.value))}
+              />
+            </label>
+            <a href={slide.src} target="_blank" rel="noreferrer">
+              {t("Abrir", "Open")} ↗
+            </a>
+          </div>
+          <section>
+            {slide.src && (
+              <img
+                src={slide.src}
+                alt={slide.title}
+                style={{ width: zoom + "%", maxWidth: "none" }}
+              />
+            )}
+          </section>
+        </dialog>
+      )}
       <dialog
         onClose={() => setSearchOpen(false)}
         ref={dialog}

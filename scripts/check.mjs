@@ -11,6 +11,10 @@ for (const file of files) {
   const html = fs.readFileSync("out/" + file, "utf8");
   const lang = file.split("/")[0];
   if (["es", "en"].includes(lang)) {
+    assert(
+      !/<a\b(?![^>]*\bhref="[^"]+")[^>]*>/i.test(html),
+      "Enlace sin destino en " + file,
+    );
     assert(html.includes('<html lang="' + lang + '"'), file);
     assert.equal(html.match(/<h1\b/g)?.length, 1, file);
     assert(

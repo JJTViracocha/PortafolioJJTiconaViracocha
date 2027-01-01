@@ -18,3 +18,7 @@ Formularios visuales, recorte, visor, selección musical, perfiles de CV y verif
 ### Verificación previa al envío
 
 La preparación de Studio completó TypeScript, ESLint, Prettier, Vitest, exportación estática, 79 HTML, 3343 referencias internas y seis PDF. Chrome recorrió 76 rutas, 912 combinaciones de ancho y tema sin desbordamientos y axe por ruta sin infracciones detectadas. El nuevo visor requirió distinguir el buscador del control de zoom en Playwright. Tras corregir el selector pasó la navegación con teclado. Portada comprobada también en Firefox. Los seis DOCX renderizados con LibreOffice y los seis PDF conservan dos páginas cada uno. npm audit informó cero vulnerabilidades. El usuario confirmó el envío. Verificar Actions y comparar version.json con el SHA de main después de publicar.
+
+### Publicación desde Studio
+
+El envío de fef6f03 desde Studio se confirmó en la ejecución 53153953944 de Actions y en version.json. Los 12 CV y la vCard respondieron. Studio, private, Evidencia y API devolvieron 404. Auditoría ampliada a 25 artefactos sin coincidencias. Lighthouse móvil detectó un enlace sin destino en el visor cerrado. Se difiere su montaje hasta elegir una imagen y se añade una prueba de exportación para detectar enlaces vacíos.
