@@ -1,0 +1,11 @@
+.cache/
+.next/
+out/
+node_modules/
+.env*
+*.tsbuildinfo
+next-env.d.ts
+private/
+*.pem
+*.key
+.vercel/

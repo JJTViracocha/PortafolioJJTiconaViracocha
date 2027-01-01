@@ -1,0 +1,67 @@
+name: Portfolio
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+  NEXT_PUBLIC_SITE_URL: https://jjtviracocha.github.io/${{ github.event.repository.name }}
+  NEXT_TELEMETRY_DISABLED: "1"
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run verify
+      - run: npm audit --audit-level=high
+      - run: |
+          npm run preview &
+          curl --retry 8 --retry-connrefused -fsS "http://127.0.0.1:3000$NEXT_PUBLIC_BASE_PATH/es/" -o /dev/null
+          npm run e2e
+          npx --yes lighthouse "http://127.0.0.1:3000$NEXT_PUBLIC_BASE_PATH/es/" --chrome-flags="--headless --no-sandbox" --output=html --output-path=.cache/screens/lighthouse.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pruebas
+          path: .cache/screens
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: out
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: publish
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run e2e
+        env:
+          TEST_URL: ${{ env.NEXT_PUBLIC_SITE_URL }}

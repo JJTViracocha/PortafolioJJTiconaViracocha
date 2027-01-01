@@ -1,0 +1,6 @@
+.cache
+private
+.env*
+out
+.next
+node_modules
