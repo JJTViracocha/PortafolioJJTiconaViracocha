@@ -1995,5 +1995,35 @@
       "en": "## At the counter\nWhen someone asks if a tire size is available, the answer needs to be quick. The product reference and current stock are enough. The conversation changes if the customer comes back later and that number has changed.\n## A number and its history\nImagine four units in stock and a sale of two. If we store only the new balance, two, the screen answers the first question well. A counting correction could have produced the same number. To the person reviewing inventory, those events mean different things.\n## What belongs on each screen\nI would prioritize size and availability in the catalog. In the internal view, an authorized user should be able to follow a product’s movements and distinguish a sale from an adjustment. That design choice affects both the data model and permissions.\n<Note>The quantities are illustrative. This example uses no real business transactions.</Note>\n## A useful test\nI would start with two products with identical stock levels. I would record a sale against one and an adjustment of the same size against the other. The test should show identical final balances and two different histories. That second check explains what happened."
     },
     "bullets": []
+  },
+  {
+    "section": "music",
+    "id": "nueva-vida-peso-pluma",
+    "title": { "es": "Nueva Vida", "en": "Nueva Vida" },
+    "body": {
+      "es": "Una canción que transmite superación personal, perseverancia, ambición y la motivación de salir adelante.",
+      "en": "A song that conveys personal growth, perseverance, ambition, and the motivation to move forward."
+    },
+    "category": { "es": "Canción", "en": "Song" },
+    "status": { "es": "En mi playlist", "en": "In my playlist" },
+    "visibility": "public",
+    "order": 1,
+    "featured": false,
+    "tags": [
+      "Peso Pluma",
+      "Corridos tumbados",
+      "Música mexicana",
+      "Motivación",
+      "Superación"
+    ],
+    "images": [],
+    "links": { "Youtube": "https://www.youtube.com/watch?v=qkXIRZKSQ3k" },
+    "details": [],
+    "author": "Peso Pluma",
+    "related": [],
+    "language": "Español",
+    "bullets": [],
+    "favorite": true,
+    "rating": 5
   }
 ]
