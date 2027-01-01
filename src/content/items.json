@@ -2,14 +2,16 @@
   {
     "section": "projects",
     "id": "jj-intellisoft",
-    "title": {
-      "es": "JJ IntelliSoft",
-      "en": "JJ IntelliSoft"
-    },
+    "title": { "es": "JJ IntelliSoft", "en": "JJ IntelliSoft" },
     "body": {
       "es": "Plataforma para solicitar servicios tecnológicos y aprender en un aula digital.",
       "en": "A platform for requesting technology services and learning in a digital classroom."
     },
+    "category": { "es": "Software", "en": "Software" },
+    "status": { "es": "En desarrollo", "en": "In development" },
+    "visibility": "public",
+    "order": 0,
+    "featured": true,
     "tags": [
       "Next.js",
       "React",
@@ -27,112 +29,82 @@
       "Swagger",
       "Autenticación"
     ],
-    "category": {
-      "es": "Software",
-      "en": "Software"
-    },
-    "status": {
-      "es": "En desarrollo",
-      "en": "In development"
-    },
+    "images": ["/images/projects/jj.webp"],
+    "links": {},
     "details": [
       {
-        "heading": {
-          "es": "Contexto y objetivo",
-          "en": "Context and goal"
-        },
+        "heading": { "es": "Contexto y objetivo", "en": "Context and goal" },
         "text": {
           "es": "Quiero que una persona pueda consultar un servicio, pedir una cotización y acceder a formación desde un mismo portal.",
           "en": "I want people to browse services, request quotes and access training through one portal."
         }
       },
       {
-        "heading": {
-          "es": "Mi participación",
-          "en": "My role"
-        },
+        "heading": { "es": "Mi participación", "en": "My role" },
         "text": {
           "es": "Fundador y desarrollador de este emprendimiento personal.",
           "en": "Founder and developer of this early-stage venture."
         }
       },
       {
-        "heading": {
-          "es": "Arquitectura",
-          "en": "Architecture"
-        },
+        "heading": { "es": "Arquitectura", "en": "Architecture" },
         "text": {
           "es": "Next.js presenta el portal. Una API modular en NestJS separa catálogo, acceso, cotizaciones y academia. Prisma conecta con PostgreSQL. Hay configuración de contenedores y Kubernetes.",
           "en": "Next.js powers the portal. A modular NestJS API separates catalog, access, quotes and learning. Prisma connects to PostgreSQL. Container and Kubernetes configurations are present."
         }
       },
       {
-        "heading": {
-          "es": "Desafío técnico",
-          "en": "Technical challenge"
-        },
+        "heading": { "es": "Desafío técnico", "en": "Technical challenge" },
         "text": {
           "es": "El acceso a una lección depende de una compra aprobada. La API verifica ese requisito y relaciona la compra con su movimiento de puntos.",
           "en": "Lesson access depends on an approved purchase. The API checks that condition and links purchases to points transactions."
         }
       },
       {
-        "heading": {
-          "es": "Alcance",
-          "en": "Scope"
-        },
+        "heading": { "es": "Alcance", "en": "Scope" },
         "text": {
           "es": "Hay componentes para roles, TOTP, auditoría, prácticas, evaluaciones y asistencia. La integración sigue en curso. No hay cobros reales confirmados.",
           "en": "Components cover roles, TOTP, auditing, exercises, assessments and assistance. Integration is ongoing. Live payments are unconfirmed."
         }
       },
       {
-        "heading": {
-          "es": "Lo que aprendí",
-          "en": "What I learned"
-        },
+        "heading": { "es": "Lo que aprendí", "en": "What I learned" },
         "text": {
           "es": "El permiso para abrir una lección puede cambiar tras una reversión. Por eso, la decisión de acceso pertenece al servidor y debe reflejar el estado de la compra.",
           "en": "A reversal can change who may open a lesson. The server needs to check the current purchase status when deciding whether to grant access."
         }
       },
       {
-        "heading": {
-          "es": "Decisión de diseño",
-          "en": "Design decision"
-        },
+        "heading": { "es": "Decisión de diseño", "en": "Design decision" },
         "text": {
           "es": "Una compra y el movimiento de puntos deben mantenerse sincronizados incluso al revertir una operación. La transacción agrupa ambos cambios.",
           "en": "Purchases and points entries must stay in sync even on reversal. A transaction groups both changes."
         }
       },
       {
-        "heading": {
-          "es": "Próxima comprobación",
-          "en": "Next check"
-        },
+        "heading": { "es": "Próxima comprobación", "en": "Next check" },
         "text": {
           "es": "Repetir las pruebas de permisos y acceso a lecciones tras una reversión. Seguir separando la gestión de contenidos de la publicación de cursos.",
           "en": "Repeat permission and lesson access checks after a reversal. Continue separating content management from course publication."
         }
       }
     ],
-    "visibility": "public",
-    "order": 0,
-    "featured": true,
-    "images": ["/images/projects/jj.webp"]
+    "related": [],
+    "bullets": []
   },
   {
     "section": "projects",
     "id": "viracochatyres",
-    "title": {
-      "es": "ViracochaTyres",
-      "en": "ViracochaTyres"
-    },
+    "title": { "es": "ViracochaTyres", "en": "ViracochaTyres" },
     "body": {
       "es": "Catálogo de neumáticos y componentes de transporte que conecta las consultas de producto con el inventario y la venta.",
       "en": "A tire and transport parts catalog connecting product inquiries, inventory and sales."
     },
+    "category": { "es": "Comercio", "en": "Commerce" },
+    "status": { "es": "En desarrollo", "en": "In development" },
+    "visibility": "public",
+    "order": 1,
+    "featured": true,
     "tags": [
       "React",
       "TypeScript",
@@ -152,155 +124,110 @@
       "React Hook Form",
       "Recharts"
     ],
-    "category": {
-      "es": "Comercio",
-      "en": "Commerce"
-    },
-    "status": {
-      "es": "En desarrollo",
-      "en": "In development"
-    },
+    "images": ["/images/projects/vt.webp"],
+    "links": {},
     "details": [
       {
-        "heading": {
-          "es": "Contexto y objetivo",
-          "en": "Context and goal"
-        },
+        "heading": { "es": "Contexto y objetivo", "en": "Context and goal" },
         "text": {
           "es": "Cuando un cliente pregunta por una llanta, necesitamos relacionar producto, disponibilidad y venta. El sistema reúne esos procesos para el transporte pesado.",
           "en": "A tire inquiry requires connecting product details, availability and sales. The system brings these workflows together for heavy transport."
         }
       },
       {
-        "heading": {
-          "es": "Mi participación",
-          "en": "My role"
-        },
+        "heading": { "es": "Mi participación", "en": "My role" },
         "text": {
           "es": "Participo en las decisiones comerciales y diseño y desarrollo el sistema.",
           "en": "I participate in business decisions and design and develop the software."
         }
       },
       {
-        "heading": {
-          "es": "Arquitectura",
-          "en": "Architecture"
-        },
+        "heading": { "es": "Arquitectura", "en": "Architecture" },
         "text": {
           "es": "React y Vite consumen una API REST en NestJS con permisos por rol. Prisma gestiona los datos en PostgreSQL.",
           "en": "React and Vite consume a NestJS REST API with role permissions. Prisma manages PostgreSQL data."
         }
       },
       {
-        "heading": {
-          "es": "Desafío técnico",
-          "en": "Technical challenge"
-        },
+        "heading": { "es": "Desafío técnico", "en": "Technical challenge" },
         "text": {
           "es": "Para entender un cambio de existencias, la interfaz permite revisar movimientos, alertas de stock bajo y ajustes manuales.",
           "en": "To explain changes in stock, the interface exposes movements, low-stock alerts and manual adjustments."
         }
       },
       {
-        "heading": {
-          "es": "Alcance",
-          "en": "Scope"
-        },
+        "heading": { "es": "Alcance", "en": "Scope" },
         "text": {
           "es": "El catálogo público, productos, clientes, ventas e inventario tienen interfaz. Hay módulos para compras, proveedores, cotizaciones, reservas, caja, pagos, devoluciones y reportes en distintas etapas de integración.",
           "en": "The public catalog, products, customers, sales and stock have interfaces. Procurement, suppliers, quotes, reservations, cash, payments, returns and reports are at various stages of integration."
         }
       },
       {
-        "heading": {
-          "es": "Lo que aprendí",
-          "en": "What I learned"
-        },
+        "heading": { "es": "Lo que aprendí", "en": "What I learned" },
         "text": {
           "es": "Una cifra de stock responde cuánto queda. Para explicar una diferencia en el mostrador también hace falta saber qué movimiento cambió esa cifra.",
           "en": "A stock count tells me how many units are left. To explain a discrepancy to a customer, I also need to know which movement changed that count."
         }
       },
       {
-        "heading": {
-          "es": "Decisión de diseño",
-          "en": "Design decision"
-        },
+        "heading": { "es": "Decisión de diseño", "en": "Design decision" },
         "text": {
           "es": "Una venta afecta a las existencias de una referencia. Separar los movimientos de la ficha de producto permite distinguir un ajuste de una salida por venta.",
           "en": "A sale affects the stock of a specific item. Separating movements from product records distinguishes an adjustment from an item sold."
         }
       },
       {
-        "heading": {
-          "es": "Próxima comprobación",
-          "en": "Next check"
-        },
+        "heading": { "es": "Próxima comprobación", "en": "Next check" },
         "text": {
           "es": "Contrastar ventas, devoluciones y movimientos en un entorno de prueba. Comprobar los límites de acceso de cada rol antes de habilitar ajustes.",
           "en": "Reconcile sales, returns and movements in a test environment. Check role boundaries before enabling adjustments."
         }
       }
     ],
-    "visibility": "public",
-    "order": 1,
-    "featured": true,
-    "images": ["/images/projects/vt.webp"]
+    "related": [],
+    "bullets": []
   },
   {
     "section": "projects",
     "id": "modsecurity",
-    "title": {
-      "es": "WAF con ModSecurity",
-      "en": "ModSecurity WAF"
-    },
+    "title": { "es": "WAF con ModSecurity", "en": "ModSecurity WAF" },
     "body": {
       "es": "Estudio académico sobre protección frente a inyección SQL en aplicaciones web.",
       "en": "An academic study of web application protection against SQL injection."
     },
+    "category": { "es": "Ciberseguridad", "en": "Cybersecurity" },
+    "status": { "es": "Académico", "en": "Academic" },
+    "visibility": "public",
+    "order": 2,
+    "featured": false,
     "tags": ["Linux", "Apache", "ModSecurity", "OWASP CRS"],
-    "category": {
-      "es": "Ciberseguridad",
-      "en": "Cybersecurity"
-    },
-    "status": {
-      "es": "Académico",
-      "en": "Academic"
-    },
+    "images": [],
+    "links": {},
     "details": [
       {
-        "heading": {
-          "es": "Contexto y objetivo",
-          "en": "Context and goal"
-        },
+        "heading": { "es": "Contexto y objetivo", "en": "Context and goal" },
         "text": {
           "es": "La pregunta es cómo evaluar la efectividad de un firewall web en pruebas controladas. Los registros del servidor son la fuente de evidencia prevista.",
           "en": "The research question is how to assess a web firewall in controlled tests. Server logs are the intended evidence source."
         }
       },
       {
-        "heading": {
-          "es": "Decisión de diseño",
-          "en": "Design decision"
-        },
+        "heading": { "es": "Decisión de diseño", "en": "Design decision" },
         "text": {
           "es": "En este estudio distingo una alerta de una operación efectivamente bloqueada. Una revisión útil debe considerar también las solicitudes legítimas.",
           "en": "In this study I distinguish an alert from an operation that was actually blocked. A useful assessment also accounts for legitimate requests."
         }
       },
       {
-        "heading": {
-          "es": "Próxima comprobación",
-          "en": "Next check"
-        },
+        "heading": { "es": "Próxima comprobación", "en": "Next check" },
         "text": {
           "es": "Documentar la configuración del laboratorio y revisar registros anonimizados. El estudio no presenta métricas de eficacia concluyentes.",
           "en": "Document the lab configuration and review anonymized logs. The study does not claim conclusive effectiveness metrics."
         }
       }
     ],
-    "visibility": "public",
-    "order": 2
+    "related": [],
+    "bullets": []
   },
   {
     "section": "projects",
@@ -313,61 +240,53 @@
       "es": "Modelo académico de datos para un supermercado. Ejercicio universitario independiente de Hipermaxi.",
       "en": "Academic supermarket data model. An independent university exercise unaffiliated with Hipermaxi."
     },
+    "category": { "es": "Datos", "en": "Data" },
+    "status": { "es": "Académico", "en": "Academic" },
+    "visibility": "public",
+    "order": 3,
+    "featured": false,
     "tags": ["PostgreSQL", "Node.js", "Express", "TypeScript", "React", "Vite"],
-    "category": {
-      "es": "Datos",
-      "en": "Data"
-    },
-    "status": {
-      "es": "Académico",
-      "en": "Academic"
-    },
+    "images": [],
+    "links": {},
     "details": [
       {
-        "heading": {
-          "es": "Contexto y objetivo",
-          "en": "Context and goal"
-        },
+        "heading": { "es": "Contexto y objetivo", "en": "Context and goal" },
         "text": {
           "es": "Explorar la normalización, la integridad y los permisos en un diseño relacional conectado a una API REST.",
           "en": "Explore normalization, integrity and permissions in a relational design connected to a REST API."
         }
       },
       {
-        "heading": {
-          "es": "Decisión de diseño",
-          "en": "Design decision"
-        },
+        "heading": { "es": "Decisión de diseño", "en": "Design decision" },
         "text": {
           "es": "En el modelo académico separo los productos de sus operaciones para razonar sobre dependencias y evitar repetir datos descriptivos en cada movimiento.",
           "en": "In the academic model I separate products from transactions to study dependencies and avoid repeating descriptions with each movement."
         }
       },
       {
-        "heading": {
-          "es": "Próxima comprobación",
-          "en": "Next check"
-        },
+        "heading": { "es": "Próxima comprobación", "en": "Next check" },
         "text": {
           "es": "Revisar integridad referencial y permisos con datos ficticios antes de conectar nuevas vistas.",
           "en": "Review referential integrity and permissions using fictional data before connecting more views."
         }
       }
     ],
-    "visibility": "public",
-    "order": 3
+    "related": [],
+    "bullets": []
   },
   {
     "section": "projects",
     "id": "linux",
-    "title": {
-      "es": "Servidores Linux",
-      "en": "Linux servers"
-    },
+    "title": { "es": "Servidores Linux", "en": "Linux servers" },
     "body": {
       "es": "Prácticas de administración de servicios web, DNS y correo.",
       "en": "Administration exercises covering web, DNS and mail services."
     },
+    "category": { "es": "Infraestructura", "en": "Infrastructure" },
+    "status": { "es": "Prácticas", "en": "Practice" },
+    "visibility": "public",
+    "order": 4,
+    "featured": false,
     "tags": [
       "Linux",
       "Apache",
@@ -379,48 +298,33 @@
       "IMAP",
       "TLS"
     ],
-    "category": {
-      "es": "Infraestructura",
-      "en": "Infrastructure"
-    },
-    "status": {
-      "es": "Prácticas",
-      "en": "Practice"
-    },
+    "images": [],
+    "links": {},
     "details": [
       {
-        "heading": {
-          "es": "Contexto y objetivo",
-          "en": "Context and goal"
-        },
+        "heading": { "es": "Contexto y objetivo", "en": "Context and goal" },
         "text": {
           "es": "Relacionar resolución de nombres, alojamiento virtual y transporte de correo con la configuración de clientes.",
           "en": "Connect name resolution, virtual hosting and mail transport with client configuration."
         }
       },
       {
-        "heading": {
-          "es": "Decisión de diseño",
-          "en": "Design decision"
-        },
+        "heading": { "es": "Decisión de diseño", "en": "Design decision" },
         "text": {
           "es": "Estudio el recorrido de una consulta desde DNS hasta el servicio que responde. En correo, enviar por SMTP y leer por IMAP requieren comprobaciones independientes.",
           "en": "I study a request from DNS resolution to the responding service. Sending mail via SMTP and reading it via IMAP require separate checks."
         }
       },
       {
-        "heading": {
-          "es": "Próxima comprobación",
-          "en": "Next check"
-        },
+        "heading": { "es": "Próxima comprobación", "en": "Next check" },
         "text": {
           "es": "Preparar una guía que distinga fallos de resolución, disponibilidad y configuración TLS sin divulgar datos del laboratorio.",
           "en": "Prepare a guide distinguishing resolution, availability and TLS configuration issues without revealing lab data."
         }
       }
     ],
-    "visibility": "public",
-    "order": 4
+    "related": [],
+    "bullets": []
   },
   {
     "section": "projects",
@@ -433,171 +337,137 @@
       "es": "Diseño iterativo de un sistema para organizar donaciones y voluntarios.",
       "en": "Iterative design of a system for organizing donations and volunteers."
     },
+    "category": { "es": "Software", "en": "Software" },
+    "status": { "es": "Académico", "en": "Academic" },
+    "visibility": "public",
+    "order": 5,
+    "featured": false,
     "tags": [],
-    "category": {
-      "es": "Software",
-      "en": "Software"
-    },
-    "status": {
-      "es": "Académico",
-      "en": "Academic"
-    },
+    "images": [],
+    "links": {},
     "details": [
       {
-        "heading": {
-          "es": "Contexto y objetivo",
-          "en": "Context and goal"
-        },
+        "heading": { "es": "Contexto y objetivo", "en": "Context and goal" },
         "text": {
           "es": "El proyecto de ingeniería de software aborda cómo dividir una necesidad de coordinación social en entregas sucesivas.",
           "en": "This software engineering project explores how to break a social coordination need into successive iterations."
         }
       },
       {
-        "heading": {
-          "es": "Decisión de diseño",
-          "en": "Design decision"
-        },
+        "heading": { "es": "Decisión de diseño", "en": "Design decision" },
         "text": {
           "es": "Una donación y la disponibilidad de una persona voluntaria tienen ciclos distintos. En el diseño conviene registrar por separado qué se ofrece y quién puede coordinar una entrega.",
           "en": "A donation and a volunteer’s availability follow different cycles. The design should distinguish what is offered from who can coordinate delivery."
         }
       },
       {
-        "heading": {
-          "es": "Próxima comprobación",
-          "en": "Next check"
-        },
+        "heading": { "es": "Próxima comprobación", "en": "Next check" },
         "text": {
           "es": "Revisar historias de usuario y casos de cancelación. Limitar los datos de contacto visibles durante la coordinación.",
           "en": "Review user stories and cancellations. Limit contact data visible during coordination."
         }
       }
     ],
-    "visibility": "public",
-    "order": 5
+    "related": [],
+    "bullets": []
   },
   {
     "section": "projects",
     "id": "tilcayo",
-    "title": {
-      "es": "Tilcayo Shop",
-      "en": "Tilcayo Shop"
-    },
+    "title": { "es": "Tilcayo Shop", "en": "Tilcayo Shop" },
     "body": {
       "es": "Proyecto móvil universitario de ventas y subastas de productos.",
       "en": "A university mobile project for product sales and auctions."
     },
+    "category": { "es": "Móvil", "en": "Mobile" },
+    "status": { "es": "Académico", "en": "Academic" },
+    "visibility": "public",
+    "order": 6,
+    "featured": false,
     "tags": [],
-    "category": {
-      "es": "Móvil",
-      "en": "Mobile"
-    },
-    "status": {
-      "es": "Académico",
-      "en": "Academic"
-    },
+    "images": [],
+    "links": {},
     "details": [
       {
-        "heading": {
-          "es": "Contexto y objetivo",
-          "en": "Context and goal"
-        },
+        "heading": { "es": "Contexto y objetivo", "en": "Context and goal" },
         "text": {
           "es": "Estudiar cómo representar la compra directa y la participación en subastas en una interfaz móvil.",
           "en": "Explore how to represent direct purchases and auction participation in a mobile interface."
         }
       },
       {
-        "heading": {
-          "es": "Decisión de diseño",
-          "en": "Design decision"
-        },
+        "heading": { "es": "Decisión de diseño", "en": "Design decision" },
         "text": {
           "es": "La compra directa tiene un precio definido. En una subasta, una oferta todavía no confirma una compra. Esa diferencia determina qué acción debe comunicar la interfaz móvil.",
           "en": "A direct purchase has a fixed price. An auction bid does not confirm a purchase. That distinction determines which action the mobile interface should communicate."
         }
       },
       {
-        "heading": {
-          "es": "Próxima comprobación",
-          "en": "Next check"
-        },
+        "heading": { "es": "Próxima comprobación", "en": "Next check" },
         "text": {
           "es": "Evaluar la claridad de los estados al cerrar una subasta y evitar mostrar datos de otros participantes.",
           "en": "Evaluate state clarity when an auction closes and avoid exposing other participants’ data."
         }
       }
     ],
-    "visibility": "public",
-    "order": 6
+    "related": [],
+    "bullets": []
   },
   {
     "section": "projects",
     "id": "academica",
-    "title": {
-      "es": "Base de datos académica",
-      "en": "Academic database"
-    },
+    "title": { "es": "Base de datos académica", "en": "Academic database" },
     "body": {
       "es": "Diseño relacional para estudiantes, docentes, planes y calificaciones.",
       "en": "Relational design for students, teachers, curricula and grades."
     },
+    "category": { "es": "Datos", "en": "Data" },
+    "status": { "es": "Académico", "en": "Academic" },
+    "visibility": "public",
+    "order": 7,
+    "featured": false,
     "tags": ["PostgreSQL", "SQL"],
-    "category": {
-      "es": "Datos",
-      "en": "Data"
-    },
-    "status": {
-      "es": "Académico",
-      "en": "Academic"
-    },
+    "images": [],
+    "links": {},
     "details": [
       {
-        "heading": {
-          "es": "Contexto y objetivo",
-          "en": "Context and goal"
-        },
+        "heading": { "es": "Contexto y objetivo", "en": "Context and goal" },
         "text": {
           "es": "Modelar las relaciones entre personas, paralelos y evaluación, con atención a la validación de datos y los roles.",
           "en": "Model relationships between people, class groups and assessments, focusing on data validation and roles."
         }
       },
       {
-        "heading": {
-          "es": "Decisión de diseño",
-          "en": "Design decision"
-        },
+        "heading": { "es": "Decisión de diseño", "en": "Design decision" },
         "text": {
           "es": "Una calificación necesita el contexto de una inscripción y de una evaluación. Modelar esas relaciones permite distinguir una nota pendiente de una nota registrada.",
           "en": "A grade needs enrollment and assessment context. Modeling those relationships separates pending results from recorded grades."
         }
       },
       {
-        "heading": {
-          "es": "Próxima comprobación",
-          "en": "Next check"
-        },
+        "heading": { "es": "Próxima comprobación", "en": "Next check" },
         "text": {
           "es": "Validar restricciones con matrículas de prueba y revisar los permisos de consulta y modificación.",
           "en": "Validate constraints with test enrollments and review read and write permissions."
         }
       }
     ],
-    "visibility": "public",
-    "order": 7
+    "related": [],
+    "bullets": []
   },
   {
     "section": "projects",
     "id": "canchas",
-    "title": {
-      "es": "Reservas de canchas",
-      "en": "Sports court bookings"
-    },
+    "title": { "es": "Reservas de canchas", "en": "Sports court bookings" },
     "body": {
       "es": "Proyecto académico para organizar canchas, eventos y reservas.",
       "en": "An academic project organizing courts, events and reservations."
     },
+    "category": { "es": "Software", "en": "Software" },
+    "status": { "es": "Académico", "en": "Academic" },
+    "visibility": "public",
+    "order": 8,
+    "featured": false,
     "tags": [
       "React",
       "Node.js",
@@ -607,103 +477,75 @@
       "JavaScript",
       "MVC"
     ],
-    "category": {
-      "es": "Software",
-      "en": "Software"
-    },
-    "status": {
-      "es": "Académico",
-      "en": "Academic"
-    },
+    "images": [],
+    "links": {},
     "details": [
       {
-        "heading": {
-          "es": "Arquitectura",
-          "en": "Architecture"
-        },
+        "heading": { "es": "Arquitectura", "en": "Architecture" },
         "text": {
           "es": "Interfaz React y servidor MVC con controladores de reservas, pagos, clientes, roles y permisos.",
           "en": "React interface and MVC server with controllers for bookings, payments, customers, roles and permissions."
         }
       },
       {
-        "heading": {
-          "es": "Decisión de diseño",
-          "en": "Design decision"
-        },
+        "heading": { "es": "Decisión de diseño", "en": "Design decision" },
         "text": {
           "es": "La disponibilidad depende de la cancha y del intervalo solicitado. Una consulta previa ayuda a elegir, pero dos usuarios pueden seleccionar el mismo horario.",
           "en": "Availability depends on the court and time interval. A preliminary query helps users choose, but two users may select the same slot."
         }
       },
       {
-        "heading": {
-          "es": "Próxima comprobación",
-          "en": "Next check"
-        },
+        "heading": { "es": "Próxima comprobación", "en": "Next check" },
         "text": {
           "es": "Probar reservas simultáneas, cancelaciones y pagos pendientes. Evaluar una restricción de solapamiento en PostgreSQL.",
           "en": "Test concurrent bookings, cancellations and pending payments. Evaluate a PostgreSQL exclusion constraint."
         }
       }
     ],
-    "visibility": "public",
-    "order": 8
+    "related": [],
+    "bullets": []
   },
   {
     "section": "projects",
     "id": "android",
-    "title": {
-      "es": "Registro en Android",
-      "en": "Android directory"
-    },
+    "title": { "es": "Registro en Android", "en": "Android directory" },
     "body": {
       "es": "Ejercicio de persistencia local de registros en una aplicación móvil.",
       "en": "An exercise in local record storage on mobile."
     },
+    "category": { "es": "Móvil", "en": "Mobile" },
+    "status": { "es": "Experimento", "en": "Experiment" },
+    "visibility": "public",
+    "order": 9,
+    "featured": false,
     "tags": ["Java", "Android", "SQLite"],
-    "category": {
-      "es": "Móvil",
-      "en": "Mobile"
-    },
-    "status": {
-      "es": "Experimento",
-      "en": "Experiment"
-    },
+    "images": [],
+    "links": {},
     "details": [
       {
-        "heading": {
-          "es": "Arquitectura",
-          "en": "Architecture"
-        },
+        "heading": { "es": "Arquitectura", "en": "Architecture" },
         "text": {
           "es": "Un adaptador presenta la lista de personas y una clase basada en SQLiteOpenHelper gestiona la base local.",
           "en": "An adapter displays a list of people and a SQLiteOpenHelper class manages the local database."
         }
       },
       {
-        "heading": {
-          "es": "Decisión de diseño",
-          "en": "Design decision"
-        },
+        "heading": { "es": "Decisión de diseño", "en": "Design decision" },
         "text": {
           "es": "La pantalla de alta recoge el registro y la lista lo presenta. Separar el adaptador de la persistencia simplifica revisar qué datos sobreviven al cierre de la aplicación.",
           "en": "The entry screen collects a record and the list presents it. Keeping the adapter separate from persistence makes it easier to check which data survive an app restart."
         }
       },
       {
-        "heading": {
-          "es": "Próxima comprobación",
-          "en": "Next check"
-        },
+        "heading": { "es": "Próxima comprobación", "en": "Next check" },
         "text": {
           "es": "Probar reinicios, entradas vacías y migraciones con registros ficticios. Revisar qué campos hacen falta antes de almacenar datos personales.",
           "en": "Test restarts, empty inputs and migrations using fictional records. Review which fields are necessary before storing personal data."
         }
       }
     ],
-    "visibility": "public",
-    "order": 9
+    "related": [],
+    "bullets": []
   },
   {
     "section": "education",
@@ -716,17 +558,16 @@
       "es": "Ingeniería en Ciberseguridad e Informática. Sexto semestre concluido en 2026. Séptimo previsto en 2027. Finalización estimada en 2027.",
       "en": "Cybersecurity and Computer Science Engineering. Semester six completed in 2026. Semester seven planned for 2027. Expected completion in 2027."
     },
+    "status": { "es": "En curso", "en": "In progress" },
+    "visibility": "public",
+    "order": 10,
+    "featured": false,
     "tags": [],
-    "status": {
-      "es": "En curso",
-      "en": "In progress"
-    },
+    "images": [],
+    "links": {},
     "details": [
       {
-        "heading": {
-          "es": "Áreas de formación",
-          "en": "Study areas"
-        },
+        "heading": { "es": "Áreas de formación", "en": "Study areas" },
         "text": {
           "es": "Seguridad web y de bases de datos, redes, sistemas operativos, servidores, programación, criptografía, desarrollo móvil, legislación tecnológica e investigación aplicada.",
           "en": "Web and database security, networks, operating systems, servers, programming, cryptography, mobile development, technology law and applied research."
@@ -743,8 +584,8 @@
         }
       }
     ],
-    "visibility": "public",
-    "order": 10
+    "related": [],
+    "bullets": []
   },
   {
     "section": "education",
@@ -757,17 +598,16 @@
       "es": "Informática. Quinto semestre concluido en 2026. Sexto previsto en 2027. Finalización estimada en 2028.",
       "en": "Computer Science. Semester five completed in 2026. Semester six planned for 2027. Expected completion in 2028."
     },
+    "status": { "es": "En curso", "en": "In progress" },
+    "visibility": "public",
+    "order": 11,
+    "featured": false,
     "tags": [],
-    "status": {
-      "es": "En curso",
-      "en": "In progress"
-    },
+    "images": [],
+    "links": {},
     "details": [
       {
-        "heading": {
-          "es": "Áreas de formación",
-          "en": "Study areas"
-        },
+        "heading": { "es": "Áreas de formación", "en": "Study areas" },
         "text": {
           "es": "Ingeniería de software, programación, bases de datos, estadística, desarrollo móvil, arquitectura, métodos ágiles, trabajo en equipo, requisitos y modelado de datos.",
           "en": "Software engineering, programming, databases, statistics, mobile development, architecture, agile practices, teamwork, requirements and data modeling."
@@ -784,25 +624,28 @@
         }
       }
     ],
-    "visibility": "public",
-    "order": 11
+    "related": [],
+    "bullets": []
   },
   {
     "section": "experience",
     "id": "operaciones",
-    "title": {
-      "es": "ViracochaTyres",
-      "en": "ViracochaTyres"
-    },
+    "title": { "es": "ViracochaTyres", "en": "ViracochaTyres" },
     "body": {
       "es": "Coordino ventas, compras y abastecimiento de neumáticos y componentes. Comparo precios y proveedores, negocio condiciones y traslado las necesidades de inventario al sistema de gestión que desarrollo.",
       "en": "I coordinate sales, purchasing and supply for tires and components. I compare prices and suppliers, negotiate terms and translate inventory needs into the management software I develop."
     },
-    "tags": [],
     "category": {
       "es": "Coordinador de Operaciones Comerciales y Tecnología",
       "en": "Commercial Operations & Technology Coordinator"
     },
+    "status": { "es": "En actividad", "en": "Active" },
+    "visibility": "public",
+    "order": 12,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
     "details": [
       {
         "heading": {
@@ -825,29 +668,28 @@
         }
       }
     ],
-    "visibility": "public",
-    "order": 12,
-    "status": {
-      "es": "En actividad",
-      "en": "Active"
-    }
+    "related": [],
+    "bullets": []
   },
   {
     "section": "experience",
     "id": "fundador",
-    "title": {
-      "es": "JJ IntelliSoft",
-      "en": "JJ IntelliSoft"
-    },
+    "title": { "es": "JJ IntelliSoft", "en": "JJ IntelliSoft" },
     "body": {
       "es": "Defino el alcance de una plataforma de servicios y educación en desarrollo. Diseño la interfaz, la API y el modelo de datos con atención a la seguridad de acceso.",
       "en": "I define the scope of a services and learning platform under development. I design its interface, API and data model with particular attention to access control."
     },
-    "tags": [],
     "category": {
       "es": "Fundador y desarrollador de software",
       "en": "Founder & Software Developer"
     },
+    "status": { "es": "En actividad", "en": "Active" },
+    "visibility": "public",
+    "order": 13,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
     "details": [
       {
         "heading": {
@@ -860,12 +702,8 @@
         }
       }
     ],
-    "visibility": "public",
-    "order": 13,
-    "status": {
-      "es": "En actividad",
-      "en": "Active"
-    }
+    "related": [],
+    "bullets": []
   },
   {
     "section": "experience",
@@ -878,30 +716,37 @@
       "es": "Mis primeras iniciativas comerciales me enseñaron a identificar oportunidades, escuchar al cliente y negociar propuestas que pudiera cumplir. Con el tiempo empecé a pensar también en el abastecimiento y la organización de los procesos.",
       "en": "My early ventures taught me to spot opportunities, listen to customers and negotiate proposals I could deliver. Over time I became interested in supply and how to organize operations."
     },
-    "tags": [],
     "category": {
       "es": "Trayectoria comercial",
       "en": "Commercial background"
     },
-    "details": [],
     "visibility": "public",
-    "order": 14
+    "order": 14,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "about",
     "id": "estudiante",
-    "title": {
-      "es": "De La Paz al código",
-      "en": "From La Paz to code"
-    },
+    "title": { "es": "De La Paz al código", "en": "From La Paz to code" },
     "body": {
       "es": "Soy Julian. Antes de saber programar ya quería entender qué ocurría dentro de los aparatos que usaba. La electrónica me dio un primer lenguaje para hacerme esa pregunta. Hoy la sigo haciendo cuando abro una aplicación y trato de reconstruir el recorrido de un dato.",
       "en": "I’m Julian. Long before I could program, I wanted to know what happened inside the devices I used. Electronics gave me my first vocabulary for that question. I still ask it when I open an app and try to trace a piece of data."
     },
-    "tags": [],
-    "details": [],
     "visibility": "public",
-    "order": 15
+    "order": 15,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "about",
@@ -914,10 +759,15 @@
       "es": "Cuando alguien pregunta por una medida de neumático, una respuesta útil exige saber qué hay disponible y si el registro está al día. Al trabajar en ViracochaTyres aprendí a escuchar la consulta completa antes de decidir qué debería mostrar la pantalla.",
       "en": "When someone asks for a tire size, a useful answer depends on what is available and whether the record is current. My work at ViracochaTyres taught me to listen to the whole question before deciding what should appear on screen."
     },
-    "tags": [],
-    "details": [],
     "visibility": "public",
-    "order": 16
+    "order": 16,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "about",
@@ -930,10 +780,15 @@
       "es": "En Informática, en la UMSA, pienso en algoritmos, datos y decisiones de diseño. En Ingeniería en Ciberseguridad e Informática, en la UTB, vuelvo a esas decisiones desde la red, los permisos y la infraestructura. Una misma función se ve distinta cuando me pregunto quién debería poder usarla.",
       "en": "At UMSA I study algorithms, data and design decisions. At UTB I revisit those decisions through networks, permissions and infrastructure. The same feature looks different when I ask who should be allowed to use it."
     },
-    "tags": [],
-    "details": [],
     "visibility": "public",
-    "order": 17
+    "order": 17,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "about",
@@ -946,26 +801,33 @@
       "es": "La honestidad se nota al explicar una limitación. La responsabilidad y la disciplina se ven al cumplir un compromiso. Valoro el respeto, la lealtad y la integridad porque la confianza también se construye en esas pequeñas decisiones.",
       "en": "Honesty shows in how I explain a limitation. Responsibility and discipline show in how I keep a commitment. I value respect, loyalty and integrity because those small decisions build trust."
     },
-    "tags": [],
-    "details": [],
     "visibility": "public",
-    "order": 18
+    "order": 18,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "about",
     "id": "emprendedor",
-    "title": {
-      "es": "Construir desde Bolivia",
-      "en": "Building from Bolivia"
-    },
+    "title": { "es": "Construir desde Bolivia", "en": "Building from Bolivia" },
     "body": {
       "es": "En JJ IntelliSoft exploro cómo organizar servicios tecnológicos y formación en un mismo producto. Me interesa entender qué hace sostenible una empresa, qué necesita una persona para confiar en ella y cómo competir internacionalmente desde Bolivia.",
       "en": "At JJ IntelliSoft I explore how technology services and learning can share one product. I want to understand what sustains a business, what earns someone’s trust and how to compete internationally from Bolivia."
     },
-    "tags": [],
-    "details": [],
     "visibility": "public",
-    "order": 19
+    "order": 19,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "about",
@@ -978,10 +840,15 @@
       "es": "He pasado por etapas difíciles. Aprendí a volver a una tarea pendiente, pedir otra perspectiva y reconocer con humildad lo que aún no sé. Mi manera de competir conmigo mismo es volver a un problema antiguo y comprobar si ahora puedo explicarlo y resolverlo mejor.",
       "en": "I have lived through difficult periods. I learned to come back to unfinished work, seek a different perspective and acknowledge what I still don’t know. I compete with myself by revisiting an old problem and seeing if I can explain and solve it better today."
     },
-    "tags": [],
-    "details": [],
     "visibility": "public",
-    "order": 20
+    "order": 20,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "goals",
@@ -994,14 +861,16 @@
       "es": "Preveo terminar la carrera en la UTB en 2027 y en la UMSA en 2028. Son estimaciones sujetas a mi avance académico.",
       "en": "I expect to finish at UTB in 2027 and UMSA in 2028, subject to academic progress."
     },
-    "tags": [],
-    "status": {
-      "es": "En curso",
-      "en": "Underway"
-    },
-    "details": [],
+    "status": { "es": "En curso", "en": "Underway" },
     "visibility": "public",
-    "order": 21
+    "order": 21,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "goals",
@@ -1014,34 +883,35 @@
       "es": "Participar en equipos nacionales e internacionales, también en remoto. Especializarme en seguridad defensiva y hacking ético autorizado y obtener certificaciones reconocidas.",
       "en": "Work with local and international teams, including remotely. Specialize in defense and authorized ethical hacking and pursue recognized certifications."
     },
-    "tags": [],
-    "status": {
-      "es": "Próximo paso",
-      "en": "Next step"
-    },
-    "details": [],
+    "status": { "es": "Próximo paso", "en": "Next step" },
     "visibility": "public",
-    "order": 22
+    "order": 22,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "goals",
     "id": "negocio",
-    "title": {
-      "es": "Construir desde Bolivia",
-      "en": "Build from Bolivia"
-    },
+    "title": { "es": "Construir desde Bolivia", "en": "Build from Bolivia" },
     "body": {
       "es": "Digitalizar ViracochaTyres y consolidar JJ IntelliSoft. Quiero desarrollar productos seguros y escalables, lograr independencia financiera y generar oportunidades para otras personas.",
       "en": "Digitize ViracochaTyres and grow JJ IntelliSoft. I want to build secure, scalable products, become financially independent and create opportunities for others."
     },
-    "tags": [],
-    "status": {
-      "es": "A largo plazo",
-      "en": "Long term"
-    },
-    "details": [],
+    "status": { "es": "A largo plazo", "en": "Long term" },
     "visibility": "public",
-    "order": 23
+    "order": 23,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "timeline",
@@ -1054,55 +924,61 @@
       "es": "Mis primeras iniciativas comerciales despertaron mi interés por la negociación y la atención al cliente.",
       "en": "My early commercial initiatives sparked my interest in negotiation and customer service."
     },
-    "tags": [],
-    "details": [],
     "visibility": "public",
-    "order": 24
+    "order": 24,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "timeline",
     "id": "estudios",
-    "title": {
-      "es": "Dos carreras en La Paz",
-      "en": "Two programs in La Paz"
-    },
+    "title": { "es": "Dos carreras en La Paz", "en": "Two programs in La Paz" },
     "body": {
       "es": "En 2026 concluí sexto semestre en la UTB y quinto en la UMSA.",
       "en": "In 2026 I completed semester six at UTB and semester five at UMSA."
     },
-    "tags": [],
-    "details": [],
     "visibility": "public",
     "order": 25,
-    "date": "2026"
+    "featured": false,
+    "date": "2026",
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "timeline",
     "id": "hoy",
-    "title": {
-      "es": "Tecnología y comercio",
-      "en": "Technology and commerce"
-    },
+    "title": { "es": "Tecnología y comercio", "en": "Technology and commerce" },
     "body": {
       "es": "Compagino mis estudios con ViracochaTyres y el desarrollo de JJ IntelliSoft.",
       "en": "I balance my studies with ViracochaTyres and building JJ IntelliSoft."
     },
-    "tags": [],
-    "details": [],
     "visibility": "public",
-    "order": 26
+    "order": 26,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "skills",
     "id": "lenguajes",
-    "title": {
-      "es": "Lenguajes",
-      "en": "Languages"
-    },
-    "body": {
-      "es": "Lenguajes",
-      "en": "Languages"
-    },
+    "title": { "es": "Lenguajes", "en": "Languages" },
+    "body": { "es": "Lenguajes", "en": "Languages" },
+    "visibility": "public",
+    "order": 27,
+    "featured": false,
     "tags": [
       "Python",
       "Java",
@@ -1116,21 +992,20 @@
       "CSS",
       "Bash"
     ],
+    "images": [],
+    "links": {},
     "details": [],
-    "visibility": "public",
-    "order": 27
+    "related": [],
+    "bullets": []
   },
   {
     "section": "skills",
     "id": "frontend",
-    "title": {
-      "es": "Frontend",
-      "en": "Frontend"
-    },
-    "body": {
-      "es": "Frontend",
-      "en": "Frontend"
-    },
+    "title": { "es": "Frontend", "en": "Frontend" },
+    "body": { "es": "Frontend", "en": "Frontend" },
+    "visibility": "public",
+    "order": 28,
+    "featured": false,
     "tags": [
       "React",
       "Next.js",
@@ -1144,21 +1019,20 @@
       "Axios",
       "Recharts"
     ],
+    "images": [],
+    "links": {},
     "details": [],
-    "visibility": "public",
-    "order": 28
+    "related": [],
+    "bullets": []
   },
   {
     "section": "skills",
     "id": "backend",
-    "title": {
-      "es": "Backend",
-      "en": "Backend"
-    },
-    "body": {
-      "es": "Backend",
-      "en": "Backend"
-    },
+    "title": { "es": "Backend", "en": "Backend" },
+    "body": { "es": "Backend", "en": "Backend" },
+    "visibility": "public",
+    "order": 29,
+    "featured": false,
     "tags": [
       "Node.js",
       "NestJS",
@@ -1172,21 +1046,20 @@
       "MVC",
       "Autenticación"
     ],
+    "images": [],
+    "links": {},
     "details": [],
-    "visibility": "public",
-    "order": 29
+    "related": [],
+    "bullets": []
   },
   {
     "section": "skills",
     "id": "datos",
-    "title": {
-      "es": "Bases de datos",
-      "en": "Databases"
-    },
-    "body": {
-      "es": "Bases de datos",
-      "en": "Databases"
-    },
+    "title": { "es": "Bases de datos", "en": "Databases" },
+    "body": { "es": "Bases de datos", "en": "Databases" },
+    "visibility": "public",
+    "order": 30,
+    "featured": false,
     "tags": [
       "PostgreSQL",
       "MySQL",
@@ -1199,21 +1072,20 @@
       "DDL",
       "DML"
     ],
+    "images": [],
+    "links": {},
     "details": [],
-    "visibility": "public",
-    "order": 30
+    "related": [],
+    "bullets": []
   },
   {
     "section": "skills",
     "id": "seguridad",
-    "title": {
-      "es": "Ciberseguridad",
-      "en": "Cybersecurity"
-    },
-    "body": {
-      "es": "Ciberseguridad",
-      "en": "Cybersecurity"
-    },
+    "title": { "es": "Ciberseguridad", "en": "Cybersecurity" },
+    "body": { "es": "Ciberseguridad", "en": "Cybersecurity" },
+    "visibility": "public",
+    "order": 31,
+    "featured": false,
     "tags": [
       "Kali Linux",
       "OWASP",
@@ -1231,21 +1103,20 @@
       "Forense digital",
       "Ciberseguridad"
     ],
+    "images": [],
+    "links": {},
     "details": [],
-    "visibility": "public",
-    "order": 31
+    "related": [],
+    "bullets": []
   },
   {
     "section": "skills",
     "id": "redes",
-    "title": {
-      "es": "Redes",
-      "en": "Networks"
-    },
-    "body": {
-      "es": "Redes",
-      "en": "Networks"
-    },
+    "title": { "es": "Redes", "en": "Networks" },
+    "body": { "es": "Redes", "en": "Networks" },
+    "visibility": "public",
+    "order": 32,
+    "featured": false,
     "tags": [
       "TCP/IP",
       "TCP",
@@ -1266,21 +1137,20 @@
       "IPv4",
       "Sockets"
     ],
+    "images": [],
+    "links": {},
     "details": [],
-    "visibility": "public",
-    "order": 32
+    "related": [],
+    "bullets": []
   },
   {
     "section": "skills",
     "id": "sistemas",
-    "title": {
-      "es": "Sistemas y servidores",
-      "en": "Systems and servers"
-    },
-    "body": {
-      "es": "Sistemas y servidores",
-      "en": "Systems and servers"
-    },
+    "title": { "es": "Sistemas y servidores", "en": "Systems and servers" },
+    "body": { "es": "Sistemas y servidores", "en": "Systems and servers" },
+    "visibility": "public",
+    "order": 33,
+    "featured": false,
     "tags": [
       "Linux",
       "Arch Linux",
@@ -1295,21 +1165,20 @@
       "Thunderbird",
       "Virtual Hosts"
     ],
+    "images": [],
+    "links": {},
     "details": [],
-    "visibility": "public",
-    "order": 33
+    "related": [],
+    "bullets": []
   },
   {
     "section": "skills",
     "id": "devops",
-    "title": {
-      "es": "DevOps",
-      "en": "DevOps"
-    },
-    "body": {
-      "es": "DevOps",
-      "en": "DevOps"
-    },
+    "title": { "es": "DevOps", "en": "DevOps" },
+    "body": { "es": "DevOps", "en": "DevOps" },
+    "visibility": "public",
+    "order": 34,
+    "featured": false,
     "tags": [
       "Git",
       "GitHub",
@@ -1327,57 +1196,59 @@
       "Vercel",
       "CI"
     ],
+    "images": [],
+    "links": {},
     "details": [],
-    "visibility": "public",
-    "order": 34
+    "related": [],
+    "bullets": []
   },
   {
     "section": "skills",
     "id": "movil",
-    "title": {
-      "es": "Móvil y multimedia",
-      "en": "Mobile and multimedia"
-    },
-    "body": {
-      "es": "Móvil y multimedia",
-      "en": "Mobile and multimedia"
-    },
-    "tags": ["Android", "Kotlin", "Dart", "App Inventor", "Pygame", "OpenCV"],
-    "details": [],
+    "title": { "es": "Móvil y multimedia", "en": "Mobile and multimedia" },
+    "body": { "es": "Móvil y multimedia", "en": "Mobile and multimedia" },
     "visibility": "public",
-    "order": 35
+    "order": 35,
+    "featured": false,
+    "tags": ["Android", "Kotlin", "Dart", "App Inventor", "Pygame", "OpenCV"],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "skills",
     "id": "ingenieria",
-    "title": {
-      "es": "Ingeniería de software",
-      "en": "Software engineering"
-    },
-    "body": {
-      "es": "Ingeniería de software",
-      "en": "Software engineering"
-    },
-    "tags": ["Scrum", "Sprints", "CI/CD", "Vitest", "Playwright"],
-    "details": [],
+    "title": { "es": "Ingeniería de software", "en": "Software engineering" },
+    "body": { "es": "Ingeniería de software", "en": "Software engineering" },
     "visibility": "public",
-    "order": 36
+    "order": 36,
+    "featured": false,
+    "tags": ["Scrum", "Sprints", "CI/CD", "Vitest", "Playwright"],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "interests",
     "id": "lectura",
-    "title": {
-      "es": "Biblioteca personal",
-      "en": "Personal library"
-    },
+    "title": { "es": "Biblioteca personal", "en": "Personal library" },
     "body": {
       "es": "La lectura es una de mis formas de aprender por cuenta propia. Me interesa cómo una idea puede cambiar la forma en que entiendo un problema.",
       "en": "Reading is one way I learn independently. I’m interested in how an idea can change the way I understand a problem."
     },
-    "tags": [],
-    "details": [],
     "visibility": "public",
-    "order": 37
+    "order": 37,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "interests",
@@ -1390,60 +1261,73 @@
       "es": "Escucho géneros muy distintos. La música me acompaña cuando estudio, programo, trabajo o descanso.",
       "en": "I listen across genres. Music keeps me company while I study, code, work or unwind."
     },
-    "tags": [],
-    "details": [],
     "visibility": "public",
-    "order": 38
+    "order": 38,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "contact",
     "id": "oportunidades",
-    "title": {
-      "es": "Oportunidades",
-      "en": "Opportunities"
-    },
+    "title": { "es": "Oportunidades", "en": "Opportunities" },
     "body": {
       "es": "Busco prácticas, empleo, proyectos freelance y colaboraciones en Bolivia y con equipos internacionales. Me interesan frontend, backend, full stack, ciberseguridad, sistemas, soporte, desarrollo móvil y videojuegos.",
       "en": "I’m open to internships, employment, freelance projects and collaborations in Bolivia and with international teams. My interests include frontend, backend, full stack, cybersecurity, systems, support, mobile and game development."
     },
-    "tags": [],
-    "details": [],
     "visibility": "public",
-    "order": 39
+    "order": 39,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "contact",
     "id": "modalidad",
-    "title": {
-      "es": "Modalidades",
-      "en": "Work arrangements"
-    },
+    "title": { "es": "Modalidades", "en": "Work arrangements" },
     "body": {
       "es": "Presencial, híbrida o remota. También considero jornadas parciales y contratos temporales.",
       "en": "On-site, hybrid or remote. I’m also open to part-time and fixed-term work."
     },
-    "tags": [],
-    "details": [],
     "visibility": "public",
-    "order": 40
+    "order": 40,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
-    "id": "personales",
     "section": "about",
-    "title": {
-      "es": "Fuera de la pantalla",
-      "en": "Away from the screen"
-    },
+    "id": "personales",
+    "title": { "es": "Fuera de la pantalla", "en": "Away from the screen" },
     "body": {
       "es": "Leo para encontrar ideas que no habría considerado por mi cuenta. Me interesan los negocios y las decisiones humanas tanto como los sistemas. Escucho música de muchos géneros, según el momento del día y lo que esté haciendo.",
       "en": "I read to discover ideas I might never consider on my own. Business and human decisions interest me as much as systems do. I listen to many genres of music depending on the time of day and what I am doing."
     },
     "visibility": "public",
-    "order": 21
+    "order": 21,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
-    "id": "del-mostrador",
     "section": "business",
+    "id": "del-mostrador",
     "title": {
       "es": "Del mostrador al catálogo",
       "en": "From the counter to the catalog"
@@ -1452,38 +1336,52 @@
       "es": "En ViracochaTyres, la pregunta que guía mi trabajo es sencilla. ¿Cómo puedo consultar una medida y confirmar existencias mientras atiendo a alguien? En JJ IntelliSoft estoy explorando el otro lado de esa conversación, cómo pasar de una consulta a una cotización.",
       "en": "At ViracochaTyres, I want to look up a tire size and check stock while helping a customer. At JJ IntelliSoft I’m exploring another part of that conversation, turning a service inquiry into a quote."
     },
-    "visibility": "public"
+    "visibility": "public",
+    "order": 100,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "languages",
     "id": "espanol",
+    "title": { "es": "Español", "en": "Spanish" },
+    "body": { "es": "Idioma nativo.", "en": "Native language." },
     "visibility": "public",
-    "title": {
-      "es": "Español",
-      "en": "Spanish"
-    },
-    "body": {
-      "es": "Idioma nativo.",
-      "en": "Native language."
-    }
+    "order": 100,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "languages",
     "id": "ingles",
-    "visibility": "public",
-    "title": {
-      "es": "Inglés",
-      "en": "English"
-    },
+    "title": { "es": "Inglés", "en": "English" },
     "body": {
       "es": "Comunicación funcional en contextos laborales y tecnológicos. Leo documentación técnica y sigo practicando la conversación.",
       "en": "Functional communication in workplace and technology settings. I read technical documentation and continue to practice speaking."
-    }
+    },
+    "visibility": "public",
+    "order": 100,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "education",
     "id": "bachiller",
-    "visibility": "public",
     "title": {
       "es": "Unidad Educativa Técnico Humanístico Unión Europea B",
       "en": "Unidad Educativa Técnico Humanístico Unión Europea B"
@@ -1492,12 +1390,19 @@
       "es": "Bachiller en Humanidades. Diploma emitido en diciembre de 2023.",
       "en": "Secondary education in the humanities. Diploma issued in December 2023."
     },
-    "order": 16
+    "visibility": "public",
+    "order": 16,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "education",
     "id": "electronica",
-    "visibility": "public",
     "title": {
       "es": "Módulo Tecnológico Productivo · El Alto, Distrito 2",
       "en": "Módulo Tecnológico Productivo · El Alto, Distrito 2"
@@ -1506,12 +1411,19 @@
       "es": "Formación técnica en electrónica cursada y aprobada.",
       "en": "Completed and passed technical training in electronics."
     },
-    "order": 17
+    "visibility": "public",
+    "order": 17,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "experience",
     "id": "independiente",
-    "visibility": "public",
     "title": {
       "es": "Desarrollador de software independiente",
       "en": "Independent Software Developer"
@@ -1520,91 +1432,103 @@
       "es": "Construyo prototipos web y móviles, modelo bases de datos y pruebo integraciones en proyectos propios y académicos.",
       "en": "I build web and mobile prototypes, model databases and test integrations in personal and academic projects."
     },
+    "status": { "es": "En actividad", "en": "Active" },
+    "visibility": "public",
     "order": 13.5,
-    "status": {
-      "es": "En actividad",
-      "en": "Active"
-    },
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
     "details": [
       {
-        "heading": {
-          "es": "Aprendizaje aplicado",
-          "en": "Applied learning"
-        },
+        "heading": { "es": "Aprendizaje aplicado", "en": "Applied learning" },
         "text": {
           "es": "Practico la automatización de tareas, la configuración de servicios Linux y la investigación en seguridad web. Documento el problema y los pasos con los que puedo reproducirlo.",
           "en": "I practice task automation, Linux service configuration and web security research. I document the problem and the steps needed to reproduce it."
         }
       }
-    ]
+    ],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "goals",
     "id": "meta-tech",
-    "visibility": "public",
-    "title": {
-      "es": "Profundización técnica",
-      "en": "Technical development"
-    },
+    "title": { "es": "Profundización técnica", "en": "Technical development" },
     "body": {
       "es": "Consolidar mi práctica full stack y especializarme en seguridad defensiva. Estudiar pruebas éticas en entornos autorizados y preparar certificaciones internacionales.",
       "en": "Strengthen my full-stack practice and specialize in defensive security. Study ethical testing in authorized environments and prepare for international credentials."
     },
-    "status": {
-      "es": "En curso",
-      "en": "In progress"
-    }
+    "status": { "es": "En curso", "en": "In progress" },
+    "visibility": "public",
+    "order": 100,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "goals",
     "id": "meta-personal",
-    "visibility": "public",
-    "title": {
-      "es": "Idiomas y autonomía",
-      "en": "Languages and autonomy"
-    },
+    "title": { "es": "Idiomas y autonomía", "en": "Languages and autonomy" },
     "body": {
       "es": "Mejorar mi inglés para colaborar en proyectos internacionales y construir una trayectoria que me dé independencia profesional y financiera.",
       "en": "Improve my English for international projects and build toward professional and financial independence."
     },
-    "status": {
-      "es": "En curso",
-      "en": "In progress"
-    }
+    "status": { "es": "En curso", "en": "In progress" },
+    "visibility": "public",
+    "order": 100,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "timeline",
     "id": "secundaria",
-    "visibility": "public",
-    "title": {
-      "es": "Bachiller en Humanidades",
-      "en": "Secondary education"
-    },
+    "title": { "es": "Bachiller en Humanidades", "en": "Secondary education" },
     "body": {
       "es": "Emisión de mi diploma de bachiller.",
       "en": "My secondary school diploma was issued."
     },
+    "visibility": "public",
+    "order": 24.2,
+    "featured": false,
     "date": "2023",
-    "order": 24.2
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "timeline",
     "id": "tecnica",
-    "visibility": "public",
-    "title": {
-      "es": "Electrónica",
-      "en": "Electronics"
-    },
+    "title": { "es": "Electrónica", "en": "Electronics" },
     "body": {
       "es": "Formación técnica aprobada en El Alto.",
       "en": "Technical training completed in El Alto."
     },
-    "order": 24.5
+    "visibility": "public",
+    "order": 24.5,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "capabilities",
     "id": "analisis",
-    "visibility": "public",
     "title": {
       "es": "Análisis y requisitos",
       "en": "Analysis and requirements"
@@ -1613,12 +1537,19 @@
       "es": "Para modelar una reserva separo la cancha, el cliente y el horario. Comparar las alternativas me ayuda a descubrir qué restricciones faltan.",
       "en": "I separate court, customer and time slot when modeling bookings. Comparing alternatives helps me identify missing constraints."
     },
-    "related": ["canchas"]
+    "visibility": "public",
+    "order": 100,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": ["canchas"],
+    "bullets": []
   },
   {
     "section": "capabilities",
     "id": "sistemas-practica",
-    "visibility": "public",
     "title": {
       "es": "Integración y diagnóstico",
       "en": "Integration and troubleshooting"
@@ -1627,12 +1558,19 @@
       "es": "Al estudiar correo en Linux distingo la resolución de nombres, el transporte y la lectura de mensajes antes de buscar la causa de un fallo.",
       "en": "When studying mail on Linux I distinguish name resolution, transport and retrieval before looking for a failure’s cause."
     },
-    "related": ["linux"]
+    "visibility": "public",
+    "order": 100,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": ["linux"],
+    "bullets": []
   },
   {
     "section": "capabilities",
     "id": "negociacion",
-    "visibility": "public",
     "title": {
       "es": "Negociación y operación",
       "en": "Negotiation and operations"
@@ -1641,12 +1579,19 @@
       "es": "Considero el uso del vehículo, el presupuesto y las condiciones del proveedor antes de explicar alternativas de compra.",
       "en": "I consider vehicle use, budget and supplier terms before explaining purchasing options."
     },
-    "related": ["viracochatyres"]
+    "visibility": "public",
+    "order": 100,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": ["viracochatyres"],
+    "bullets": []
   },
   {
     "section": "capabilities",
     "id": "adaptacion",
-    "visibility": "public",
     "title": {
       "es": "Autonomía y colaboración",
       "en": "Autonomy and collaboration"
@@ -1655,26 +1600,37 @@
       "es": "Dividir una necesidad de coordinación social en entregas me obliga a organizar el trabajo, explicar mis decisiones y adaptarme cuando cambian los requisitos.",
       "en": "Breaking a coordination problem into iterations pushes me to organize work, explain decisions and adapt to changing requirements."
     },
-    "related": ["donaciones"]
+    "visibility": "public",
+    "order": 100,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": ["donaciones"],
+    "bullets": []
   },
   {
     "section": "capabilities",
     "id": "producto",
-    "visibility": "public",
-    "title": {
-      "es": "Visión de producto",
-      "en": "Product thinking"
-    },
+    "title": { "es": "Visión de producto", "en": "Product thinking" },
     "body": {
       "es": "En JJ IntelliSoft convierto necesidades de servicio y formación en recorridos concretos. Decidir qué dejar para otra iteración también forma parte del diseño.",
       "en": "At JJ IntelliSoft I turn service and education needs into concrete workflows. Deciding what to defer is also a design decision."
     },
-    "related": ["jj-intellisoft"]
+    "visibility": "public",
+    "order": 100,
+    "featured": false,
+    "tags": [],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": ["jj-intellisoft"],
+    "bullets": []
   },
   {
     "section": "skills",
     "id": "hardware",
-    "visibility": "public",
     "title": {
       "es": "Electrónica y hardware",
       "en": "Electronics and hardware"
@@ -1683,43 +1639,47 @@
       "es": "Electrónica y hardware",
       "en": "Electronics and hardware"
     },
-    "tags": ["Electrónica", "Hardware", "SCADA"]
+    "visibility": "public",
+    "order": 100,
+    "featured": false,
+    "tags": ["Electrónica", "Hardware", "SCADA"],
+    "images": [],
+    "links": {},
+    "details": [],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "courses",
     "id": "digital-awareness",
-    "visibility": "public",
-    "title": {
-      "es": "Digital Awareness",
-      "en": "Digital Awareness"
-    },
+    "title": { "es": "Digital Awareness", "en": "Digital Awareness" },
     "body": {
       "es": "Insignia de aprendizaje emitida por Cisco en colaboración con OpenEDG sobre dispositivos digitales, presencia en línea y uso responsable de la tecnología.",
       "en": "Learning badge issued by Cisco in collaboration with OpenEDG on digital devices, online presence and responsible use of technology."
     },
-    "issuer": "Cisco",
+    "category": { "es": "Insignia digital", "en": "Digital badge" },
+    "status": { "es": "Completado", "en": "Completed" },
+    "visibility": "public",
+    "order": 100,
+    "featured": false,
     "date": "2026-08-29",
     "tags": ["Cisco"],
-    "category": {
-      "es": "Insignia digital",
-      "en": "Digital badge"
-    },
-    "status": {
-      "es": "Completado",
-      "en": "Completed"
-    },
-    "verify": "https://www.credly.com/badges/2cdbecad-53e9-4fd4-83ff-ffff3b0b0951/public_url",
     "images": ["/images/certificates/badge.webp"],
-    "language": "English",
+    "links": {},
+    "details": [],
+    "issuer": "Cisco",
+    "verify": "https://www.credly.com/badges/2cdbecad-53e9-4fd4-83ff-ffff3b0b0951/public_url",
+    "related": [],
     "alt": {
       "es": "Insignia Digital Awareness de Cisco",
       "en": "Cisco Digital Awareness badge"
-    }
+    },
+    "language": "English",
+    "bullets": []
   },
   {
     "section": "courses",
     "id": "redes-comunitarias",
-    "visibility": "public",
     "title": {
       "es": "Construyendo Redes Inalámbricas Comunitarias",
       "en": "Building Community Wireless Networks"
@@ -1728,54 +1688,54 @@
       "es": "Certificado de finalización del plan de aprendizaje sobre redes comunitarias. Emitido a nombre de Jose Ticona, sin vencimiento.",
       "en": "Certificate of completion for the community networks learning path. Issued to Jose Ticona, with no expiration."
     },
-    "issuer": "Internet Society",
+    "category": {
+      "es": "Certificado de finalización",
+      "en": "Certificate of completion"
+    },
+    "status": { "es": "Completado", "en": "Completed" },
+    "visibility": "public",
+    "order": 100,
+    "featured": false,
     "date": "2026-09-04",
     "tags": ["Wi-Fi"],
-    "category": {
-      "es": "Curso",
-      "en": "Course"
-    },
-    "status": {
-      "es": "Completado",
-      "en": "Completed"
-    },
-    "verify": "https://certificates.isoc.org/adcc1148-30d7-485f-aa22-61be8dc6e5ee",
     "images": ["/images/certificates/isoc.webp"],
-    "language": "Español",
+    "links": {},
+    "details": [],
+    "issuer": "Internet Society",
+    "verify": "https://certificates.isoc.org/adcc1148-30d7-485f-aa22-61be8dc6e5ee",
+    "related": [],
     "alt": {
       "es": "Logotipo de Internet Society",
       "en": "Internet Society logo"
-    }
+    },
+    "language": "Español",
+    "bullets": []
   },
   {
     "section": "courses",
     "id": "kotlin",
-    "visibility": "public",
-    "title": {
-      "es": "Kotlin Básico",
-      "en": "Basic Kotlin"
-    },
+    "title": { "es": "Kotlin Básico", "en": "Basic Kotlin" },
     "body": {
       "es": "Curso aprobado de la Carrera de Informática. 20 horas académicas.",
       "en": "Completed a 20-academic-hour course offered by the Computer Science program."
     },
-    "issuer": "UMSA",
+    "category": { "es": "Curso", "en": "Course" },
+    "status": { "es": "Completado", "en": "Completed" },
+    "visibility": "public",
+    "order": 100,
+    "featured": false,
     "date": "2025-06-27",
     "tags": ["Kotlin"],
-    "category": {
-      "es": "Curso",
-      "en": "Course"
-    },
-    "status": {
-      "es": "Completado",
-      "en": "Completed"
-    },
-    "images": ["/images/certificates/estudio-11.webp"]
+    "images": ["/images/certificates/estudio-11.webp"],
+    "links": {},
+    "details": [],
+    "issuer": "UMSA",
+    "related": [],
+    "bullets": []
   },
   {
     "section": "courses",
     "id": "forense",
-    "visibility": "public",
     "title": {
       "es": "Informática forense y evidencia digital",
       "en": "Digital forensics and evidence"
@@ -1784,23 +1744,23 @@
       "es": "Seminario de actualización en ciberseguridad. 15 horas académicas.",
       "en": "Cybersecurity seminar. 15 academic hours."
     },
-    "issuer": "UTB",
+    "category": { "es": "Seminario", "en": "Seminar" },
+    "status": { "es": "Participación", "en": "Attendance" },
+    "visibility": "public",
+    "order": 100,
+    "featured": false,
     "date": "2025-05-26",
     "tags": ["Forense digital"],
-    "category": {
-      "es": "Seminario",
-      "en": "Seminar"
-    },
-    "status": {
-      "es": "Participación",
-      "en": "Attendance"
-    },
-    "images": ["/images/certificates/estudio-12.webp"]
+    "images": ["/images/certificates/estudio-12.webp"],
+    "links": {},
+    "details": [],
+    "issuer": "UTB",
+    "related": [],
+    "bullets": []
   },
   {
     "section": "courses",
     "id": "ensamblaje",
-    "visibility": "public",
     "title": {
       "es": "Ensamblaje y reparación de computadoras y laptops",
       "en": "Desktop and laptop assembly and repair"
@@ -1809,23 +1769,23 @@
       "es": "Curso taller aprobado. 40 horas de formación en hardware.",
       "en": "Completed a 40-hour hardware workshop."
     },
-    "issuer": "CESBOL Ingeniería",
+    "category": { "es": "Taller", "en": "Workshop" },
+    "status": { "es": "Completado", "en": "Completed" },
+    "visibility": "public",
+    "order": 100,
+    "featured": false,
     "date": "2025-05",
     "tags": ["Hardware"],
-    "category": {
-      "es": "Curso",
-      "en": "Course"
-    },
-    "status": {
-      "es": "Completado",
-      "en": "Completed"
-    },
-    "images": ["/images/certificates/estudio-13.webp"]
+    "images": ["/images/certificates/estudio-13.webp"],
+    "links": {},
+    "details": [],
+    "issuer": "CESBOL Ingeniería",
+    "related": [],
+    "bullets": []
   },
   {
     "section": "courses",
     "id": "ingenieria-utb",
-    "visibility": "public",
     "title": {
       "es": "XII Semana de Ingeniería Electrónica y Sistemas",
       "en": "12th Electronics and Systems Engineering Week"
@@ -1834,23 +1794,23 @@
       "es": "Participación en sesiones sobre IA con Python, virtualización y la cuarta revolución industrial.",
       "en": "Attended sessions on AI with Python, virtualization and the fourth industrial revolution."
     },
-    "issuer": "UTB",
+    "category": { "es": "Participación", "en": "Participation" },
+    "status": { "es": "Participación", "en": "Attendance" },
+    "visibility": "public",
+    "order": 100,
+    "featured": false,
     "date": "2024-04-27",
     "tags": ["Python"],
-    "category": {
-      "es": "Participación",
-      "en": "Participation"
-    },
-    "status": {
-      "es": "Participación",
-      "en": "Attendance"
-    },
-    "images": ["/images/certificates/estudio-14.webp"]
+    "images": ["/images/certificates/estudio-14.webp"],
+    "links": {},
+    "details": [],
+    "issuer": "UTB",
+    "related": [],
+    "bullets": []
   },
   {
     "section": "courses",
     "id": "scada",
-    "visibility": "public",
     "title": {
       "es": "Tendencias tecnológicas e IA",
       "en": "Technology trends and AI"
@@ -1859,48 +1819,45 @@
       "es": "Seminario de ingeniería sobre tendencias e implementación de sistemas SCADA con PLC Siemens.",
       "en": "Engineering seminar on technology trends and SCADA implementation with Siemens PLCs."
     },
-    "issuer": "UTB",
+    "category": { "es": "Seminario", "en": "Seminar" },
+    "status": { "es": "Participación", "en": "Attendance" },
+    "visibility": "public",
+    "order": 100,
+    "featured": false,
     "date": "2024-06-17",
     "tags": ["SCADA"],
-    "category": {
-      "es": "Seminario",
-      "en": "Seminar"
-    },
-    "status": {
-      "es": "Participación",
-      "en": "Attendance"
-    },
-    "images": ["/images/certificates/estudio-15.webp"]
+    "images": ["/images/certificates/estudio-15.webp"],
+    "links": {},
+    "details": [],
+    "issuer": "UTB",
+    "related": [],
+    "bullets": []
   },
   {
     "section": "courses",
     "id": "amenazas",
-    "visibility": "public",
-    "title": {
-      "es": "Amenazas cibernéticas",
-      "en": "Cyber threats"
-    },
+    "title": { "es": "Amenazas cibernéticas", "en": "Cyber threats" },
     "body": {
       "es": "Participación en seminario sobre malware, phishing y ransomware.",
       "en": "Attended a seminar on malware, phishing and ransomware."
     },
-    "issuer": "UTB",
+    "category": { "es": "Seminario", "en": "Seminar" },
+    "status": { "es": "Participación", "en": "Attendance" },
+    "visibility": "public",
+    "order": 100,
+    "featured": false,
     "date": "2024-06-29",
     "tags": ["Ciberseguridad"],
-    "category": {
-      "es": "Seminario",
-      "en": "Seminar"
-    },
-    "status": {
-      "es": "Participación",
-      "en": "Attendance"
-    },
-    "images": ["/images/certificates/estudio-16.webp"]
+    "images": ["/images/certificates/estudio-16.webp"],
+    "links": {},
+    "details": [],
+    "issuer": "UTB",
+    "related": [],
+    "bullets": []
   },
   {
     "section": "courses",
     "id": "ciclo",
-    "visibility": "public",
     "title": {
       "es": "Ciclo de conferencias de Informática",
       "en": "Computer Science lecture series"
@@ -1909,23 +1866,23 @@
       "es": "52 aniversario de la Carrera de Informática. Cuatro horas académicas en octubre de 2024.",
       "en": "Four academic hours in October 2024 marking the 52nd anniversary of the Computer Science program."
     },
-    "issuer": "UMSA",
+    "category": { "es": "Conferencia", "en": "Conference" },
+    "status": { "es": "Participación", "en": "Attendance" },
+    "visibility": "public",
+    "order": 100,
+    "featured": false,
     "date": "2024-11",
     "tags": [],
-    "category": {
-      "es": "Participación",
-      "en": "Participation"
-    },
-    "status": {
-      "es": "Participación",
-      "en": "Attendance"
-    },
-    "images": ["/images/certificates/estudio-8.webp"]
+    "images": ["/images/certificates/estudio-8.webp"],
+    "links": {},
+    "details": [],
+    "issuer": "UMSA",
+    "related": [],
+    "bullets": []
   },
   {
     "section": "courses",
     "id": "encuentro",
-    "visibility": "public",
     "title": {
       "es": "Emprendimiento e innovación tecnológica",
       "en": "Entrepreneurship and technological innovation"
@@ -1934,23 +1891,23 @@
       "es": "Primer encuentro del área de Informática. Ocho horas académicas.",
       "en": "First computer science entrepreneurship meeting. Eight academic hours."
     },
-    "issuer": "UMSA",
+    "category": { "es": "Participación", "en": "Participation" },
+    "status": { "es": "Participación", "en": "Attendance" },
+    "visibility": "public",
+    "order": 100,
+    "featured": false,
     "date": "2025-05",
     "tags": [],
-    "category": {
-      "es": "Participación",
-      "en": "Participation"
-    },
-    "status": {
-      "es": "Participación",
-      "en": "Attendance"
-    },
-    "images": ["/images/certificates/estudio-10.webp"]
+    "images": ["/images/certificates/estudio-10.webp"],
+    "links": {},
+    "details": [],
+    "issuer": "UMSA",
+    "related": [],
+    "bullets": []
   },
   {
     "section": "courses",
     "id": "coloquio",
-    "visibility": "public",
     "title": {
       "es": "Coloquio aniversario de la FCPN",
       "en": "FCPN anniversary colloquium"
@@ -1959,68 +1916,60 @@
       "es": "59 aniversario de la Facultad de Ciencias Puras y Naturales. Diez horas académicas.",
       "en": "59th anniversary of the Faculty of Pure and Natural Sciences. Ten academic hours."
     },
-    "issuer": "UMSA",
+    "category": { "es": "Participación", "en": "Participation" },
+    "status": { "es": "Participación", "en": "Attendance" },
+    "visibility": "public",
+    "order": 100,
+    "featured": false,
     "date": "2025-05-30",
     "tags": [],
-    "category": {
-      "es": "Participación",
-      "en": "Participation"
-    },
-    "status": {
-      "es": "Participación",
-      "en": "Attendance"
-    },
-    "images": ["/images/certificates/estudio-17.webp"]
+    "images": ["/images/certificates/estudio-17.webp"],
+    "links": {},
+    "details": [],
+    "issuer": "UMSA",
+    "related": [],
+    "bullets": []
   },
   {
     "section": "projects",
     "id": "artesanias",
-    "visibility": "public",
-    "title": {
-      "es": "Artesanías del Valle",
-      "en": "Artesanías del Valle"
-    },
+    "title": { "es": "Artesanías del Valle", "en": "Artesanías del Valle" },
     "body": {
       "es": "Prototipo de interfaz para explorar un catálogo artesanal y consultar información de contacto.",
       "en": "Interface prototype for exploring a craft catalog and finding contact information."
     },
-    "category": {
-      "es": "Prototipo",
-      "en": "Prototype"
-    },
+    "category": { "es": "Prototipo", "en": "Prototype" },
+    "visibility": "public",
+    "order": 100,
+    "featured": false,
     "tags": ["React", "TypeScript", "Vite", "CSS"],
+    "images": [],
+    "links": {},
     "details": [
       {
-        "heading": {
-          "es": "Estructura",
-          "en": "Structure"
-        },
+        "heading": { "es": "Estructura", "en": "Structure" },
         "text": {
           "es": "La interfaz separa la portada y el contacto de los datos y los componentes reutilizables.",
           "en": "The interface separates home and contact pages from data and reusable components."
         }
       },
       {
-        "heading": {
-          "es": "Decisión de diseño",
-          "en": "Design decision"
-        },
+        "heading": { "es": "Decisión de diseño", "en": "Design decision" },
         "text": {
           "es": "Separar el contenido del catálogo de la presentación permite modificar la selección sin duplicar el diseño de cada producto.",
           "en": "Separating catalog content from presentation lets the selection change without duplicating product layouts."
         }
       },
       {
-        "heading": {
-          "es": "Próxima comprobación",
-          "en": "Next check"
-        },
+        "heading": { "es": "Próxima comprobación", "en": "Next check" },
         "text": {
           "es": "Revisar el recorrido con teclado y las imágenes en pantallas pequeñas. El alcance se limita al frontend.",
           "en": "Review keyboard navigation and images on small screens. Scope is limited to the frontend."
         }
       }
-    ]
+    ],
+    "related": [],
+    "bullets": []
   },
   {
     "section": "blog",
@@ -2033,12 +1982,18 @@
       "es": "Una nota de diseño sobre la diferencia entre mostrar existencias y poder explicar por qué cambiaron.",
       "en": "A design note on the difference between showing a quantity and explaining why it changed."
     },
-    "tags": ["PostgreSQL", "ViracochaTyres"],
     "visibility": "public",
+    "order": 100,
+    "featured": false,
+    "tags": ["PostgreSQL", "ViracochaTyres"],
+    "images": [],
+    "links": {},
+    "details": [],
     "related": ["viracochatyres"],
     "article": {
       "es": "## La pregunta del mostrador\nCuando alguien pregunta si hay una medida de neumático, la respuesta tiene que ser rápida. Basta con ver la referencia y el saldo disponible. La conversación cambia si el cliente vuelve más tarde y ese saldo ya es distinto.\n## El saldo y su historia\nImagina un ejemplo sencillo. Quedan cuatro unidades y se venden dos. Si guardamos únicamente el nuevo saldo, dos, la pantalla responde bien a la primera pregunta. Pero también podríamos haber llegado a ese mismo número al corregir un error de conteo. Para quien revisa el inventario, esas operaciones tienen significados distintos.\n## Qué mostraría en cada pantalla\nEn el catálogo daría prioridad a la medida y la disponibilidad. En la vista interna dejaría que la persona autorizada siguiera los movimientos de una referencia y distinguiera una venta de un ajuste. Es una decisión de diseño que afecta tanto al modelo de datos como a los permisos.\n<Note>Las cantidades son ilustrativas. El ejemplo no contiene operaciones comerciales reales.</Note>\n## Una prueba que vale la pena\nPartiría de dos referencias con el mismo saldo. Sobre una registraría una venta y sobre la otra un ajuste por la misma cantidad. La prueba debería mostrar el mismo saldo final y dos historiales diferentes. Esa segunda comprobación es la que explica lo que ocurrió.",
       "en": "## At the counter\nWhen someone asks if a tire size is available, the answer needs to be quick. The product reference and current stock are enough. The conversation changes if the customer comes back later and that number has changed.\n## A number and its history\nImagine four units in stock and a sale of two. If we store only the new balance, two, the screen answers the first question well. A counting correction could have produced the same number. To the person reviewing inventory, those events mean different things.\n## What belongs on each screen\nI would prioritize size and availability in the catalog. In the internal view, an authorized user should be able to follow a product’s movements and distinguish a sale from an adjustment. That design choice affects both the data model and permissions.\n<Note>The quantities are illustrative. This example uses no real business transactions.</Note>\n## A useful test\nI would start with two products with identical stock levels. I would record a sale against one and an adjustment of the same size against the other. The test should show identical final balances and two different histories. That second check explains what happened."
-    }
+    },
+    "bullets": []
   }
 ]

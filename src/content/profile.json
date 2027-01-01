@@ -17,28 +17,22 @@
     "TikTok": "https://www.tiktok.com/@jjticonaviracocha",
     "YouTube": "https://www.youtube.com/@JoseJulianTiconaViracocha"
   },
+  "showCivil": true,
+  "showBirth": false,
+  "civil": { "es": "Soltero", "en": "Single" },
+  "nationality": { "es": "Boliviana", "en": "Bolivian" },
+  "seo": {
+    "es": "Julian Viracocha, estudiante de la UTB y la UMSA en La Paz, Bolivia. Proyectos de software full stack, redes y ciberseguridad.",
+    "en": "Julian Viracocha, UTB and UMSA student in La Paz, Bolivia. Full-stack software, networking and cybersecurity projects."
+  },
+  "available": true,
+  "accent": "#d90d35",
+  "hidden": [],
+  "cv": {},
   "photo": "",
   "showAge": true,
   "intro": {
     "es": "Estudio ciberseguridad e informática en La Paz. Diseño software a partir de preguntas que encuentro en el comercio, desde cómo consultar existencias hasta quién puede cambiar un precio.",
     "en": "I study cybersecurity and computer science in La Paz. My software starts with questions I encounter in sales, from how to check stock to who can change a price."
-  },
-  "showBirth": false,
-  "showCivil": true,
-  "civil": {
-    "es": "Soltero",
-    "en": "Single"
-  },
-  "nationality": {
-    "es": "Boliviana",
-    "en": "Bolivian"
-  },
-  "hidden": [],
-  "cv": {},
-  "accent": "#d90d35",
-  "available": true,
-  "seo": {
-    "es": "Julian Viracocha, estudiante de la UTB y la UMSA en La Paz, Bolivia. Proyectos de software full stack, redes y ciberseguridad.",
-    "en": "Julian Viracocha, UTB and UMSA student in La Paz, Bolivia. Full-stack software, networking and cybersecurity projects."
   }
 }
