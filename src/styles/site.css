@@ -114,6 +114,8 @@ header {
   position: relative;
 }
 .logo {
+  white-space: nowrap;
+  flex-shrink: 0;
   font-size: 32px;
   font-weight: 1000;
   letter-spacing: -0.1em;

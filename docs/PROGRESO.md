@@ -20,3 +20,5 @@ El flujo [53071379120](https://github.com/JJTViracocha/PortafolioJJTiconaViracoc
 Se añadieron variantes de imagen de 624 px en scripts/thumbnails.mjs y dimensiones explícitas tras medir con Lighthouse. La nueva compilación pasó npm run verify. Para verificar cualquier publicación posterior, revisa el último flujo de main y ejecuta las pruebas con TEST_URL como indica el README.
 
 Pendientes de información del autor: contacto profesional adicional, confirmación de semestres, libros, playlists, credenciales, diplomas, cursos, logros y artículos. No se publicaron ejemplos ficticios. Se eligió el catálogo local y la CLI sin añadir un servidor de edición.
+
+La segunda matriz local sobre las imágenes optimizadas volvió a pasar las 576 vistas. En una prueba adicional de Firefox se observó un salto de línea en el monograma. Se fijó su ancho mínimo al contenido y se actualizaron las acciones de checkout, Node y artefactos para retirar la dependencia de Node 20.
