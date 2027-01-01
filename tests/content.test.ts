@@ -54,3 +54,36 @@ describe("catálogo", () => {
     }
   });
 });
+describe("Identidad y privacidad", () => {
+  it("limita los canales del CV a los profesionales autorizados", () => {
+    for (const l of langs)
+      for (const f of Object.keys(focuses) as Focus[]) {
+        const text = resume(l, f, items, profile)
+          .map((r) => r.text)
+          .join(" ");
+        expect(text).not.toMatch(
+          /instagram\.com|facebook\.com|wa\.me|tiktok\.com|youtube\.com|soltero|single|famil(iar|y)|padres|parents/i,
+        );
+        if (!profile.cv[f + "-" + l]?.tel && profile.social.Tel)
+          expect(text).not.toContain(profile.social.Tel.slice(4));
+      }
+  });
+  it("vincula cada capacidad a proyectos publicados", () => {
+    for (const i of items)
+      for (const id of i.related)
+        expect(items.some((x) => x.id === id && x.section === "projects")).toBe(
+          true,
+        );
+  });
+  it("crea una ruta por credencial", () => {
+    const ids = routes(items)
+      .filter((x) => x.page === "credentials")
+      .map((x) => x.id);
+    for (const i of items.filter((i) =>
+      ["certifications", "courses", "diplomas", "achievements"].includes(
+        i.section,
+      ),
+    ))
+      expect(ids).toContain(i.id);
+  });
+});

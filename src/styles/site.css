@@ -1113,3 +1113,58 @@ figcaption {
     padding: 20px;
   }
 }
+.credentials img[src$="/isoc.webp"] {
+  background: #161619;
+  padding: 20px;
+}
+.credentials img[src$="/badge.webp"] {
+  object-fit: contain;
+}
+.credentials .gallery img {
+  margin: auto;
+}
+.credentialNote {
+  font-size: 14px;
+  color: var(--muted);
+  margin-block: 25px;
+}
+.paper .page {
+  font-weight: 700;
+  color: #ad1027;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid;
+}
+@media print {
+  .paper .page {
+    break-before: page;
+  }
+}
+.compare {
+  margin: 24px 0;
+}
+.compare summary {
+  font-weight: 700;
+}
+.compare button {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  text-align: left;
+  gap: 16px;
+  padding: 20px 0;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+}
+.compare button[aria-pressed="true"] b {
+  color: var(--accent);
+}
+@media (max-width: 620px) {
+  .compare button {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  .compare {
+    display: none;
+  }
+}

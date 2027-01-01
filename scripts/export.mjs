@@ -54,6 +54,18 @@ fs.writeFileSync(
   "out/robots.txt",
   "User-agent: *\nAllow: /\nSitemap: " + site + "/sitemap.xml\n",
 );
+const font = fs
+  .readdirSync("out/_next/static/media")
+  .find(
+    (n) => n.startsWith("manrope-latin-wght-normal.") && n.endsWith(".woff2"),
+  );
+const preload = font
+  ? '<link rel="preload" href="' +
+    (process.env.NEXT_PUBLIC_BASE_PATH || "") +
+    "/_next/static/media/" +
+    font +
+    '" as="font" type="font/woff2" crossorigin="anonymous"/>'
+  : "";
 // Static hosting allows per-page hashes without a server or inline script exceptions.
 for (const file of fs
   .readdirSync("out", { recursive: true })
@@ -75,7 +87,9 @@ for (const file of fs
       .replace(/<link data-next-font="" rel="preconnect" href="\/"[^>]*>/g, "")
       .replace(
         "<head>",
-        '<head><meta http-equiv="Content-Security-Policy" content="' +
+        "<head>" +
+          preload +
+          '<meta http-equiv="Content-Security-Policy" content="' +
           policy +
           '"/><meta name="referrer" content="strict-origin-when-cross-origin"/>',
       ),

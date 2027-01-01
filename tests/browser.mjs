@@ -69,6 +69,23 @@ try {
       );
       assert.equal((await r.body()).subarray(0, 4).toString(), "%PDF");
     }
+  await page.goto(origin + "/es/credenciales/");
+  await page.waitForSelector("html[data-ready]");
+  await page.locator("main input").fill("Digital Awareness");
+  await page.locator(".record").first().click();
+  await page.waitForURL("**/digital-awareness/");
+  assert.match(
+    await page.locator("main a[href*=credly]").getAttribute("href"),
+    /^https:\/\/www\.credly\.com/,
+  );
+  await page.goto(origin + "/es/contacto/");
+  await page.waitForSelector(".contactGrid");
+  assert.equal(
+    await page
+      .locator(".contactGrid img")
+      .evaluate((im) => im.naturalWidth > 0),
+    true,
+  );
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

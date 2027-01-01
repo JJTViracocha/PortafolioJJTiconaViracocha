@@ -26,6 +26,7 @@ const scan = (file) => {
 };
 for (const dir of [
   "src",
+  "studio",
   "public",
   "docs",
   "scripts",

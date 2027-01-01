@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Download, Share2, Copy } from "lucide-react";
 import type { Props } from "../pages/[...route]";
-import { path } from "../model";
+import { path } from "../shared";
 export default function Contact({ l, profile: p }: Props) {
   const t = (a: string, b: string) => (l === "es" ? a : b);
   const [message, set] = useState("");

@@ -22,7 +22,7 @@ import {
   BookOpen,
   Headphones,
 } from "lucide-react";
-import { path, type Item } from "../model";
+import { path, type Item } from "../shared";
 import { keys, pages, url, type Page } from "../routes";
 import type { Props } from "../pages/[...route]";
 import { Article, Converter, Cv, Copy } from "./Tools";
@@ -133,6 +133,8 @@ export default function Portfolio(props: Props) {
                       srcSet:
                         path(i.images[0].replace(".webp", "-624.webp")) +
                         " 624w, " +
+                        path(i.images[0].replace(".webp", "-824.webp")) +
+                        " 824w, " +
                         path(i.images[0]) +
                         " 1360w",
                       sizes:
@@ -391,6 +393,19 @@ export default function Portfolio(props: Props) {
                       (x.section === "projects" || isCredential(x)) &&
                       x.tags.includes(s),
                   );
+                  const portfolioTool = [
+                    "GitHub Actions",
+                    "GitHub Pages",
+                    "Vitest",
+                    "Playwright",
+                    "ESLint",
+                    "Prettier",
+                    "Git",
+                    "GitHub",
+                    "GitHub CLI",
+                    "CI/CD",
+                    "CI",
+                  ].includes(s);
                   const used = related.some((x) =>
                     [
                       "jj-intellisoft",
@@ -404,20 +419,27 @@ export default function Portfolio(props: Props) {
                     <div key={s}>
                       <b>{s}</b>
                       <small>
-                        {s === "Electrónica"
-                          ? t("Formación técnica", "Technical training")
-                          : related.some(isCredential) && !used
-                            ? t(
-                                "Formación complementaria",
-                                "Additional training",
-                              )
-                            : used
-                              ? t("En proyectos", "Project use")
-                              : related.length
-                                ? t("Formación académica", "Academic work")
-                                : t("Área de interés", "Area of interest")}
+                        {portfolioTool
+                          ? t("Uso práctico", "Practical use")
+                          : s === "Electrónica"
+                            ? t("Formación técnica", "Technical training")
+                            : related.some(isCredential) && !used
+                              ? t(
+                                  "Formación complementaria",
+                                  "Additional training",
+                                )
+                              : used
+                                ? t("En proyectos", "Project use")
+                                : related.length
+                                  ? t("Formación académica", "Academic work")
+                                  : t("Área de interés", "Area of interest")}
                       </small>
                       <div>
+                        {portfolioTool && (
+                          <a href="https://github.com/JJTViracocha/PortafolioJJTiconaViracocha">
+                            {t("Portafolio JJTV", "JJTV Portfolio")} ↗
+                          </a>
+                        )}
                         {related.map((x) => (
                           <a
                             key={x.id}
@@ -625,24 +647,33 @@ export default function Portfolio(props: Props) {
         <p className="lead">{current.body[l]}</p>
         {page === "credentials" && (
           <p>
-            {current.issuer} · {current.language || t("Español", "Spanish")} ·{" "}
-            {current.status?.[l]}
+            {current.issuer} · {current.language || t("Español", "Spanish")}
             {current.end ? " / " + current.end : ""}
+          </p>
+        )}
+        {page === "credentials" && !current.verify && (
+          <p className="credentialNote">
+            {t(
+              "Extracto del documento original. Se han omitido datos personales y firmas.",
+              "Excerpt from the original document. Personal data and signatures have been omitted.",
+            )}
           </p>
         )}
         {tags(current)}
         {relatedLinks(current)}
-        {current.featured && current.images.length > 0 && (
-          <figure className="showcase">
-            {media(current)}
-            <figcaption>
-              {t(
-                "Vista local de la interfaz sin conexión al servidor.",
-                "Local interface captured with the server disconnected.",
-              )}
-            </figcaption>
-          </figure>
-        )}
+        {current.section === "projects" &&
+          current.featured &&
+          current.images.length > 0 && (
+            <figure className="showcase">
+              {media(current)}
+              <figcaption>
+                {t(
+                  "Vista local de la interfaz sin conexión al servidor.",
+                  "Local interface captured with the server disconnected.",
+                )}
+              </figcaption>
+            </figure>
+          )}
         {["jj-intellisoft", "viracochatyres"].includes(current.id) && (
           <ol className="flow" aria-label={t("Arquitectura", "Architecture")}>
             {[
@@ -661,7 +692,10 @@ export default function Portfolio(props: Props) {
             <p>{d.text[l]}</p>
           </section>
         ))}
-        {(!current.featured || !current.images.length) && media(current)}
+        {(current.section !== "projects" ||
+          !current.featured ||
+          !current.images.length) &&
+          media(current)}
         {post && <Article text={post} es={es} />}
         <Copy es={es} />
         {page !== "credentials" && group(page).length > 1 && (

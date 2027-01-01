@@ -1,6 +1,6 @@
 import type { GetStaticProps, GetStaticPaths } from "next";
 import Head from "next/head";
-import { langs, path, site, type Lang, type Item } from "../model";
+import { langs, path, site, type Lang, type Item } from "../shared";
 import { pages, routes, url, type Page } from "../routes";
 import { items, profile, posts, years, birth } from "../data";
 import Portfolio from "../components/Portfolio";
@@ -35,6 +35,22 @@ export const getStaticProps: GetStaticProps<Props> = ({ params }) => {
       ...match,
       items: items
         .map((i) => {
+          if (
+            match.page === "home" &&
+            ![
+              "projects",
+              "skills",
+              "experience",
+              "education",
+              "goals",
+            ].includes(i.section)
+          )
+            return {
+              id: i.id,
+              title: i.title,
+              section: i.section,
+              tags: i.tags,
+            };
           const full =
             i.id === match.id ||
             i.section === match.page ||
@@ -75,7 +91,12 @@ export const getStaticProps: GetStaticProps<Props> = ({ params }) => {
             : { es: "", en: "" },
       },
       years: match.page === "about" ? years : null,
-      birthday: profile.showBirth && match.page === "about" ? birth : "",
+      birthday:
+        profile.showBirth &&
+        process.env.NODE_ENV === "development" &&
+        match.page === "about"
+          ? birth
+          : "",
       post: posts[match.id]?.[l] || "",
     },
   };

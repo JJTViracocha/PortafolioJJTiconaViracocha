@@ -24,7 +24,8 @@
       "Zod",
       "Argon2",
       "Docker Compose",
-      "Swagger"
+      "Swagger",
+      "Autenticación"
     ],
     "category": {
       "es": "Software",
@@ -1168,7 +1169,8 @@
       "OpenAPI",
       "Zod",
       "JWT",
-      "MVC"
+      "MVC",
+      "Autenticación"
     ],
     "details": [],
     "visibility": "public",
@@ -1225,7 +1227,9 @@
       "TOTP",
       "CAPTCHA",
       "Argon2",
-      "Helmet"
+      "Helmet",
+      "Forense digital",
+      "Ciberseguridad"
     ],
     "details": [],
     "visibility": "public",
@@ -1320,7 +1324,8 @@
       "Playwright",
       "ESLint",
       "Prettier",
-      "Vercel"
+      "Vercel",
+      "CI"
     ],
     "details": [],
     "visibility": "public",
@@ -1678,7 +1683,7 @@
       "es": "Electrónica y hardware",
       "en": "Electronics and hardware"
     },
-    "tags": ["Electrónica", "Hardware"]
+    "tags": ["Electrónica", "Hardware", "SCADA"]
   },
   {
     "section": "courses",
@@ -1703,7 +1708,13 @@
       "es": "Completado",
       "en": "Completed"
     },
-    "verify": "https://www.credly.com/badges/2cdbecad-53e9-4fd4-83ff-ffff3b0b0951/public_url"
+    "verify": "https://www.credly.com/badges/2cdbecad-53e9-4fd4-83ff-ffff3b0b0951/public_url",
+    "images": ["/images/certificates/badge.webp"],
+    "language": "English",
+    "alt": {
+      "es": "Insignia Digital Awareness de Cisco",
+      "en": "Cisco Digital Awareness badge"
+    }
   },
   {
     "section": "courses",
@@ -1728,7 +1739,13 @@
       "es": "Completado",
       "en": "Completed"
     },
-    "verify": "https://certificates.isoc.org/adcc1148-30d7-485f-aa22-61be8dc6e5ee"
+    "verify": "https://certificates.isoc.org/adcc1148-30d7-485f-aa22-61be8dc6e5ee",
+    "images": ["/images/certificates/isoc.webp"],
+    "language": "Español",
+    "alt": {
+      "es": "Logotipo de Internet Society",
+      "en": "Internet Society logo"
+    }
   },
   {
     "section": "courses",
@@ -2004,5 +2021,24 @@
         }
       }
     ]
+  },
+  {
+    "section": "blog",
+    "id": "stock",
+    "title": {
+      "es": "¿Qué explica una cifra de inventario?",
+      "en": "What does a stock count explain?"
+    },
+    "body": {
+      "es": "Una nota de diseño sobre la diferencia entre mostrar existencias y poder explicar por qué cambiaron.",
+      "en": "A design note on the difference between showing a quantity and explaining why it changed."
+    },
+    "tags": ["PostgreSQL", "ViracochaTyres"],
+    "visibility": "public",
+    "related": ["viracochatyres"],
+    "article": {
+      "es": "## La pregunta del mostrador\nCuando alguien pregunta si hay una medida de neumático, la respuesta tiene que ser rápida. Basta con ver la referencia y el saldo disponible. La conversación cambia si el cliente vuelve más tarde y ese saldo ya es distinto.\n## El saldo y su historia\nImagina un ejemplo sencillo. Quedan cuatro unidades y se venden dos. Si guardamos únicamente el nuevo saldo, dos, la pantalla responde bien a la primera pregunta. Pero también podríamos haber llegado a ese mismo número al corregir un error de conteo. Para quien revisa el inventario, esas operaciones tienen significados distintos.\n## Qué mostraría en cada pantalla\nEn el catálogo daría prioridad a la medida y la disponibilidad. En la vista interna dejaría que la persona autorizada siguiera los movimientos de una referencia y distinguiera una venta de un ajuste. Es una decisión de diseño que afecta tanto al modelo de datos como a los permisos.\n<Note>Las cantidades son ilustrativas. El ejemplo no contiene operaciones comerciales reales.</Note>\n## Una prueba que vale la pena\nPartiría de dos referencias con el mismo saldo. Sobre una registraría una venta y sobre la otra un ajuste por la misma cantidad. La prueba debería mostrar el mismo saldo final y dos historiales diferentes. Esa segunda comprobación es la que explica lo que ocurrió.",
+      "en": "## At the counter\nWhen someone asks if a tire size is available, the answer needs to be quick. The product reference and current stock are enough. The conversation changes if the customer comes back later and that number has changed.\n## A number and its history\nImagine four units in stock and a sale of two. If we store only the new balance, two, the screen answers the first question well. A counting correction could have produced the same number. To the person reviewing inventory, those events mean different things.\n## What belongs on each screen\nI would prioritize size and availability in the catalog. In the internal view, an authorized user should be able to follow a product’s movements and distinguish a sale from an adjustment. That design choice affects both the data model and permissions.\n<Note>The quantities are illustrative. This example uses no real business transactions.</Note>\n## A useful test\nI would start with two products with identical stock levels. I would record a sale against one and an adjustment of the same size against the other. The test should show identical final balances and two different histories. That second check explains what happened."
+    }
   }
 ]

@@ -1,6 +1,5 @@
 import { z } from "zod";
-export const langs = ["es", "en"] as const;
-export type Lang = (typeof langs)[number];
+export { convert, path, site, langs, type Lang } from "./shared.ts";
 export const sections = [
   "projects",
   "education",
@@ -134,21 +133,3 @@ export function age(birth: string, now = new Date()) {
     Number(today.slice(5) < birth.slice(5))
   );
 }
-export function convert(value: string, base: number) {
-  if (
-    !(
-      { 2: /^[01]+$/, 10: /^\d+$/, 16: /^[0-9a-f]+$/i } as Record<
-        number,
-        RegExp
-      >
-    )[base]?.test(value) ||
-    value.length > 64
-  )
-    return;
-  const n = BigInt((base === 16 ? "0x" : base === 2 ? "0b" : "") + value);
-  return [2, 10, 16].map((b) => n.toString(b).toUpperCase());
-}
-export const path = (s: string) =>
-  (process.env.NEXT_PUBLIC_BASE_PATH || "") + s;
-export const site =
-  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000" + path("");

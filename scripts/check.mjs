@@ -64,3 +64,18 @@ console.log(
   pdfs.length,
   "PDF",
 );
+for (const file of fs.readdirSync("out", { recursive: true })) {
+  assert(
+    !/(^|\/)(?:Evidencia|private|studio\/server\.mjs|\.git|\.env)(?:\/|$)/i.test(
+      file,
+    ),
+    file,
+  );
+  if (file.startsWith("images/certificates/") && file.endsWith(".webp")) {
+    const { default: sharp } = await import("sharp");
+    const meta = await sharp("out/" + file).metadata();
+    assert(!meta.exif && !meta.xmp && !meta.iptc && !meta.icc, file);
+  }
+}
+for (const name of pdfs)
+  assert(fs.existsSync(cv + "/" + name.replace(".pdf", ".docx")));

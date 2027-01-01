@@ -1,5 +1,5 @@
 import Head from "next/head";
-import { path } from "../model";
+import { path } from "../shared";
 export default function Root() {
   return (
     <>

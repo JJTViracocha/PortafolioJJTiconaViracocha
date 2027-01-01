@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Download, Printer, Copy as Icon } from "lucide-react";
-import { convert, path } from "../model";
+import { convert, path } from "../shared";
 import { focuses, resume, type Focus } from "../cv";
 import type { Props } from "../pages/[...route]";
 export function Copy({ es, text }: { es: boolean; text?: string }) {
@@ -102,6 +102,24 @@ export function Cv({ l, profile, items }: Props) {
           {l === "es" ? "Imprimir" : "Print"}
         </button>
       </div>
+      <details className="compare">
+        <summary>
+          {l === "es"
+            ? "Comparar los tres perfiles"
+            : "Compare all three profiles"}
+        </summary>
+        {(Object.keys(focuses) as Focus[]).map((k) => (
+          <button key={k} aria-pressed={k === f} onClick={() => set(k)}>
+            <b>{focuses[k][l]}</b>
+            <span>
+              {
+                resume(l, k, items, profile).find((r) => r.kind === "text")
+                  ?.text
+              }
+            </span>
+          </button>
+        ))}
+      </details>
       {preview && <iframe src={file} title="CV" />}
       <article className={"paper " + (preview ? "hide" : "")}>
         {resume(l, f, items, profile).map(({ kind, text }, n) => (

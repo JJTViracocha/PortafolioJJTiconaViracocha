@@ -1,4 +1,4 @@
-import { path } from "../model";
+import { path } from "../shared";
 export default function Missing() {
   return (
     <main className="wrap section">
