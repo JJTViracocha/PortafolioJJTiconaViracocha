@@ -1,1 +1,1 @@
-export default {test:{pool:'threads',maxWorkers:1}}
+export default { test: { pool: "threads", maxWorkers: 1 } };

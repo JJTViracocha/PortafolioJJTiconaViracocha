@@ -1,1 +1,1146 @@
-[{"section":"projects","id":"jj-intellisoft","title":{"es":"JJ IntelliSoft","en":"JJ IntelliSoft"},"body":{"es":"Plataforma para solicitar servicios tecnológicos y aprender en un aula digital.","en":"A platform for requesting technology services and learning in a digital classroom."},"tags":["Next.js","React","TypeScript","NestJS","Prisma","PostgreSQL","Docker","Kubernetes","TOTP","RBAC"],"category":{"es":"Software","en":"Software"},"status":{"es":"En desarrollo","en":"In development"},"details":[{"heading":{"es":"Contexto y objetivo","en":"Context and goal"},"text":{"es":"Quiero que una persona pueda consultar un servicio, pedir una cotización y acceder a formación desde un mismo portal.","en":"I want people to browse services, request quotes and access training through one portal."}},{"heading":{"es":"Mi participación","en":"My role"},"text":{"es":"Fundador y desarrollador de este emprendimiento personal.","en":"Founder and developer of this early-stage venture."}},{"heading":{"es":"Arquitectura","en":"Architecture"},"text":{"es":"Next.js presenta el portal. Una API modular en NestJS separa catálogo, acceso, cotizaciones y academia. Prisma conecta con PostgreSQL. Hay configuración de contenedores y Kubernetes.","en":"Next.js powers the portal. A modular NestJS API separates catalog, access, quotes and learning. Prisma connects to PostgreSQL. Container and Kubernetes configurations are present."}},{"heading":{"es":"Desafío técnico","en":"Technical challenge"},"text":{"es":"El acceso a una lección depende de una compra aprobada. La API verifica ese requisito y relaciona la compra con su movimiento de puntos.","en":"Lesson access depends on an approved purchase. The API checks that condition and links purchases to points transactions."}},{"heading":{"es":"Alcance","en":"Scope"},"text":{"es":"Hay componentes para roles, TOTP, auditoría, prácticas, evaluaciones y asistencia. La integración sigue en curso. No hay cobros reales confirmados.","en":"Components cover roles, TOTP, auditing, exercises, assessments and assistance. Integration is ongoing. Live payments are unconfirmed."}}],"visibility":"public","order":0,"featured":true},{"section":"projects","id":"viracochatyres","title":{"es":"ViracochaTyres","en":"ViracochaTyres"},"body":{"es":"Catálogo digital y gestión de inventario y ventas para el negocio familiar de llantas.","en":"Digital catalog, inventory and sales management for my family’s tire business."},"tags":["React","TypeScript","Vite","Tailwind CSS","NestJS","Prisma","PostgreSQL","Docker","REST","Swagger"],"category":{"es":"Comercio","en":"Commerce"},"status":{"es":"En desarrollo","en":"In development"},"details":[{"heading":{"es":"Contexto y objetivo","en":"Context and goal"},"text":{"es":"Cuando un cliente pregunta por una llanta, necesitamos relacionar producto, disponibilidad y venta. El sistema reúne esos procesos para el transporte pesado.","en":"A tire inquiry requires connecting product details, availability and sales. The system brings these workflows together for heavy transport."}},{"heading":{"es":"Mi participación","en":"My role"},"text":{"es":"Participo en las decisiones comerciales y diseño y desarrollo el sistema.","en":"I participate in business decisions and design and develop the software."}},{"heading":{"es":"Arquitectura","en":"Architecture"},"text":{"es":"React y Vite consumen una API REST en NestJS con permisos por rol. Prisma gestiona los datos en PostgreSQL.","en":"React and Vite consume a NestJS REST API with role permissions. Prisma manages PostgreSQL data."}},{"heading":{"es":"Desafío técnico","en":"Technical challenge"},"text":{"es":"Para entender un cambio de existencias, la interfaz permite revisar movimientos, alertas de stock bajo y ajustes manuales.","en":"To explain changes in stock, the interface exposes movements, low-stock alerts and manual adjustments."}},{"heading":{"es":"Alcance","en":"Scope"},"text":{"es":"El catálogo público, productos, clientes, ventas e inventario tienen interfaz. Hay módulos para compras, proveedores, cotizaciones, reservas, caja, pagos, devoluciones y reportes en distintas etapas de integración.","en":"The public catalog, products, customers, sales and stock have interfaces. Procurement, suppliers, quotes, reservations, cash, payments, returns and reports are at various stages of integration."}}],"visibility":"public","order":1,"featured":true},{"section":"projects","id":"modsecurity","title":{"es":"WAF con ModSecurity","en":"ModSecurity WAF"},"body":{"es":"Estudio académico sobre protección frente a inyección SQL en aplicaciones web.","en":"An academic study of web application protection against SQL injection."},"tags":["Linux","Apache","ModSecurity","OWASP CRS"],"category":{"es":"Ciberseguridad","en":"Cybersecurity"},"status":{"es":"Académico","en":"Academic"},"details":[{"heading":{"es":"Contexto y objetivo","en":"Context and goal"},"text":{"es":"La pregunta es cómo evaluar la efectividad de un firewall web en pruebas controladas. Los registros del servidor son la fuente de evidencia prevista.","en":"The research question is how to assess a web firewall in controlled tests. Server logs are the intended evidence source."}}],"visibility":"public","order":2},{"section":"projects","id":"hipermaxi","title":{"es":"Hipermaxi · Base de Datos II","en":"Hipermaxi · Databases II"},"body":{"es":"Modelo académico de datos para un supermercado. Ejercicio universitario independiente de Hipermaxi.","en":"Academic supermarket data model. An independent university exercise unaffiliated with Hipermaxi."},"tags":["PostgreSQL","Node.js","Express","TypeScript","React","Vite"],"category":{"es":"Datos","en":"Data"},"status":{"es":"Académico","en":"Academic"},"details":[{"heading":{"es":"Contexto y objetivo","en":"Context and goal"},"text":{"es":"Explorar la normalización, la integridad y los permisos en un diseño relacional conectado a una API REST.","en":"Explore normalization, integrity and permissions in a relational design connected to a REST API."}}],"visibility":"public","order":3},{"section":"projects","id":"linux","title":{"es":"Servidores Linux","en":"Linux servers"},"body":{"es":"Prácticas de administración de servicios web, DNS y correo.","en":"Administration exercises covering web, DNS and mail services."},"tags":["Linux","Apache","BIND9","Postfix","Dovecot","Thunderbird","SMTP","IMAP","TLS"],"category":{"es":"Infraestructura","en":"Infrastructure"},"status":{"es":"Prácticas","en":"Practice"},"details":[{"heading":{"es":"Contexto y objetivo","en":"Context and goal"},"text":{"es":"Relacionar resolución de nombres, alojamiento virtual y transporte de correo con la configuración de clientes.","en":"Connect name resolution, virtual hosting and mail transport with client configuration."}}],"visibility":"public","order":4},{"section":"projects","id":"donaciones","title":{"es":"Donaciones y voluntariado","en":"Donations and volunteering"},"body":{"es":"Diseño iterativo de un sistema para organizar donaciones y voluntarios.","en":"Iterative design of a system for organizing donations and volunteers."},"tags":[],"category":{"es":"Software","en":"Software"},"status":{"es":"Académico","en":"Academic"},"details":[{"heading":{"es":"Contexto y objetivo","en":"Context and goal"},"text":{"es":"El proyecto de ingeniería de software aborda cómo dividir una necesidad de coordinación social en entregas sucesivas.","en":"This software engineering project explores how to break a social coordination need into successive iterations."}}],"visibility":"public","order":5},{"section":"projects","id":"tilcayo","title":{"es":"Tilcayo Shop","en":"Tilcayo Shop"},"body":{"es":"Proyecto móvil universitario de ventas y subastas de productos.","en":"A university mobile project for product sales and auctions."},"tags":[],"category":{"es":"Móvil","en":"Mobile"},"status":{"es":"Académico","en":"Academic"},"details":[{"heading":{"es":"Contexto y objetivo","en":"Context and goal"},"text":{"es":"Estudiar cómo representar la compra directa y la participación en subastas en una interfaz móvil.","en":"Explore how to represent direct purchases and auction participation in a mobile interface."}}],"visibility":"public","order":6},{"section":"projects","id":"academica","title":{"es":"Base de datos académica","en":"Academic database"},"body":{"es":"Diseño relacional para estudiantes, docentes, planes y calificaciones.","en":"Relational design for students, teachers, curricula and grades."},"tags":["PostgreSQL","SQL"],"category":{"es":"Datos","en":"Data"},"status":{"es":"Académico","en":"Academic"},"details":[{"heading":{"es":"Contexto y objetivo","en":"Context and goal"},"text":{"es":"Modelar las relaciones entre personas, paralelos y evaluación, con atención a la validación de datos y los roles.","en":"Model relationships between people, class groups and assessments, focusing on data validation and roles."}}],"visibility":"public","order":7},{"section":"projects","id":"canchas","title":{"es":"Reservas de canchas","en":"Sports court bookings"},"body":{"es":"Proyecto académico para organizar canchas, eventos y reservas.","en":"An academic project organizing courts, events and reservations."},"tags":["React","Node.js","Express","PostgreSQL"],"category":{"es":"Software","en":"Software"},"status":{"es":"Académico","en":"Academic"},"details":[{"heading":{"es":"Arquitectura","en":"Architecture"},"text":{"es":"Interfaz React y servidor MVC con controladores de reservas, pagos, clientes, roles y permisos.","en":"React interface and MVC server with controllers for bookings, payments, customers, roles and permissions."}}],"visibility":"public","order":8},{"section":"projects","id":"android","title":{"es":"Registro en Android","en":"Android directory"},"body":{"es":"Ejercicio de persistencia local de registros en una aplicación móvil.","en":"An exercise in local record storage on mobile."},"tags":["Java","Android","SQLite"],"category":{"es":"Móvil","en":"Mobile"},"status":{"es":"Experimento","en":"Experiment"},"details":[{"heading":{"es":"Arquitectura","en":"Architecture"},"text":{"es":"Un adaptador presenta la lista de personas y una clase basada en SQLiteOpenHelper gestiona la base local.","en":"An adapter displays a list of people and a SQLiteOpenHelper class manages the local database."}}],"visibility":"public","order":9},{"section":"education","id":"utb","title":{"es":"Universidad Tecnológica Boliviana · UTB","en":"Universidad Tecnológica Boliviana · UTB"},"body":{"es":"Ingeniería en Ciberseguridad e Informática. Quinto semestre registrado en 2026.","en":"Cybersecurity and Computer Science Engineering. Fifth semester reported in 2026."},"tags":[],"status":{"es":"En curso","en":"In progress"},"details":[{"heading":{"es":"Áreas de formación","en":"Study areas"},"text":{"es":"Seguridad web y de bases de datos, redes, sistemas operativos, servidores, programación, criptografía, desarrollo móvil, legislación tecnológica e investigación aplicada.","en":"Web and database security, networks, operating systems, servers, programming, cryptography, mobile development, technology law and applied research."}}],"visibility":"public","order":10},{"section":"education","id":"umsa","title":{"es":"Universidad Mayor de San Andrés · UMSA","en":"Universidad Mayor de San Andrés · UMSA"},"body":{"es":"Informática. Cuarto semestre registrado en 2026.","en":"Computer Science. Fourth semester reported in 2026."},"tags":[],"status":{"es":"En curso","en":"In progress"},"details":[{"heading":{"es":"Áreas de formación","en":"Study areas"},"text":{"es":"Ingeniería de software, programación, bases de datos, estadística, desarrollo móvil, arquitectura, métodos ágiles, trabajo en equipo, requisitos y modelado de datos.","en":"Software engineering, programming, databases, statistics, mobile development, architecture, agile practices, teamwork, requirements and data modeling."}}],"visibility":"public","order":11},{"section":"experience","id":"operaciones","title":{"es":"ViracochaTyres","en":"ViracochaTyres"},"body":{"es":"Asesoro a clientes de transporte pesado, negocio precios y participo en compras, evaluación de proveedores e inventario. Diseño software para digitalizar estas operaciones.","en":"I advise heavy transport customers, negotiate prices and help with purchasing, supplier evaluation and stock control. I design software to digitize these operations."},"tags":[],"category":{"es":"Coordinación de operaciones comerciales y tecnología · Negocio familiar","en":"Commercial operations and technology coordination · Family business"},"details":[{"heading":{"es":"Del mostrador al sistema","en":"From the counter to the system"},"text":{"es":"Una consulta sobre llantas, aros o cámaras exige entender el uso, revisar existencias y explicar las opciones. Esa experiencia guía las decisiones que tomo sobre el catálogo.","en":"A question about tires, rims or tubes calls for understanding the use case, checking stock and explaining options. That experience guides my catalog decisions."}}],"visibility":"public","order":12},{"section":"experience","id":"fundador","title":{"es":"JJ IntelliSoft","en":"JJ IntelliSoft"},"body":{"es":"Desarrollo una plataforma para servicios tecnológicos y educación. Trabajo en la arquitectura web, la seguridad y la automatización de procesos.","en":"I’m building a technology services and education platform, working on web architecture, security and process automation."},"tags":[],"category":{"es":"Fundador y desarrollador de software · Emprendimiento en desarrollo","en":"Founder & Software Developer · Early-stage venture"},"details":[],"visibility":"public","order":13},{"section":"experience","id":"ventas","title":{"es":"Comercio independiente","en":"Independent sales"},"body":{"es":"Desde pequeño he vendido prendas de vestir y otros productos. Aprendí a escuchar, adaptar una propuesta al presupuesto del cliente y cumplir lo acordado.","en":"I started selling clothing and other products at a young age. I learned to listen, adapt offers to a customer’s budget and follow through on commitments."},"tags":[],"category":{"es":"Gestión de ventas","en":"Sales management"},"details":[],"visibility":"public","order":14},{"section":"about","id":"estudiante","title":{"es":"El estudiante","en":"Student"},"body":{"es":"Desde pequeño me intriga cómo funcionan las cosas. Hoy estudio en dos universidades de La Paz y conecto lo que aprendo sobre redes con el diseño de software.","en":"I’ve always wondered how things work. Today I study at two universities in La Paz and connect what I learn about networks with software design."},"tags":[],"details":[],"visibility":"public","order":15},{"section":"about","id":"desarrollador","title":{"es":"El desarrollador","en":"Developer"},"body":{"es":"Me gusta seguir un problema desde la conversación con quien lo vive hasta el código. En ViracochaTyres, una consulta sobre existencias también es una pregunta sobre cómo guardar y mostrar los datos.","en":"I like following a problem from the conversation with the person facing it to the code. At ViracochaTyres, a stock inquiry is also a question about storing and displaying data."},"tags":[],"details":[],"visibility":"public","order":16},{"section":"about","id":"defensa","title":{"es":"La seguridad","en":"Security"},"body":{"es":"Cuando diseño un servicio, me pregunto quién debería acceder a cada dato y qué registro dejaría una operación. Esa curiosidad me llevó a estudiar seguridad web.","en":"When I design a service, I ask who should see each piece of data and what record an action should leave. That curiosity led me to study web security."},"tags":[],"details":[],"visibility":"public","order":17},{"section":"about","id":"comerciante","title":{"es":"El comerciante","en":"Merchant"},"body":{"es":"Crecí entre ventas y negociaciones. Para mí, la confianza se construye al explicar las opciones con honestidad, respetar al cliente y hacerme responsable de lo que ofrezco.","en":"I grew up around sales and negotiation. I earn trust by explaining options honestly, respecting customers and taking responsibility for what I offer."},"tags":[],"details":[],"visibility":"public","order":18},{"section":"about","id":"emprendedor","title":{"es":"El emprendedor","en":"Entrepreneur"},"body":{"es":"En JJ IntelliSoft reúno mi interés por los negocios, la educación y la tecnología. Quiero crear productos desde Bolivia que puedan competir en otros países.","en":"JJ IntelliSoft brings together my interests in business, education and technology. I want to build products in Bolivia that can compete internationally."},"tags":[],"details":[],"visibility":"public","order":19},{"section":"about","id":"aprendiz","title":{"es":"Siempre aprendiendo","en":"Lifelong learner"},"body":{"es":"Soy autodidacta y competitivo conmigo mismo. Leer, probar herramientas y volver sobre un problema me ayuda a mejorar. Valoro la disciplina, la lealtad y el trabajo compartido.","en":"I learn independently and like to challenge myself. Reading, trying tools and revisiting problems help me improve. I value discipline, loyalty and teamwork."},"tags":[],"details":[],"visibility":"public","order":20},{"section":"goals","id":"formacion","title":{"es":"Completar ambas carreras","en":"Complete both degrees"},"body":{"es":"Profundizar en seguridad informática, desarrollo de software y administración de sistemas.","en":"Deepen my knowledge of security, software engineering and systems administration."},"tags":[],"status":{"es":"En curso","en":"Underway"},"details":[],"visibility":"public","order":21},{"section":"goals","id":"practica","title":{"es":"Ganar experiencia profesional","en":"Build professional experience"},"body":{"es":"Participar en equipos nacionales e internacionales, también en remoto. Especializarme en seguridad defensiva y hacking ético autorizado y obtener certificaciones reconocidas.","en":"Work with local and international teams, including remotely. Specialize in defense and authorized ethical hacking and pursue recognized certifications."},"tags":[],"status":{"es":"Próximo paso","en":"Next step"},"details":[],"visibility":"public","order":22},{"section":"goals","id":"negocio","title":{"es":"Construir desde Bolivia","en":"Build from Bolivia"},"body":{"es":"Digitalizar ViracochaTyres y consolidar JJ IntelliSoft. Quiero desarrollar productos seguros y escalables, lograr independencia financiera y generar oportunidades para otras personas.","en":"Digitize ViracochaTyres and grow JJ IntelliSoft. I want to build secure, scalable products, become financially independent and create opportunities for others."},"tags":[],"status":{"es":"A largo plazo","en":"Long term"},"details":[],"visibility":"public","order":23},{"section":"timeline","id":"infancia","title":{"es":"Primeras ventas","en":"First sales"},"body":{"es":"En mi infancia aprendí a negociar y atender a clientes.","en":"As a child I learned to negotiate and help customers."},"tags":[],"details":[],"visibility":"public","order":24},{"section":"timeline","id":"estudios","title":{"es":"Dos carreras en La Paz","en":"Two degrees in La Paz"},"body":{"es":"Quinto semestre en la UTB y cuarto en la UMSA.","en":"Fifth semester at UTB and fourth at UMSA."},"tags":[],"details":[],"visibility":"public","order":25,"date":"2026"},{"section":"timeline","id":"hoy","title":{"es":"Tecnología y comercio","en":"Technology and commerce"},"body":{"es":"Compagino mis estudios con ViracochaTyres y el desarrollo de JJ IntelliSoft.","en":"I balance my studies with ViracochaTyres and building JJ IntelliSoft."},"tags":[],"details":[],"visibility":"public","order":26},{"section":"skills","id":"lenguajes","title":{"es":"Lenguajes","en":"Languages"},"body":{"es":"Lenguajes","en":"Languages"},"tags":["Python","Java","JavaScript","TypeScript","Kotlin","Dart","C++","SQL","HTML","CSS","Bash"],"details":[],"visibility":"public","order":27},{"section":"skills","id":"frontend","title":{"es":"Frontend","en":"Frontend"},"body":{"es":"Frontend","en":"Frontend"},"tags":["React","Next.js","Vite","Tailwind CSS","HTML","CSS"],"details":[],"visibility":"public","order":28},{"section":"skills","id":"backend","title":{"es":"Backend","en":"Backend"},"body":{"es":"Backend","en":"Backend"},"tags":["Node.js","NestJS","Express","REST","Swagger","Prisma"],"details":[],"visibility":"public","order":29},{"section":"skills","id":"datos","title":{"es":"Bases de datos","en":"Databases"},"body":{"es":"Bases de datos","en":"Databases"},"tags":["PostgreSQL","MySQL","MariaDB","SQLite","DBeaver","pgAdmin","SQL"],"details":[],"visibility":"public","order":30},{"section":"skills","id":"seguridad","title":{"es":"Ciberseguridad","en":"Cybersecurity"},"body":{"es":"Ciberseguridad","en":"Cybersecurity"},"tags":["Kali Linux","OWASP","ModSecurity","OWASP CRS","Wazuh","OSSEC","Fail2ban","RBAC","MFA","TOTP","CAPTCHA"],"details":[],"visibility":"public","order":31},{"section":"skills","id":"redes","title":{"es":"Redes","en":"Networks"},"body":{"es":"Redes","en":"Networks"},"tags":["TCP/IP","TCP","UDP","DNS","DHCP","HTTP","HTTPS","SMTP","IMAP","TLS","OSPF","BGP","Subnetting","LAN","Wi-Fi","Cisco Packet Tracer"],"details":[],"visibility":"public","order":32},{"section":"skills","id":"sistemas","title":{"es":"Sistemas y servidores","en":"Systems and servers"},"body":{"es":"Sistemas y servidores","en":"Systems and servers"},"tags":["Linux","Arch Linux","Debian","Kali Linux","Windows 10","Windows 11","Apache","BIND9","Postfix","Dovecot","Thunderbird","Virtual Hosts"],"details":[],"visibility":"public","order":33},{"section":"skills","id":"devops","title":{"es":"DevOps","en":"DevOps"},"body":{"es":"DevOps","en":"DevOps"},"tags":["Git","GitHub","GitHub CLI","Docker","Docker Compose","Kubernetes","CI/CD"],"details":[],"visibility":"public","order":34},{"section":"skills","id":"movil","title":{"es":"Móvil y multimedia","en":"Mobile and multimedia"},"body":{"es":"Móvil y multimedia","en":"Mobile and multimedia"},"tags":["Android","Kotlin","Dart","App Inventor","Pygame","OpenCV"],"details":[],"visibility":"public","order":35},{"section":"skills","id":"ingenieria","title":{"es":"Ingeniería de software","en":"Software engineering"},"body":{"es":"Ingeniería de software","en":"Software engineering"},"tags":["Scrum","Sprints"],"details":[],"visibility":"public","order":36},{"section":"interests","id":"lectura","title":{"es":"Biblioteca personal","en":"Personal library"},"body":{"es":"La lectura es una de mis formas de aprender por cuenta propia. Me interesa cómo una idea puede cambiar la forma en que entiendo un problema.","en":"Reading is one way I learn independently. I’m interested in how an idea can change the way I understand a problem."},"tags":[],"details":[],"visibility":"public","order":37},{"section":"interests","id":"musica","title":{"es":"Música","en":"Music"},"body":{"es":"Me gusta escuchar distintos tipos de música. Es uno de mis intereses fuera del desarrollo de software, junto con la lectura y los negocios.","en":"I enjoy listening to different kinds of music. Along with reading and business, it’s one of my interests outside software development."},"tags":[],"details":[],"visibility":"public","order":38},{"section":"contact","id":"oportunidades","title":{"es":"Oportunidades","en":"Opportunities"},"body":{"es":"Busco prácticas, empleo, proyectos freelance y colaboraciones en Bolivia y con equipos internacionales. Me interesan frontend, backend, full stack, ciberseguridad, sistemas, soporte, desarrollo móvil y videojuegos.","en":"I’m open to internships, employment, freelance projects and collaborations in Bolivia and with international teams. My interests include frontend, backend, full stack, cybersecurity, systems, support, mobile and game development."},"tags":[],"details":[],"visibility":"public","order":39},{"section":"contact","id":"modalidad","title":{"es":"Modalidades","en":"Work arrangements"},"body":{"es":"Presencial, híbrida o remota. También considero jornadas parciales y contratos temporales.","en":"On-site, hybrid or remote. I’m also open to part-time and fixed-term work."},"tags":[],"details":[],"visibility":"public","order":40}]
+[
+  {
+    "section": "projects",
+    "id": "jj-intellisoft",
+    "title": {
+      "es": "JJ IntelliSoft",
+      "en": "JJ IntelliSoft"
+    },
+    "body": {
+      "es": "Plataforma para solicitar servicios tecnológicos y aprender en un aula digital.",
+      "en": "A platform for requesting technology services and learning in a digital classroom."
+    },
+    "tags": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Docker",
+      "Kubernetes",
+      "TOTP",
+      "RBAC"
+    ],
+    "category": {
+      "es": "Software",
+      "en": "Software"
+    },
+    "status": {
+      "es": "En desarrollo",
+      "en": "In development"
+    },
+    "details": [
+      {
+        "heading": {
+          "es": "Contexto y objetivo",
+          "en": "Context and goal"
+        },
+        "text": {
+          "es": "Quiero que una persona pueda consultar un servicio, pedir una cotización y acceder a formación desde un mismo portal.",
+          "en": "I want people to browse services, request quotes and access training through one portal."
+        }
+      },
+      {
+        "heading": {
+          "es": "Mi participación",
+          "en": "My role"
+        },
+        "text": {
+          "es": "Fundador y desarrollador de este emprendimiento personal.",
+          "en": "Founder and developer of this early-stage venture."
+        }
+      },
+      {
+        "heading": {
+          "es": "Arquitectura",
+          "en": "Architecture"
+        },
+        "text": {
+          "es": "Next.js presenta el portal. Una API modular en NestJS separa catálogo, acceso, cotizaciones y academia. Prisma conecta con PostgreSQL. Hay configuración de contenedores y Kubernetes.",
+          "en": "Next.js powers the portal. A modular NestJS API separates catalog, access, quotes and learning. Prisma connects to PostgreSQL. Container and Kubernetes configurations are present."
+        }
+      },
+      {
+        "heading": {
+          "es": "Desafío técnico",
+          "en": "Technical challenge"
+        },
+        "text": {
+          "es": "El acceso a una lección depende de una compra aprobada. La API verifica ese requisito y relaciona la compra con su movimiento de puntos.",
+          "en": "Lesson access depends on an approved purchase. The API checks that condition and links purchases to points transactions."
+        }
+      },
+      {
+        "heading": {
+          "es": "Alcance",
+          "en": "Scope"
+        },
+        "text": {
+          "es": "Hay componentes para roles, TOTP, auditoría, prácticas, evaluaciones y asistencia. La integración sigue en curso. No hay cobros reales confirmados.",
+          "en": "Components cover roles, TOTP, auditing, exercises, assessments and assistance. Integration is ongoing. Live payments are unconfirmed."
+        }
+      },
+      {
+        "heading": {
+          "es": "Lo que aprendí",
+          "en": "What I learned"
+        },
+        "text": {
+          "es": "El permiso para abrir una lección puede cambiar tras una reversión. Por eso, la decisión de acceso pertenece al servidor y debe reflejar el estado de la compra.",
+          "en": "A reversal can change who may open a lesson. The server needs to check the current purchase status when deciding whether to grant access."
+        }
+      }
+    ],
+    "visibility": "public",
+    "order": 0,
+    "featured": true,
+    "images": ["/images/projects/jj.webp"]
+  },
+  {
+    "section": "projects",
+    "id": "viracochatyres",
+    "title": {
+      "es": "ViracochaTyres",
+      "en": "ViracochaTyres"
+    },
+    "body": {
+      "es": "Catálogo digital y gestión de inventario y ventas para el negocio familiar de llantas.",
+      "en": "Digital catalog, inventory and sales management for my family’s tire business."
+    },
+    "tags": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Docker",
+      "REST",
+      "Swagger"
+    ],
+    "category": {
+      "es": "Comercio",
+      "en": "Commerce"
+    },
+    "status": {
+      "es": "En desarrollo",
+      "en": "In development"
+    },
+    "details": [
+      {
+        "heading": {
+          "es": "Contexto y objetivo",
+          "en": "Context and goal"
+        },
+        "text": {
+          "es": "Cuando un cliente pregunta por una llanta, necesitamos relacionar producto, disponibilidad y venta. El sistema reúne esos procesos para el transporte pesado.",
+          "en": "A tire inquiry requires connecting product details, availability and sales. The system brings these workflows together for heavy transport."
+        }
+      },
+      {
+        "heading": {
+          "es": "Mi participación",
+          "en": "My role"
+        },
+        "text": {
+          "es": "Participo en las decisiones comerciales y diseño y desarrollo el sistema.",
+          "en": "I participate in business decisions and design and develop the software."
+        }
+      },
+      {
+        "heading": {
+          "es": "Arquitectura",
+          "en": "Architecture"
+        },
+        "text": {
+          "es": "React y Vite consumen una API REST en NestJS con permisos por rol. Prisma gestiona los datos en PostgreSQL.",
+          "en": "React and Vite consume a NestJS REST API with role permissions. Prisma manages PostgreSQL data."
+        }
+      },
+      {
+        "heading": {
+          "es": "Desafío técnico",
+          "en": "Technical challenge"
+        },
+        "text": {
+          "es": "Para entender un cambio de existencias, la interfaz permite revisar movimientos, alertas de stock bajo y ajustes manuales.",
+          "en": "To explain changes in stock, the interface exposes movements, low-stock alerts and manual adjustments."
+        }
+      },
+      {
+        "heading": {
+          "es": "Alcance",
+          "en": "Scope"
+        },
+        "text": {
+          "es": "El catálogo público, productos, clientes, ventas e inventario tienen interfaz. Hay módulos para compras, proveedores, cotizaciones, reservas, caja, pagos, devoluciones y reportes en distintas etapas de integración.",
+          "en": "The public catalog, products, customers, sales and stock have interfaces. Procurement, suppliers, quotes, reservations, cash, payments, returns and reports are at various stages of integration."
+        }
+      },
+      {
+        "heading": {
+          "es": "Lo que aprendí",
+          "en": "What I learned"
+        },
+        "text": {
+          "es": "Una cifra de stock responde cuánto queda. Para explicar una diferencia en el mostrador también hace falta saber qué movimiento cambió esa cifra.",
+          "en": "A stock count tells me how many units are left. To explain a discrepancy to a customer, I also need to know which movement changed that count."
+        }
+      }
+    ],
+    "visibility": "public",
+    "order": 1,
+    "featured": true,
+    "images": ["/images/projects/vt.webp"]
+  },
+  {
+    "section": "projects",
+    "id": "modsecurity",
+    "title": {
+      "es": "WAF con ModSecurity",
+      "en": "ModSecurity WAF"
+    },
+    "body": {
+      "es": "Estudio académico sobre protección frente a inyección SQL en aplicaciones web.",
+      "en": "An academic study of web application protection against SQL injection."
+    },
+    "tags": ["Linux", "Apache", "ModSecurity", "OWASP CRS"],
+    "category": {
+      "es": "Ciberseguridad",
+      "en": "Cybersecurity"
+    },
+    "status": {
+      "es": "Académico",
+      "en": "Academic"
+    },
+    "details": [
+      {
+        "heading": {
+          "es": "Contexto y objetivo",
+          "en": "Context and goal"
+        },
+        "text": {
+          "es": "La pregunta es cómo evaluar la efectividad de un firewall web en pruebas controladas. Los registros del servidor son la fuente de evidencia prevista.",
+          "en": "The research question is how to assess a web firewall in controlled tests. Server logs are the intended evidence source."
+        }
+      }
+    ],
+    "visibility": "public",
+    "order": 2
+  },
+  {
+    "section": "projects",
+    "id": "hipermaxi",
+    "title": {
+      "es": "Hipermaxi · Base de Datos II",
+      "en": "Hipermaxi · Databases II"
+    },
+    "body": {
+      "es": "Modelo académico de datos para un supermercado. Ejercicio universitario independiente de Hipermaxi.",
+      "en": "Academic supermarket data model. An independent university exercise unaffiliated with Hipermaxi."
+    },
+    "tags": ["PostgreSQL", "Node.js", "Express", "TypeScript", "React", "Vite"],
+    "category": {
+      "es": "Datos",
+      "en": "Data"
+    },
+    "status": {
+      "es": "Académico",
+      "en": "Academic"
+    },
+    "details": [
+      {
+        "heading": {
+          "es": "Contexto y objetivo",
+          "en": "Context and goal"
+        },
+        "text": {
+          "es": "Explorar la normalización, la integridad y los permisos en un diseño relacional conectado a una API REST.",
+          "en": "Explore normalization, integrity and permissions in a relational design connected to a REST API."
+        }
+      }
+    ],
+    "visibility": "public",
+    "order": 3
+  },
+  {
+    "section": "projects",
+    "id": "linux",
+    "title": {
+      "es": "Servidores Linux",
+      "en": "Linux servers"
+    },
+    "body": {
+      "es": "Prácticas de administración de servicios web, DNS y correo.",
+      "en": "Administration exercises covering web, DNS and mail services."
+    },
+    "tags": [
+      "Linux",
+      "Apache",
+      "BIND9",
+      "Postfix",
+      "Dovecot",
+      "Thunderbird",
+      "SMTP",
+      "IMAP",
+      "TLS"
+    ],
+    "category": {
+      "es": "Infraestructura",
+      "en": "Infrastructure"
+    },
+    "status": {
+      "es": "Prácticas",
+      "en": "Practice"
+    },
+    "details": [
+      {
+        "heading": {
+          "es": "Contexto y objetivo",
+          "en": "Context and goal"
+        },
+        "text": {
+          "es": "Relacionar resolución de nombres, alojamiento virtual y transporte de correo con la configuración de clientes.",
+          "en": "Connect name resolution, virtual hosting and mail transport with client configuration."
+        }
+      }
+    ],
+    "visibility": "public",
+    "order": 4
+  },
+  {
+    "section": "projects",
+    "id": "donaciones",
+    "title": {
+      "es": "Donaciones y voluntariado",
+      "en": "Donations and volunteering"
+    },
+    "body": {
+      "es": "Diseño iterativo de un sistema para organizar donaciones y voluntarios.",
+      "en": "Iterative design of a system for organizing donations and volunteers."
+    },
+    "tags": [],
+    "category": {
+      "es": "Software",
+      "en": "Software"
+    },
+    "status": {
+      "es": "Académico",
+      "en": "Academic"
+    },
+    "details": [
+      {
+        "heading": {
+          "es": "Contexto y objetivo",
+          "en": "Context and goal"
+        },
+        "text": {
+          "es": "El proyecto de ingeniería de software aborda cómo dividir una necesidad de coordinación social en entregas sucesivas.",
+          "en": "This software engineering project explores how to break a social coordination need into successive iterations."
+        }
+      }
+    ],
+    "visibility": "public",
+    "order": 5
+  },
+  {
+    "section": "projects",
+    "id": "tilcayo",
+    "title": {
+      "es": "Tilcayo Shop",
+      "en": "Tilcayo Shop"
+    },
+    "body": {
+      "es": "Proyecto móvil universitario de ventas y subastas de productos.",
+      "en": "A university mobile project for product sales and auctions."
+    },
+    "tags": [],
+    "category": {
+      "es": "Móvil",
+      "en": "Mobile"
+    },
+    "status": {
+      "es": "Académico",
+      "en": "Academic"
+    },
+    "details": [
+      {
+        "heading": {
+          "es": "Contexto y objetivo",
+          "en": "Context and goal"
+        },
+        "text": {
+          "es": "Estudiar cómo representar la compra directa y la participación en subastas en una interfaz móvil.",
+          "en": "Explore how to represent direct purchases and auction participation in a mobile interface."
+        }
+      }
+    ],
+    "visibility": "public",
+    "order": 6
+  },
+  {
+    "section": "projects",
+    "id": "academica",
+    "title": {
+      "es": "Base de datos académica",
+      "en": "Academic database"
+    },
+    "body": {
+      "es": "Diseño relacional para estudiantes, docentes, planes y calificaciones.",
+      "en": "Relational design for students, teachers, curricula and grades."
+    },
+    "tags": ["PostgreSQL", "SQL"],
+    "category": {
+      "es": "Datos",
+      "en": "Data"
+    },
+    "status": {
+      "es": "Académico",
+      "en": "Academic"
+    },
+    "details": [
+      {
+        "heading": {
+          "es": "Contexto y objetivo",
+          "en": "Context and goal"
+        },
+        "text": {
+          "es": "Modelar las relaciones entre personas, paralelos y evaluación, con atención a la validación de datos y los roles.",
+          "en": "Model relationships between people, class groups and assessments, focusing on data validation and roles."
+        }
+      }
+    ],
+    "visibility": "public",
+    "order": 7
+  },
+  {
+    "section": "projects",
+    "id": "canchas",
+    "title": {
+      "es": "Reservas de canchas",
+      "en": "Sports court bookings"
+    },
+    "body": {
+      "es": "Proyecto académico para organizar canchas, eventos y reservas.",
+      "en": "An academic project organizing courts, events and reservations."
+    },
+    "tags": ["React", "Node.js", "Express", "PostgreSQL"],
+    "category": {
+      "es": "Software",
+      "en": "Software"
+    },
+    "status": {
+      "es": "Académico",
+      "en": "Academic"
+    },
+    "details": [
+      {
+        "heading": {
+          "es": "Arquitectura",
+          "en": "Architecture"
+        },
+        "text": {
+          "es": "Interfaz React y servidor MVC con controladores de reservas, pagos, clientes, roles y permisos.",
+          "en": "React interface and MVC server with controllers for bookings, payments, customers, roles and permissions."
+        }
+      }
+    ],
+    "visibility": "public",
+    "order": 8
+  },
+  {
+    "section": "projects",
+    "id": "android",
+    "title": {
+      "es": "Registro en Android",
+      "en": "Android directory"
+    },
+    "body": {
+      "es": "Ejercicio de persistencia local de registros en una aplicación móvil.",
+      "en": "An exercise in local record storage on mobile."
+    },
+    "tags": ["Java", "Android", "SQLite"],
+    "category": {
+      "es": "Móvil",
+      "en": "Mobile"
+    },
+    "status": {
+      "es": "Experimento",
+      "en": "Experiment"
+    },
+    "details": [
+      {
+        "heading": {
+          "es": "Arquitectura",
+          "en": "Architecture"
+        },
+        "text": {
+          "es": "Un adaptador presenta la lista de personas y una clase basada en SQLiteOpenHelper gestiona la base local.",
+          "en": "An adapter displays a list of people and a SQLiteOpenHelper class manages the local database."
+        }
+      }
+    ],
+    "visibility": "public",
+    "order": 9
+  },
+  {
+    "section": "education",
+    "id": "utb",
+    "title": {
+      "es": "Universidad Tecnológica Boliviana · UTB",
+      "en": "Universidad Tecnológica Boliviana · UTB"
+    },
+    "body": {
+      "es": "Ingeniería en Ciberseguridad e Informática. Quinto semestre registrado en 2026.",
+      "en": "Cybersecurity and Computer Science Engineering. Fifth semester reported in 2026."
+    },
+    "tags": [],
+    "status": {
+      "es": "En curso",
+      "en": "In progress"
+    },
+    "details": [
+      {
+        "heading": {
+          "es": "Áreas de formación",
+          "en": "Study areas"
+        },
+        "text": {
+          "es": "Seguridad web y de bases de datos, redes, sistemas operativos, servidores, programación, criptografía, desarrollo móvil, legislación tecnológica e investigación aplicada.",
+          "en": "Web and database security, networks, operating systems, servers, programming, cryptography, mobile development, technology law and applied research."
+        }
+      }
+    ],
+    "visibility": "public",
+    "order": 10
+  },
+  {
+    "section": "education",
+    "id": "umsa",
+    "title": {
+      "es": "Universidad Mayor de San Andrés · UMSA",
+      "en": "Universidad Mayor de San Andrés · UMSA"
+    },
+    "body": {
+      "es": "Informática. Cuarto semestre registrado en 2026.",
+      "en": "Computer Science. Fourth semester reported in 2026."
+    },
+    "tags": [],
+    "status": {
+      "es": "En curso",
+      "en": "In progress"
+    },
+    "details": [
+      {
+        "heading": {
+          "es": "Áreas de formación",
+          "en": "Study areas"
+        },
+        "text": {
+          "es": "Ingeniería de software, programación, bases de datos, estadística, desarrollo móvil, arquitectura, métodos ágiles, trabajo en equipo, requisitos y modelado de datos.",
+          "en": "Software engineering, programming, databases, statistics, mobile development, architecture, agile practices, teamwork, requirements and data modeling."
+        }
+      }
+    ],
+    "visibility": "public",
+    "order": 11
+  },
+  {
+    "section": "experience",
+    "id": "operaciones",
+    "title": {
+      "es": "ViracochaTyres",
+      "en": "ViracochaTyres"
+    },
+    "body": {
+      "es": "En el negocio que fundaron mis padres, participo en compras, ventas, negociación, administración y abastecimiento. Contribuyo a las decisiones comerciales y desarrollo software para digitalizar la operación.",
+      "en": "At the business my parents founded, I work on purchasing, sales, negotiation, administration and supply. I help make commercial decisions and build software to digitize operations."
+    },
+    "tags": [],
+    "category": {
+      "es": "Coordinador de Operaciones Comerciales y Tecnología (función familiar)",
+      "en": "Commercial Operations and Technology Coordinator (family role)"
+    },
+    "details": [
+      {
+        "heading": {
+          "es": "Del mostrador al sistema",
+          "en": "From the counter to the system"
+        },
+        "text": {
+          "es": "Una consulta sobre llantas, aros o cámaras exige entender el uso, revisar existencias y explicar las opciones. Esa experiencia guía las decisiones que tomo sobre el catálogo.",
+          "en": "A question about tires, rims or tubes calls for understanding the use case, checking stock and explaining options. That experience guides my catalog decisions."
+        }
+      }
+    ],
+    "visibility": "public",
+    "order": 12
+  },
+  {
+    "section": "experience",
+    "id": "fundador",
+    "title": {
+      "es": "JJ IntelliSoft",
+      "en": "JJ IntelliSoft"
+    },
+    "body": {
+      "es": "Desarrollo una plataforma para servicios tecnológicos y educación. Trabajo en la arquitectura web, la seguridad y la automatización de procesos.",
+      "en": "I’m building a technology services and education platform, working on web architecture, security and process automation."
+    },
+    "tags": [],
+    "category": {
+      "es": "Fundador y desarrollador de software · Emprendimiento en desarrollo",
+      "en": "Founder & Software Developer · Early-stage venture"
+    },
+    "details": [],
+    "visibility": "public",
+    "order": 13
+  },
+  {
+    "section": "experience",
+    "id": "ventas",
+    "title": {
+      "es": "Comercio independiente",
+      "en": "Independent sales"
+    },
+    "body": {
+      "es": "Desde pequeño he vendido prendas de vestir y otros productos. Aprendí a escuchar, adaptar una propuesta al presupuesto del cliente y cumplir lo acordado.",
+      "en": "I started selling clothing and other products at a young age. I learned to listen, adapt offers to a customer’s budget and follow through on commitments."
+    },
+    "tags": [],
+    "category": {
+      "es": "Gestión de ventas",
+      "en": "Sales management"
+    },
+    "details": [],
+    "visibility": "public",
+    "order": 14
+  },
+  {
+    "section": "about",
+    "id": "estudiante",
+    "title": {
+      "es": "El estudiante",
+      "en": "Student"
+    },
+    "body": {
+      "es": "Desde pequeño me intriga cómo funcionan las cosas. Hoy estudio en dos universidades de La Paz y conecto lo que aprendo sobre redes con el diseño de software.",
+      "en": "I’ve always wondered how things work. Today I study at two universities in La Paz and connect what I learn about networks with software design."
+    },
+    "tags": [],
+    "details": [],
+    "visibility": "public",
+    "order": 15
+  },
+  {
+    "section": "about",
+    "id": "desarrollador",
+    "title": {
+      "es": "El desarrollador",
+      "en": "Developer"
+    },
+    "body": {
+      "es": "Me gusta seguir un problema desde la conversación con quien lo vive hasta el código. En ViracochaTyres, una consulta sobre existencias también es una pregunta sobre cómo guardar y mostrar los datos.",
+      "en": "I like following a problem from the conversation with the person facing it to the code. At ViracochaTyres, a stock inquiry is also a question about storing and displaying data."
+    },
+    "tags": [],
+    "details": [],
+    "visibility": "public",
+    "order": 16
+  },
+  {
+    "section": "about",
+    "id": "defensa",
+    "title": {
+      "es": "La seguridad",
+      "en": "Security"
+    },
+    "body": {
+      "es": "Cuando diseño un servicio, me pregunto quién debería acceder a cada dato y qué registro dejaría una operación. Esa curiosidad me llevó a estudiar seguridad web.",
+      "en": "When I design a service, I ask who should see each piece of data and what record an action should leave. That curiosity led me to study web security."
+    },
+    "tags": [],
+    "details": [],
+    "visibility": "public",
+    "order": 17
+  },
+  {
+    "section": "about",
+    "id": "comerciante",
+    "title": {
+      "es": "El comerciante",
+      "en": "Merchant"
+    },
+    "body": {
+      "es": "Crecí entre ventas y negociaciones. Para mí, la confianza se construye al explicar las opciones con honestidad, respetar al cliente y hacerme responsable de lo que ofrezco.",
+      "en": "I grew up around sales and negotiation. I earn trust by explaining options honestly, respecting customers and taking responsibility for what I offer."
+    },
+    "tags": [],
+    "details": [],
+    "visibility": "public",
+    "order": 18
+  },
+  {
+    "section": "about",
+    "id": "emprendedor",
+    "title": {
+      "es": "El emprendedor",
+      "en": "Entrepreneur"
+    },
+    "body": {
+      "es": "En JJ IntelliSoft reúno mi interés por los negocios, la educación y la tecnología. Quiero crear productos desde Bolivia que puedan competir en otros países.",
+      "en": "JJ IntelliSoft brings together my interests in business, education and technology. I want to build products in Bolivia that can compete internationally."
+    },
+    "tags": [],
+    "details": [],
+    "visibility": "public",
+    "order": 19
+  },
+  {
+    "section": "about",
+    "id": "aprendiz",
+    "title": {
+      "es": "Siempre aprendiendo",
+      "en": "Lifelong learner"
+    },
+    "body": {
+      "es": "Soy autodidacta y competitivo conmigo mismo. Leer, probar herramientas y volver sobre un problema me ayuda a mejorar. Valoro la disciplina, la lealtad y el trabajo compartido.",
+      "en": "I learn independently and like to challenge myself. Reading, trying tools and revisiting problems help me improve. I value discipline, loyalty and teamwork."
+    },
+    "tags": [],
+    "details": [],
+    "visibility": "public",
+    "order": 20
+  },
+  {
+    "section": "goals",
+    "id": "formacion",
+    "title": {
+      "es": "Completar ambas carreras",
+      "en": "Complete both degrees"
+    },
+    "body": {
+      "es": "Profundizar en seguridad informática, desarrollo de software y administración de sistemas.",
+      "en": "Deepen my knowledge of security, software engineering and systems administration."
+    },
+    "tags": [],
+    "status": {
+      "es": "En curso",
+      "en": "Underway"
+    },
+    "details": [],
+    "visibility": "public",
+    "order": 21
+  },
+  {
+    "section": "goals",
+    "id": "practica",
+    "title": {
+      "es": "Ganar experiencia profesional",
+      "en": "Build professional experience"
+    },
+    "body": {
+      "es": "Participar en equipos nacionales e internacionales, también en remoto. Especializarme en seguridad defensiva y hacking ético autorizado y obtener certificaciones reconocidas.",
+      "en": "Work with local and international teams, including remotely. Specialize in defense and authorized ethical hacking and pursue recognized certifications."
+    },
+    "tags": [],
+    "status": {
+      "es": "Próximo paso",
+      "en": "Next step"
+    },
+    "details": [],
+    "visibility": "public",
+    "order": 22
+  },
+  {
+    "section": "goals",
+    "id": "negocio",
+    "title": {
+      "es": "Construir desde Bolivia",
+      "en": "Build from Bolivia"
+    },
+    "body": {
+      "es": "Digitalizar ViracochaTyres y consolidar JJ IntelliSoft. Quiero desarrollar productos seguros y escalables, lograr independencia financiera y generar oportunidades para otras personas.",
+      "en": "Digitize ViracochaTyres and grow JJ IntelliSoft. I want to build secure, scalable products, become financially independent and create opportunities for others."
+    },
+    "tags": [],
+    "status": {
+      "es": "A largo plazo",
+      "en": "Long term"
+    },
+    "details": [],
+    "visibility": "public",
+    "order": 23
+  },
+  {
+    "section": "timeline",
+    "id": "infancia",
+    "title": {
+      "es": "Primeras ventas",
+      "en": "First sales"
+    },
+    "body": {
+      "es": "En mi infancia aprendí a negociar y atender a clientes.",
+      "en": "As a child I learned to negotiate and help customers."
+    },
+    "tags": [],
+    "details": [],
+    "visibility": "public",
+    "order": 24
+  },
+  {
+    "section": "timeline",
+    "id": "estudios",
+    "title": {
+      "es": "Dos carreras en La Paz",
+      "en": "Two degrees in La Paz"
+    },
+    "body": {
+      "es": "Quinto semestre en la UTB y cuarto en la UMSA.",
+      "en": "Fifth semester at UTB and fourth at UMSA."
+    },
+    "tags": [],
+    "details": [],
+    "visibility": "public",
+    "order": 25,
+    "date": "2026"
+  },
+  {
+    "section": "timeline",
+    "id": "hoy",
+    "title": {
+      "es": "Tecnología y comercio",
+      "en": "Technology and commerce"
+    },
+    "body": {
+      "es": "Compagino mis estudios con ViracochaTyres y el desarrollo de JJ IntelliSoft.",
+      "en": "I balance my studies with ViracochaTyres and building JJ IntelliSoft."
+    },
+    "tags": [],
+    "details": [],
+    "visibility": "public",
+    "order": 26
+  },
+  {
+    "section": "skills",
+    "id": "lenguajes",
+    "title": {
+      "es": "Lenguajes",
+      "en": "Languages"
+    },
+    "body": {
+      "es": "Lenguajes",
+      "en": "Languages"
+    },
+    "tags": [
+      "Python",
+      "Java",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin",
+      "Dart",
+      "C++",
+      "SQL",
+      "HTML",
+      "CSS",
+      "Bash"
+    ],
+    "details": [],
+    "visibility": "public",
+    "order": 27
+  },
+  {
+    "section": "skills",
+    "id": "frontend",
+    "title": {
+      "es": "Frontend",
+      "en": "Frontend"
+    },
+    "body": {
+      "es": "Frontend",
+      "en": "Frontend"
+    },
+    "tags": ["React", "Next.js", "Vite", "Tailwind CSS", "HTML", "CSS"],
+    "details": [],
+    "visibility": "public",
+    "order": 28
+  },
+  {
+    "section": "skills",
+    "id": "backend",
+    "title": {
+      "es": "Backend",
+      "en": "Backend"
+    },
+    "body": {
+      "es": "Backend",
+      "en": "Backend"
+    },
+    "tags": ["Node.js", "NestJS", "Express", "REST", "Swagger", "Prisma"],
+    "details": [],
+    "visibility": "public",
+    "order": 29
+  },
+  {
+    "section": "skills",
+    "id": "datos",
+    "title": {
+      "es": "Bases de datos",
+      "en": "Databases"
+    },
+    "body": {
+      "es": "Bases de datos",
+      "en": "Databases"
+    },
+    "tags": [
+      "PostgreSQL",
+      "MySQL",
+      "MariaDB",
+      "SQLite",
+      "DBeaver",
+      "pgAdmin",
+      "SQL"
+    ],
+    "details": [],
+    "visibility": "public",
+    "order": 30
+  },
+  {
+    "section": "skills",
+    "id": "seguridad",
+    "title": {
+      "es": "Ciberseguridad",
+      "en": "Cybersecurity"
+    },
+    "body": {
+      "es": "Ciberseguridad",
+      "en": "Cybersecurity"
+    },
+    "tags": [
+      "Kali Linux",
+      "OWASP",
+      "ModSecurity",
+      "OWASP CRS",
+      "Wazuh",
+      "OSSEC",
+      "Fail2ban",
+      "RBAC",
+      "MFA",
+      "TOTP",
+      "CAPTCHA"
+    ],
+    "details": [],
+    "visibility": "public",
+    "order": 31
+  },
+  {
+    "section": "skills",
+    "id": "redes",
+    "title": {
+      "es": "Redes",
+      "en": "Networks"
+    },
+    "body": {
+      "es": "Redes",
+      "en": "Networks"
+    },
+    "tags": [
+      "TCP/IP",
+      "TCP",
+      "UDP",
+      "DNS",
+      "DHCP",
+      "HTTP",
+      "HTTPS",
+      "SMTP",
+      "IMAP",
+      "TLS",
+      "OSPF",
+      "BGP",
+      "Subnetting",
+      "LAN",
+      "Wi-Fi",
+      "Cisco Packet Tracer"
+    ],
+    "details": [],
+    "visibility": "public",
+    "order": 32
+  },
+  {
+    "section": "skills",
+    "id": "sistemas",
+    "title": {
+      "es": "Sistemas y servidores",
+      "en": "Systems and servers"
+    },
+    "body": {
+      "es": "Sistemas y servidores",
+      "en": "Systems and servers"
+    },
+    "tags": [
+      "Linux",
+      "Arch Linux",
+      "Debian",
+      "Kali Linux",
+      "Windows 10",
+      "Windows 11",
+      "Apache",
+      "BIND9",
+      "Postfix",
+      "Dovecot",
+      "Thunderbird",
+      "Virtual Hosts"
+    ],
+    "details": [],
+    "visibility": "public",
+    "order": 33
+  },
+  {
+    "section": "skills",
+    "id": "devops",
+    "title": {
+      "es": "DevOps",
+      "en": "DevOps"
+    },
+    "body": {
+      "es": "DevOps",
+      "en": "DevOps"
+    },
+    "tags": [
+      "Git",
+      "GitHub",
+      "GitHub CLI",
+      "Docker",
+      "Docker Compose",
+      "Kubernetes",
+      "CI/CD"
+    ],
+    "details": [],
+    "visibility": "public",
+    "order": 34
+  },
+  {
+    "section": "skills",
+    "id": "movil",
+    "title": {
+      "es": "Móvil y multimedia",
+      "en": "Mobile and multimedia"
+    },
+    "body": {
+      "es": "Móvil y multimedia",
+      "en": "Mobile and multimedia"
+    },
+    "tags": ["Android", "Kotlin", "Dart", "App Inventor", "Pygame", "OpenCV"],
+    "details": [],
+    "visibility": "public",
+    "order": 35
+  },
+  {
+    "section": "skills",
+    "id": "ingenieria",
+    "title": {
+      "es": "Ingeniería de software",
+      "en": "Software engineering"
+    },
+    "body": {
+      "es": "Ingeniería de software",
+      "en": "Software engineering"
+    },
+    "tags": ["Scrum", "Sprints"],
+    "details": [],
+    "visibility": "public",
+    "order": 36
+  },
+  {
+    "section": "interests",
+    "id": "lectura",
+    "title": {
+      "es": "Biblioteca personal",
+      "en": "Personal library"
+    },
+    "body": {
+      "es": "La lectura es una de mis formas de aprender por cuenta propia. Me interesa cómo una idea puede cambiar la forma en que entiendo un problema.",
+      "en": "Reading is one way I learn independently. I’m interested in how an idea can change the way I understand a problem."
+    },
+    "tags": [],
+    "details": [],
+    "visibility": "public",
+    "order": 37
+  },
+  {
+    "section": "interests",
+    "id": "musica",
+    "title": {
+      "es": "Música",
+      "en": "Music"
+    },
+    "body": {
+      "es": "Me gusta escuchar distintos tipos de música. Es uno de mis intereses fuera del desarrollo de software, junto con la lectura y los negocios.",
+      "en": "I enjoy listening to different kinds of music. Along with reading and business, it’s one of my interests outside software development."
+    },
+    "tags": [],
+    "details": [],
+    "visibility": "public",
+    "order": 38
+  },
+  {
+    "section": "contact",
+    "id": "oportunidades",
+    "title": {
+      "es": "Oportunidades",
+      "en": "Opportunities"
+    },
+    "body": {
+      "es": "Busco prácticas, empleo, proyectos freelance y colaboraciones en Bolivia y con equipos internacionales. Me interesan frontend, backend, full stack, ciberseguridad, sistemas, soporte, desarrollo móvil y videojuegos.",
+      "en": "I’m open to internships, employment, freelance projects and collaborations in Bolivia and with international teams. My interests include frontend, backend, full stack, cybersecurity, systems, support, mobile and game development."
+    },
+    "tags": [],
+    "details": [],
+    "visibility": "public",
+    "order": 39
+  },
+  {
+    "section": "contact",
+    "id": "modalidad",
+    "title": {
+      "es": "Modalidades",
+      "en": "Work arrangements"
+    },
+    "body": {
+      "es": "Presencial, híbrida o remota. También considero jornadas parciales y contratos temporales.",
+      "en": "On-site, hybrid or remote. I’m also open to part-time and fixed-term work."
+    },
+    "tags": [],
+    "details": [],
+    "visibility": "public",
+    "order": 40
+  },
+  {
+    "id": "personales",
+    "section": "about",
+    "title": {
+      "es": "Habilidades personales",
+      "en": "People skills"
+    },
+    "body": {
+      "es": "Negociar me enseñó a escuchar y a explicar opciones con claridad. Cuando cambia un pedido, me adapto, busco alternativas y asumo la responsabilidad de lo acordado. En software aplico esa misma iniciativa para aprender rápido y resolver problemas.",
+      "en": "Negotiating taught me to listen and explain options clearly. When an order changes, I adapt, look for alternatives and take responsibility for what I promised. I bring that same initiative to learning quickly and solving software problems."
+    },
+    "visibility": "public"
+  },
+  {
+    "id": "del-mostrador",
+    "section": "business",
+    "title": {
+      "es": "Del mostrador al catálogo",
+      "en": "From the counter to the catalog"
+    },
+    "body": {
+      "es": "En ViracochaTyres, la pregunta que guía mi trabajo es sencilla. ¿Cómo puedo consultar una medida y confirmar existencias mientras atiendo a alguien? En JJ IntelliSoft estoy explorando el otro lado de esa conversación, cómo pasar de una consulta a una cotización.",
+      "en": "At ViracochaTyres, I want to look up a tire size and check stock while helping a customer. At JJ IntelliSoft I’m exploring another part of that conversation, turning a service inquiry into a quote."
+    },
+    "visibility": "public"
+  }
+]

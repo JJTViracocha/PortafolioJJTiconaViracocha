@@ -1,1 +1,18 @@
-{"name":"Jose Julian Ticona Viracocha","short":"Julian Viracocha","role":"Cybersecurity & Software Developer","location":"La Paz, Bolivia","social":{"GitHub":"https://github.com/JJTViracocha"},"photo":"","showAge":false,"intro":{"es":"Estudio Ciberseguridad e Informática y desarrollo software full stack. Me interesa conectar la seguridad digital con las necesidades reales de los negocios.","en":"I study cybersecurity and computer science and build full-stack software. I’m interested in how digital security can serve real business needs."}}
+{
+  "name": "Jose Julian Ticona Viracocha",
+  "short": "Julian Viracocha",
+  "role": {
+    "es": "Software y ciberseguridad",
+    "en": "Software and cybersecurity"
+  },
+  "location": "La Paz, Bolivia",
+  "social": {
+    "GitHub": "https://github.com/JJTViracocha"
+  },
+  "photo": "",
+  "showAge": false,
+  "intro": {
+    "es": "Estudio en la UTB y la UMSA en La Paz. Entre compras y ventas en el negocio familiar, desarrollo software para resolver problemas que veo en el mostrador.",
+    "en": "I study at UTB and UMSA in La Paz. Working in sales and purchasing at my family’s business gives me a close look at the problems I build software to solve."
+  }
+}
